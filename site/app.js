@@ -24,6 +24,7 @@
     area: "",
     showRecurring: true,
     selected: null,
+    onlyToday: false, // 「今日」ボタンで、今日開催のイベントだけを表示している
   };
 
   let EVENTS = [];
@@ -154,7 +155,18 @@
     </button>`;
   }
 
+  function renderToday() {
+    const items = EVENTS.filter((e) => visible(e) && e.dates.some((r) => !r.approx && r.start <= todayIso && r.end >= todayIso));
+    items.sort((a, b) => (a.dates[0].recurring - b.dates[0].recurring) || (a.time || "").localeCompare(b.time || ""));
+    const back = `<button class="text-btn back-month" id="backToMonth">${state.m + 1}月の一覧に戻る</button>`;
+    $("#listView").innerHTML = `<div><div class="list-head"><h2>今日 ${md(today)} のイベント（${items.length}件）</h2>${back}</div>` +
+      (items.length
+        ? `<div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>`
+        : `<div class="empty">今日開催のイベントは見つかりませんでした。</div>`) + `</div>`;
+  }
+
   function renderList() {
+    if (state.onlyToday) { renderToday(); return; }
     const inMonth = { y: state.y, m: state.m };
     const items = EVENTS.filter((e) => visible(e) && e.dates.some((r) => overlapsMonth(r, state.y, state.m)));
     const firstIn = (e) => e.dates.find((r) => overlapsMonth(r, state.y, state.m)).start;
@@ -239,6 +251,7 @@
     document.querySelectorAll(".view-toggle button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === state.view)));
     $("#calendarView").hidden = state.view !== "calendar";
     $("#listView").hidden = state.view !== "list";
+    $("#todayBtn").setAttribute("aria-pressed", String(state.onlyToday));
     if (state.view === "calendar") renderCalendar(); else renderList();
     renderExtra();
   }
@@ -252,11 +265,22 @@
   }
 
   function bind() {
-    const move = (n) => { const d = new Date(state.y, state.m + n, 1); state.y = d.getFullYear(); state.m = d.getMonth(); state.selected = null; render(); };
+    const move = (n) => { state.onlyToday = false; const d = new Date(state.y, state.m + n, 1); state.y = d.getFullYear(); state.m = d.getMonth(); state.selected = null; render(); };
     $("#prevMonth").onclick = () => move(-1);
     $("#nextMonth").onclick = () => move(1);
-    $("#todayBtn").onclick = () => { state.y = today.getFullYear(); state.m = today.getMonth(); state.selected = window.matchMedia("(max-width: 720px)").matches ? todayIso : null; render(); };
-    document.querySelectorAll(".view-toggle button").forEach((b) => (b.onclick = () => { state.view = b.dataset.view; store.set("ito-view", state.view); render(); }));
+    // 「今日」：今日開催のイベントだけをリストで表示する（もう一度押すか「○月の一覧に戻る」で元に戻る）
+    $("#todayBtn").onclick = () => {
+      state.onlyToday = !state.onlyToday;
+      state.y = today.getFullYear(); state.m = today.getMonth();
+      state.selected = window.matchMedia("(max-width: 720px)").matches ? todayIso : null;
+      if (state.onlyToday) state.view = "list";
+      render();
+      if (state.onlyToday) $(".toolbar").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    $("#listView").addEventListener("click", (ev) => {
+      if (ev.target.closest("#backToMonth")) { state.onlyToday = false; render(); }
+    });
+    document.querySelectorAll(".view-toggle button").forEach((b) => (b.onclick = () => { state.onlyToday = false; state.view = b.dataset.view; store.set("ito-view", state.view); render(); }));
     $("#catChips").onclick = (ev) => {
       const b = ev.target.closest(".chip"); if (!b) return;
       const c = b.dataset.cat;
