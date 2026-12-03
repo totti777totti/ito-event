@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ito-event.planet-law.com/sitemap.xml
