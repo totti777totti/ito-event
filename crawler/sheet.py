@@ -69,12 +69,15 @@ def rows_to_events(rows: list[dict], today: dt.date, parse_dates, categorize, ar
     for i, r in enumerate(rows):
         g = lambda k: unicodedata.normalize("NFKC", (r.get(k) or "")).strip()  # noqa: E731
         title, when, venue, url, flag = g("タイトル"), g("日時"), g("会場"), (r.get("掲載元URL") or "").strip(), g("掲載")
-        if not title or flag in ("×", "x", "X", "✕"):
+        if flag in ("×", "x", "X", "✕"):
             continue
         ov = overrides.get(url)
         if ov:
             title = ov.get("title", title)
         elif flag not in ("○", "〇", "o", "O") and any(re.search(p, url) for p in EXCLUDE_BY_DEFAULT):
+            continue
+        # 公開用タブでは、新聞記事の見出しは空欄にしてある（書き換えたタイトルで掲載する）
+        if not title:
             continue
         if re.search(r"開催報告|結果報告", title):
             continue
@@ -119,18 +122,34 @@ def fetch_rows(url: str) -> list[dict]:
 
 
 def load_sheet_events(today: dt.date, parse_dates, categorize, area_of, log=print) -> list[dict]:
+    def upcoming(evs):
+        return [e for e in evs if e["dates"] and e["dates"][-1]["end"] >= today.isoformat()]
+
+    previous = []
+    if SNAPSHOT.exists():
+        previous = upcoming(json.loads(SNAPSHOT.read_text(encoding="utf-8")).get("events", []))
+
     url = os.environ.get("SHEET_CSV_URL", "").strip()
     if url:
         try:
-            events = rows_to_events(fetch_rows(url), today, parse_dates, categorize, area_of)
+            rows = fetch_rows(url)
+            fresh = rows_to_events(rows, today, parse_dates, categorize, area_of)
+            # Museはシートを毎回入れ替えるので、前回までのイベントも終わるまで残す。
+            # ただし、シートに残っていて「×」や対象外になった行は前回分からも消す。
+            in_sheet = {(r.get("掲載元URL") or "").strip() for r in rows}
+            fresh_ids = {e["id"] for e in fresh}
+            fresh_titles = {e["title"] for e in fresh}
+            kept = [
+                e for e in previous
+                if e["id"] not in fresh_ids
+                and e["title"] not in fresh_titles
+                and not (e["links"] and e["links"][0]["url"] in in_sheet)
+            ]
+            events = fresh + kept
             SNAPSHOT.write_text(json.dumps({"events": events}, ensure_ascii=False, indent=1), encoding="utf-8")
-            log(f"sheet: {len(events)} events")
+            log(f"sheet: {len(fresh)} from sheet + {len(kept)} kept from before")
             return events
         except Exception as e:  # noqa: BLE001
             log("sheet fetch failed; using snapshot:", e)
-    if SNAPSHOT.exists():
-        events = json.loads(SNAPSHOT.read_text(encoding="utf-8")).get("events", [])
-        events = [e for e in events if e["dates"] and e["dates"][-1]["end"] >= today.isoformat()]
-        log(f"sheet snapshot: {len(events)} events")
-        return events
-    return []
+    log(f"sheet snapshot: {len(previous)} events")
+    return previous
