@@ -29,6 +29,33 @@
 
   let EVENTS = [];
 
+  // ---------- お気に入り（この端末のブラウザの中だけに保存。サーバーには送らない） ----------
+  // イベントIDと名前を覚える。名前でも照合するのは、出典元の書き換えでIDが変わっても外れないようにするため
+  const FAV_KEY = "ito-favs";
+  const favKey = (t) => String(t || "").normalize("NFKC").replace(/\s+/g, "");
+  let FAVS = (() => { try { return JSON.parse(store.get(FAV_KEY) || "[]"); } catch { return []; } })();
+  const isFav = (e) => FAVS.some((f) => f.id === e.id || f.key === favKey(e.title));
+  function toggleFav(id) {
+    const e = EVENTS.find((x) => x.id === id);
+    if (!e) return;
+    FAVS = isFav(e) ? FAVS.filter((f) => f.id !== e.id && f.key !== favKey(e.title)) : [...FAVS, { id: e.id, key: favKey(e.title) }];
+    store.set(FAV_KEY, JSON.stringify(FAVS));
+    document.querySelectorAll(`.fav-btn[data-fav="${CSS.escape(id)}"]`).forEach((b) => setFavBtn(b, isFav(e)));
+    updateFavCount();
+    if (state.range === "fav") renderList();
+  }
+  function setFavBtn(b, on) {
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", on ? "お気に入りから外す" : "お気に入りに追加");
+    b.title = on ? "お気に入りから外す" : "お気に入りに追加";
+    b.textContent = on ? "♥" : "♡";
+  }
+  const favBtn = (e, cls = "") => `<button class="fav-btn ${cls}" data-fav="${esc(e.id)}" aria-pressed="${isFav(e)}" aria-label="${isFav(e) ? "お気に入りから外す" : "お気に入りに追加"}" title="${isFav(e) ? "お気に入りから外す" : "お気に入りに追加"}">${isFav(e) ? "♥" : "♡"}</button>`;
+  function updateFavCount() {
+    const n = EVENTS.filter(isFav).length;
+    const c = $("#favCount"); if (c) { c.textContent = n ? String(n) : ""; c.hidden = !n; }
+  }
+
   // ---------- 表示用フォーマット ----------
   const md = (d) => `${d.getMonth() + 1}月${d.getDate()}日(${WD[d.getDay()]})`;
   const JUN = (d) => (d <= 10 ? "上旬" : d <= 20 ? "中旬" : "下旬");
@@ -147,15 +174,29 @@
   // ---------- リスト ----------
   function card(e, opts) {
     const meta = [e.time, e.venue, e.area].filter(Boolean).map(esc).join("　/　");
-    return `<button class="card" data-cat="${esc(e.categories[0])}" data-id="${esc(e.id)}">
+    return `<div class="card" role="button" tabindex="0" data-cat="${esc(e.categories[0])}" data-id="${esc(e.id)}">
+      ${favBtn(e)}
       <span class="when">${esc(whenText(e, opts))}</span>
       <span class="title">${esc(e.title)}</span>
       ${meta ? `<span class="meta">${meta}</span>` : ""}
       <span class="tags">${e.categories.map((c) => `<span class="tag" data-cat="${esc(c)}">${esc(c)}</span>`).join("")}</span>
-    </button>`;
+    </div>`;
+  }
+
+  function renderFavs() {
+    const items = EVENTS.filter(isFav);
+    const next = (e) => nextRange(e)?.start || "9999";
+    const ended = (e) => e.dates.length && e.dates[e.dates.length - 1].end < todayIso;
+    items.sort((a, b) => ended(a) - ended(b) || next(a).localeCompare(next(b)));
+    $("#listView").innerHTML = `<div><h2>♥ お気に入りのイベント（${items.length}件）</h2>` +
+      (items.length
+        ? `<div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>
+           <p class="muted fav-note">お気に入りは、この端末のブラウザの中だけに保存しています（ほかの端末やブラウザには引き継がれません）。</p>`
+        : `<div class="empty">まだお気に入りはありません。<br>イベントの ♡ を押すと、ここに表示されます。</div>`) + `</div>`;
   }
 
   function renderRange() {
+    if (state.range === "fav") { renderFavs(); return; }
     const end = new Date(today); end.setDate(end.getDate() + (state.range === "week" ? 6 : 0));
     const endIso = iso(end);
     const hit = (r) => !r.approx && r.start <= endIso && r.end >= todayIso;
@@ -221,6 +262,7 @@
       ${e.dates.length > 1 && !e.dates[0].recurring ? `<p class="muted" style="font-size:13px">開催日一覧：${esc(e.dates.map(rangeText).join("、"))}</p>` : ""}
       ${e.dateText && !e.dates.length ? `<p class="muted" style="font-size:13px">出典元の表記：${esc(e.dateText)}</p>` : ""}
       <div class="dlg-actions">
+        ${favBtn(e, "fav-wide")}
         ${e.links.map((l) => `<a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}
         ${gc ? `<a class="btn" href="${esc(gc)}" target="_blank" rel="noopener">Googleカレンダーに追加</a>` : ""}
       </div>
@@ -295,6 +337,8 @@
     $("#showRecurring").onchange = (ev) => { state.showRecurring = ev.target.checked; render(); };
 
     document.addEventListener("click", (ev) => {
+      const fav = ev.target.closest(".fav-btn");
+      if (fav) { ev.stopPropagation(); toggleFav(fav.dataset.fav); return; }
       const evBtn = ev.target.closest("[data-id]");
       if (evBtn && !ev.target.closest("dialog")) { openEvent(evBtn.dataset.id); return; }
       const more = ev.target.closest(".more");
@@ -302,7 +346,13 @@
       const k = more?.dataset.day || (day && window.matchMedia("(max-width: 720px)").matches ? day.dataset.day : null);
       if (k) { state.selected = state.selected === k ? null : k; renderCalendar(); if (state.selected) $("#dayPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     });
-    $("#eventDialog").addEventListener("click", (ev) => { if (ev.target.id === "eventDialog") ev.target.close(); });
+    // カード（div）をキーボードでも開けるように
+    document.addEventListener("keydown", (ev) => {
+      const c = ev.target.closest?.(".card[role=button]");
+      if (c && ev.target === c && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); openEvent(c.dataset.id); }
+    });
+    $("#eventDialog").addEventListener("click", (ev) => {
+      if (ev.target.id === "eventDialog") ev.target.close(); });
     $("#newMore").onclick = () => { newExpanded = !newExpanded; renderNew(); };
 
     const url = window.SITE_CONFIG?.submitUrl;
@@ -327,6 +377,7 @@
       console.error(err);
     }
     buildFilters();
+    updateFavCount();
     renderNew();
     if (window.matchMedia("(max-width: 720px)").matches) state.selected = todayIso;
     render();

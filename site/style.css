@@ -168,6 +168,22 @@ button { font: inherit; color: inherit; }
 .text-btn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
 .range-btns { display: inline-flex; gap: 4px; margin-left: 4px; }
 .range-btns .text-btn { margin-left: 0; }
+/* お気に入り */
+.card { position: relative; }
+.card > .when { padding-right: 30px; }
+.card > .fav-btn { position: absolute; top: 6px; right: 6px; }
+.fav-btn { border: 0; background: transparent; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1;
+  color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.fav-btn:hover { background: var(--surface-2); }
+.fav-btn[aria-pressed="true"] { color: #e03131; }
+.fav-btn.fav-wide { width: 40px; height: 36px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.fav-range { display: inline-flex; align-items: center; gap: 4px; }
+.fav-heart { color: #e03131; }
+.fav-range[aria-pressed="true"] .fav-heart { color: #fff; }
+.fav-count { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #e03131; color: #fff; font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; }
+.fav-count[hidden] { display: none; }
+.fav-note { font-size: 12.5px; margin: 10px 0 0; }
 .week-page h1 { font-family: "Zen Maru Gothic", sans-serif; font-size: 24px; margin: 22px 0 6px; }
 .week-day h2 { font-family: "Zen Maru Gothic", sans-serif; font-size: 18px; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
 .week-page .card .title a { color: inherit; }
@@ -237,7 +253,8 @@ dialog::backdrop { background: rgba(10, 20, 25, .45); }
   .month-nav { gap: 4px; }
   .month-nav h1 { font-size: 17px; min-width: 0; margin: 0 2px; white-space: nowrap; }
   .text-btn { padding: 0 10px; white-space: nowrap; }
-  .range-btns { margin-left: 2px; }
+  .month-nav { flex-wrap: wrap; }
+  .range-btns { width: 100%; margin: 8px 0 0; }
   .toolbar { margin-top: 14px; }
   .day { min-height: 58px; padding: 3px 2px; align-items: center; cursor: pointer; }
   .day .ev, .day .more { display: none; }
