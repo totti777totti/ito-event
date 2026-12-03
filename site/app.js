@@ -19,7 +19,7 @@
   const state = {
     y: today.getFullYear(),
     m: today.getMonth(),
-    view: store.get("ito-view") === "list" ? "list" : "calendar",
+    view: store.get("ito-view") === "calendar" ? "calendar" : "list",
     cats: new Set(),
     area: "",
     showRecurring: true,
@@ -268,6 +268,7 @@
       if (data.updatedAt) {
         const u = new Date(data.updatedAt);
         $("#updatedAt").textContent = `（最終更新：${u.getFullYear()}年${u.getMonth() + 1}月${u.getDate()}日 ${String(u.getHours()).padStart(2, "0")}:${String(u.getMinutes()).padStart(2, "0")}）`;
+        $("#headerUpdated").textContent = `更新：${u.getMonth() + 1}月${u.getDate()}日`;
       }
     } catch (err) {
       $("#calGrid").innerHTML = `<div class="empty" style="grid-column:1/-1">イベント情報を読み込めませんでした。時間をおいて再度お試しください。</div>`;

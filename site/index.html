@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>伊東イベントカレンダー（非公式）</title>
+<title>伊東市イベントカレンダー（非公式）</title>
 <meta name="description" content="静岡県伊東市のイベント・祭り・花火・マルシェ情報をカレンダーでまとめて見られる非公式サイト。ボランティア運営。">
-<meta property="og:title" content="伊東イベントカレンダー（非公式）">
+<meta property="og:title" content="伊東市イベントカレンダー（非公式）">
 <meta property="og:description" content="伊東市のイベントをカレンダーでまとめてチェック。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e6e8c'/><path d='M4 21c4-4 8 4 12 0s8 4 12 0v7H4z' fill='%23fff'/><circle cx='22' cy='10' r='4' fill='%23ffb347'/></svg>">
@@ -20,13 +20,13 @@
     <a class="brand" href="./">
       <span class="brand-mark" aria-hidden="true"></span>
       <span>
-        <span class="brand-name">伊東イベントカレンダー</span>
-        <span class="brand-sub">非公式・ボランティア運営</span>
+        <span class="brand-name">伊東市イベントカレンダー</span>
+        <span class="brand-sub">非公式・非営利・ボランティア運営<span id="headerUpdated"></span></span>
       </span>
     </a>
     <nav class="header-nav">
       <a href="about.html">このサイトについて</a>
-      <a class="btn-submit" id="submitLink" href="about.html#submit">イベント掲載依頼</a>
+      <a class="btn-submit" id="submitLink" href="about.html#submit">イベント掲載依頼（無料！）</a>
     </nav>
   </div>
 </header>
@@ -40,8 +40,8 @@
       <button class="text-btn" id="todayBtn">今日</button>
     </div>
     <div class="view-toggle" role="tablist">
-      <button role="tab" data-view="calendar" aria-selected="true">カレンダー</button>
-      <button role="tab" data-view="list" aria-selected="false">リスト</button>
+      <button role="tab" data-view="calendar" aria-selected="false">カレンダー</button>
+      <button role="tab" data-view="list" aria-selected="true">リスト</button>
     </div>
   </section>
 
@@ -59,7 +59,7 @@
     </div>
   </section>
 
-  <section id="calendarView" class="calendar" aria-label="月間カレンダー">
+  <section id="calendarView" class="calendar" aria-label="月間カレンダー" hidden>
     <div class="cal-head" aria-hidden="true">
       <span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span>
     </div>
@@ -67,7 +67,7 @@
     <div class="day-panel" id="dayPanel" hidden></div>
   </section>
 
-  <section id="listView" class="list" aria-label="イベント一覧" hidden></section>
+  <section id="listView" class="list" aria-label="イベント一覧"></section>
 
   <section class="extra" id="extraSection">
     <h2>開催中・通年のイベント</h2>
@@ -85,7 +85,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <p class="footer-title">伊東イベントカレンダー（非公式）</p>
+      <p class="footer-title">伊東市イベントカレンダー（非公式）</p>
       <p>伊東市・伊東観光協会の公式サイトではありません。</p>
       <p>運営：<a href="https://planet-law.com/" rel="noopener">プラネット行政書士事務所</a>（地域貢献活動として運営）</p>
     </div>

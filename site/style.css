@@ -65,6 +65,7 @@ button { font: inherit; color: inherit; }
 }
 .brand-name { display: block; font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 18px; line-height: 1.2; }
 .brand-sub { display: block; font-size: 11px; color: var(--muted); }
+#headerUpdated:not(:empty)::before { content: "｜"; margin: 0 4px; }
 .header-nav { display: flex; align-items: center; gap: 14px; font-size: 13px; }
 .header-nav a { text-decoration: none; }
 .btn-submit { background: var(--accent); color: #fff !important; padding: 7px 12px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
@@ -100,6 +101,7 @@ button { font: inherit; color: inherit; }
 .check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
 /* category colors */
+.card:not([data-cat]), .tag:not([data-cat]) { --c: var(--c-other); }
 [data-cat="花火"] { --c: var(--c-hanabi); }
 [data-cat="祭り"] { --c: var(--c-matsuri); }
 [data-cat="市・マルシェ"] { --c: var(--c-ichi); }
@@ -157,7 +159,6 @@ button { font: inherit; color: inherit; }
 .list h2 { font-family: "Zen Maru Gothic", sans-serif; font-size: 18px; margin: 4px 0 8px; }
 .card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
 .card {
-  --c: var(--c-other);
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c);
   border-radius: 12px; padding: 12px 14px; text-align: left; cursor: pointer; width: 100%;
   display: flex; flex-direction: column; gap: 4px;
@@ -167,7 +168,7 @@ button { font: inherit; color: inherit; }
 .card .title { font-weight: 700; font-size: 15px; line-height: 1.4; }
 .card .meta { font-size: 12.5px; color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; }
-.tag { --c: var(--c-other); font-size: 11px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--text); }
+.tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--text); }
 .empty { color: var(--muted); padding: 24px; text-align: center; background: var(--surface); border-radius: 12px; border: 1px dashed var(--line); }
 
 .extra { margin-top: 28px; }
@@ -208,6 +209,10 @@ dialog::backdrop { background: rgba(10, 20, 25, .45); }
 @media (max-width: 720px) {
   .header-nav a:not(.btn-submit) { display: none; }
   .brand-name { font-size: 16px; }
+  .header-inner { flex-wrap: wrap; row-gap: 6px; padding: 8px 0; }
+  .brand-name { white-space: nowrap; }
+  .header-nav { margin-left: auto; }
+  .btn-submit { padding: 5px 12px; font-size: 12.5px; }
   .month-nav h1 { font-size: 19px; min-width: 6.5em; }
   .toolbar { margin-top: 14px; }
   .day { min-height: 58px; padding: 3px 2px; align-items: center; cursor: pointer; }

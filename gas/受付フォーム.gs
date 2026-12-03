@@ -1,5 +1,5 @@
 /**
- * 伊東イベントカレンダー 受付フォーム 連携スクリプト（Google Apps Script）
+ * 伊東市イベントカレンダー 受付フォーム 連携スクリプト（Google Apps Script）
  *
  * 1つのフォームで次の3種類の依頼を受け付けます。
  *   ・新しいイベントの掲載依頼
@@ -89,7 +89,7 @@ function setup() {
   if (formId) {
     form = FormApp.openById(formId);
   } else {
-    form = FormApp.create('伊東イベントカレンダー 受付フォーム（掲載依頼・修正・掲載停止）');
+    form = FormApp.create('伊東市イベントカレンダー 受付フォーム（掲載依頼・修正・掲載停止）');
     buildForm_(form);
     form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
     props.setProperty('FORM_ID', form.getId());
@@ -119,7 +119,7 @@ function setup() {
 
 function buildForm_(form) {
   form.setDescription(
-    '非公式のイベントカレンダー「伊東イベントカレンダー」（' + CONFIG.SITE_URL + '　運営：プラネット行政書士事務所）の受付フォームです。\n' +
+    '非公式のイベントカレンダー「伊東市イベントカレンダー」（' + CONFIG.SITE_URL + '　運営：プラネット行政書士事務所）の受付フォームです。\n' +
     '・伊東市内で開催されるイベントの掲載依頼（無料）\n' +
     '・掲載内容の修正のご依頼\n' +
     '・掲載停止のご依頼\n' +
@@ -150,7 +150,7 @@ function buildForm_(form) {
   form.addTextItem().setTitle(Q.fee).setHelpText('例：無料、500円（小学生以下無料）');
   form.addTextItem().setTitle(Q.organizer).setRequired(true);
   form.addCheckboxItem().setTitle(Q.consent).setRequired(true)
-    .setChoiceValues(['入力内容を伊東イベントカレンダーに掲載することに同意します（次のページのご連絡先は掲載しません）。表記を整えるため、内容を一部編集する場合があります。']);
+    .setChoiceValues(['入力内容を伊東市イベントカレンダーに掲載することに同意します（次のページのご連絡先は掲載しません）。表記を整えるため、内容を一部編集する場合があります。']);
 
   // 3ページ目：修正・停止
   const pFix = form.addPageBreakItem().setTitle('修正・掲載停止のご依頼')
@@ -222,7 +222,7 @@ function onFormSubmitHandler(e) {
   ];
   let subject, lines;
   if (kind === KIND.NEW) {
-    subject = '【伊東イベントカレンダー】掲載依頼：' + v('title');
+    subject = '【伊東市イベントカレンダー】掲載依頼：' + v('title');
     lines = [
       '新しいイベントの掲載依頼が届きました。', '',
       'イベント名：' + v('title'),
@@ -236,7 +236,7 @@ function onFormSubmitHandler(e) {
       '→ 内容を確認し、スプレッドシートの「承認」列で「OK」を選ぶと、数分でサイトに掲載されます。']);
   } else {
     const isStop = kind === KIND.STOP;
-    subject = '【伊東イベントカレンダー】' + (isStop ? '掲載停止の依頼' : '修正依頼') + '：' + v('target');
+    subject = '【伊東市イベントカレンダー】' + (isStop ? '掲載停止の依頼' : '修正依頼') + '：' + v('target');
     lines = [
       kind + 'が届きました。', '',
       '対象のイベント：' + v('target') + (v('targetDate') ? '（' + v('targetDate') + '）' : ''),
