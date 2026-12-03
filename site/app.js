@@ -45,13 +45,17 @@
     return `${md(a)}〜${md(b)}`;
   }
 
-  function whenText(e, { inMonth } = {}) {
+  function whenText(e, { inMonth, upcoming } = {}) {
     if (!e.dates.length) return e.ongoing ? "開催中・通年" : "日程要確認";
     if (e.dates[0].recurring) {
       const days = [...new Set(e.dates.map((r) => parse(r.start).getDay()))].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((d) => WD[d]).join("・");
       return `毎週${days}曜日`;
     }
     let ranges = e.dates;
+    if (upcoming) {
+      const f = ranges.filter((r) => r.end >= todayIso);
+      if (f.length) ranges = f;
+    }
     if (inMonth) {
       const f = ranges.filter((r) => overlapsMonth(r, inMonth.y, inMonth.m));
       if (f.length) ranges = f;
@@ -209,6 +213,26 @@
     $("#eventDialog").showModal();
   }
 
+  // ---------- 本日の新着 ----------
+  const NEW_LIMIT = window.matchMedia("(max-width: 720px)").matches ? 3 : 6; // スマホでは3件まで
+  let newExpanded = false;
+  function renderNew() {
+    const items = EVENTS.filter((e) => e.addedAt === todayIso && (!e.dates.length || e.dates[e.dates.length - 1].end >= todayIso))
+      .sort((a, b) => (nextRange(a)?.start || "9").localeCompare(nextRange(b)?.start || "9"));
+    const label = `本日（${today.getMonth() + 1}/${today.getDate()}）の新着`;
+    $("#newSection").hidden = false;
+    $("#newTitleText").textContent = items.length ? `${label}（${items.length}件）` : label;
+    if (!items.length) {
+      $("#newList").innerHTML = `<p class="muted new-empty">本日の新着イベントはまだありません。情報は毎朝6時ごろに更新します。</p>`;
+      $("#newMore").hidden = true;
+      return;
+    }
+    const shown = newExpanded ? items : items.slice(0, NEW_LIMIT);
+    $("#newList").innerHTML = shown.map((e) => card(e, { upcoming: true })).join("");
+    $("#newMore").hidden = items.length <= NEW_LIMIT;
+    $("#newMore").textContent = newExpanded ? "たたむ" : `すべて見る（${items.length}件）`;
+  }
+
   // ---------- 全体描画 ----------
   function render() {
     $("#monthLabel").textContent = `${state.y}年 ${state.m + 1}月`;
@@ -252,6 +276,7 @@
       if (k) { state.selected = state.selected === k ? null : k; renderCalendar(); if (state.selected) $("#dayPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     });
     $("#eventDialog").addEventListener("click", (ev) => { if (ev.target.id === "eventDialog") ev.target.close(); });
+    $("#newMore").onclick = () => { newExpanded = !newExpanded; renderNew(); };
 
     const url = window.SITE_CONFIG?.submitUrl;
     if (url) {
@@ -275,6 +300,7 @@
       console.error(err);
     }
     buildFilters();
+    renderNew();
     if (window.matchMedia("(max-width: 720px)").matches) state.selected = todayIso;
     render();
   }

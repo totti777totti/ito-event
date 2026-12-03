@@ -321,6 +321,27 @@ def load_manual() -> list[dict]:
     return out
 
 
+FIRST_SEEN = ROOT / "data" / "first_seen.json"
+
+
+def mark_first_seen(events: list[dict], today: dt.date) -> None:
+    """各イベントに addedAt（初めて掲載した日）を付ける。
+    同じイベントのIDが変わっても新着扱いにならないよう、イベント名でも照合する"""
+    import merge
+
+    seen = {"ids": {}, "titles": {}}
+    if FIRST_SEEN.exists():
+        seen = json.loads(FIRST_SEEN.read_text(encoding="utf-8"))
+    for e in events:
+        key = merge._key(e["title"])
+        date = seen["ids"].get(e["id"]) or (seen["titles"].get(key) if key else None) or today.isoformat()
+        e["addedAt"] = date
+        seen["ids"].setdefault(e["id"], date)
+        if key:
+            seen["titles"].setdefault(key, date)
+    FIRST_SEEN.write_text(json.dumps(seen, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+
+
 def main():
     today = dt.datetime.now(JST).date()
     events = []
@@ -387,6 +408,12 @@ def main():
     # 1年以上前に終わったものは除外
     cutoff = today - dt.timedelta(days=365)
     events = [e for e in events if not e["dates"] or e["dates"][-1]["end"] >= cutoff.isoformat()]
+
+    # 新着の判定用に、各イベントを初めて掲載した日を付ける
+    try:
+        mark_first_seen(events, today)
+    except Exception as e:  # noqa: BLE001
+        log("first_seen failed:", e)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(

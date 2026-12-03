@@ -2,7 +2,10 @@ name: イベント情報の更新と公開
 
 on:
   schedule:
-    - cron: "0 21 * * *"    # 毎日 日本時間 6:00 に巡回（UTC 21:00）。GitHubの混雑で数分〜数十分遅れることがあります
+    # 毎日 日本時間 5:23 に巡回（UTC 20:23）。0分ちょうどはGitHubが混雑して実行が遅れたり飛ばされたりするため、半端な時刻にしている
+    - cron: "23 20 * * *"
+    # 予備：日本時間 6:47（UTC 21:47）。1回目が動かなかったときのため。2回動いても結果は同じ
+    - cron: "47 21 * * *"
   push:
     branches: [main]
   workflow_dispatch: {}      # 手動実行ボタン
@@ -36,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/events.json site/index.html data/sheet_events.json data/city_pages.json
+          git add site/events.json site/index.html data/sheet_events.json data/city_pages.json data/first_seen.json
           git diff --cached --quiet || git commit -m "イベント情報を自動更新"
           git pull --rebase -X theirs || true
           git push || true
