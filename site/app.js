@@ -253,7 +253,9 @@
     $("#eventDialog").addEventListener("click", (ev) => { if (ev.target.id === "eventDialog") ev.target.close(); });
 
     const url = window.SITE_CONFIG?.submitUrl;
-    if (url) { const a = $("#submitLink"); a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    if (url) {
+      ["#submitLink", "#footerSubmitLink"].forEach((s) => { const a = $(s); if (a) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } });
+    }
   }
 
   async function init() {

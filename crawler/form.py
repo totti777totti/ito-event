@@ -1,6 +1,6 @@
 """掲載依頼フォームで承認（OK）されたイベントの取り込み
 
-data/form_events.json は、スプレッドシートの Apps Script（gas/掲載依頼フォーム.gs）が
+data/form_events.json は、スプレッドシートの Apps Script（gas/受付フォーム.gs）が
 「承認」列で OK になった行だけを書き出して GitHub に保存するファイル。
 担当者名・メール・電話番号は含まれない。
 """
@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +21,29 @@ def _d(s: str) -> dt.date | None:
         return dt.date.fromisoformat(s[:10])
     except (ValueError, TypeError):
         return None
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize("NFKC", s or "")
+    return re.sub(r"[\s「」『』【】()（）〜~・、。!！?？\-ー―]", "", s).lower()
+
+
+def apply_hidden(events: list[dict], log=print) -> list[dict]:
+    """掲載停止の依頼で「非表示にする」になったイベントを除く（イベント名で照合）"""
+    if not FORM_FILE.exists():
+        return events
+    hidden = [_norm(t) for t in json.loads(FORM_FILE.read_text(encoding="utf-8")).get("hiddenTitles", [])]
+    hidden = [h for h in hidden if len(h) >= 3]
+    if not hidden:
+        return events
+    kept = []
+    for e in events:
+        t = _norm(e.get("title", ""))
+        if any(h == t or (len(h) >= 5 and (h in t or t in h)) for h in hidden):
+            log(f"hidden by request: {e.get('title')}")
+            continue
+        kept.append(e)
+    return kept
 
 
 def load_form_events(today: dt.date, parse_dates, categorize, area_of, valid_cats, log=print) -> list[dict]:

@@ -351,6 +351,14 @@ def main():
 
     events += load_manual()
 
+    # 掲載停止の依頼で「非表示にする」になったものを除く
+    try:
+        import form
+
+        events = form.apply_hidden(events, log)
+    except Exception as e:  # noqa: BLE001
+        log("hidden filter failed:", e)
+
     # 日程が確定していないもの（開催中・通年を除く）は掲載しない
     events = [e for e in events if e["dates"] or e.get("ongoing")]
 

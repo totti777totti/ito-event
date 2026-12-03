@@ -53,10 +53,14 @@
     </ul>
 
     <h2 id="submit">イベント掲載依頼・掲載内容の修正・掲載停止のご依頼</h2>
-    <p>伊東市内で開催されるイベントであれば、主催者の方からの掲載依頼を受け付けています（無料）。<br>
-    掲載内容の誤りのご指摘や、掲載の停止をご希望の場合も、お気軽にご連絡ください。速やかに対応いたします。</p>
-    <p id="submitBox"><a class="btn primary" href="https://planet-law.com/" rel="noopener">プラネット行政書士事務所へのお問い合わせ</a></p>
-    <p class="muted">お知らせいただきたい内容：イベント名／開催日・時間／会場／公式サイトのURL／主催者名・ご連絡先</p>
+    <p>次のご依頼は、すべて下の受付フォームで承っています。</p>
+    <ul>
+      <li><strong>新しいイベントの掲載依頼</strong>：伊東市内で開催されるイベントを無料で掲載します。</li>
+      <li><strong>掲載内容の修正依頼</strong>：日時・会場などに誤りがあればお知らせください。</li>
+      <li><strong>掲載停止の依頼</strong>：主催者・関係者の方からのご依頼で、掲載を取りやめます。</li>
+    </ul>
+    <p>内容を確認したうえで、速やかに対応いたします。ご連絡先はサイトには掲載しません。</p>
+    <p id="submitBox"><span class="btn" aria-disabled="true">受付フォームは準備中です</span></p>
 
     <h2 id="disclaimer">免責事項</h2>
     <ul>
@@ -81,7 +85,7 @@
     var url = window.SITE_CONFIG && window.SITE_CONFIG.submitUrl;
     if (url) {
       document.getElementById("submitBox").innerHTML =
-        '<a class="btn primary" href="' + encodeURI(url) + '" target="_blank" rel="noopener">掲載依頼フォームを開く ↗</a>';
+        '<a class="btn primary" href="' + encodeURI(url) + '" target="_blank" rel="noopener">受付フォームを開く（掲載依頼・修正・掲載停止） ↗</a>';
     }
   })();
 </script>
