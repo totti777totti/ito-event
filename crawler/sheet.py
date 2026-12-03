@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import csv
+from difflib import SequenceMatcher
 import datetime as dt
 import io
 import json
@@ -64,16 +65,36 @@ def load_overrides() -> dict:
     return json.loads(OVERRIDES.read_text(encoding="utf-8")).get("overrides", {})
 
 
+def _similar_title(a: str, b: str) -> bool:
+    """同じイベントの書き直しとみなせるほどタイトルが似ているか"""
+    import merge
+
+    ka, kb = merge._key(a), merge._key(b)
+    if not ka or not kb:
+        return ka == kb
+    short, long_ = sorted((ka, kb), key=len)
+    return (len(short) >= 4 and short in long_) or SequenceMatcher(None, ka, kb, autojunk=False).ratio() >= 0.6
+
+
+def _latest_rows(rows: list[dict]) -> list[dict]:
+    """同じ掲載元URLで、タイトルも似ている行（同じイベントの更新）は、いちばん下（最新）の行だけを使う。
+    1つの記事や投稿に複数のイベントが載っている場合は、タイトルが違うので別々に残す"""
+    drop = set()
+    for i, r in enumerate(rows):
+        u = (r.get("掲載元URL") or "").strip()
+        if not u:
+            continue
+        for j in range(i + 1, len(rows)):
+            if (rows[j].get("掲載元URL") or "").strip() == u and _similar_title(r.get("タイトル", ""), rows[j].get("タイトル", "")):
+                drop.add(i)
+                break
+    return [r for i, r in enumerate(rows) if i not in drop]
+
+
 def rows_to_events(rows: list[dict], today: dt.date, parse_dates, categorize, area_of) -> list[dict]:
     events = []
     overrides = load_overrides()
-    # 同じ掲載元URLの行が複数あれば、いちばん下（最新）の行だけを使う
-    last_row = {}
-    for i, r in enumerate(rows):
-        u = (r.get("掲載元URL") or "").strip()
-        if u:
-            last_row[u] = i
-    rows = [r for i, r in enumerate(rows) if last_row.get((r.get("掲載元URL") or "").strip(), i) == i]
+    rows = _latest_rows(rows)
     for i, r in enumerate(rows):
         g = lambda k: unicodedata.normalize("NFKC", (r.get(k) or "")).strip()  # noqa: E731
         title, when, venue, url, flag = g("タイトル"), g("日時"), g("会場"), (r.get("掲載元URL") or "").strip(), g("掲載")
