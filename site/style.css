@@ -132,6 +132,8 @@ button { font: inherit; color: inherit; }
 .day:nth-child(7n+1) { border-left: 0; }
 .day.out { background: var(--surface-2); }
 .day.out .num { opacity: .45; }
+.day.past { background: var(--surface-2); }
+.day.past > * { opacity: .4; filter: grayscale(1); }
 .day.today { background: var(--today); }
 .day.today .num { background: var(--accent); color: #fff !important; border-radius: 999px; padding: 0 7px; }
 .num { font-size: 12px; font-weight: 700; align-self: flex-start; }

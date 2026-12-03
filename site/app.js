@@ -113,6 +113,7 @@
       const cls = ["day"];
       if (d.getMonth() !== state.m) cls.push("out");
       if (k === todayIso) cls.push("today");
+      if (k < todayIso) cls.push("past");
       if (d.getDay() === 0) cls.push("sun");
       if (d.getDay() === 6) cls.push("sat");
       if (state.selected === k) cls.push("selected");
