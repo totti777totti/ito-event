@@ -20,7 +20,7 @@
 
 // ===== 設定（ここだけ書き換えてください） =====
 const CONFIG = {
-  GITHUB_OWNER: '',            // GitHubのユーザー名（例：planet-gyosei）
+  GITHUB_OWNER: 'totti777totti', // GitHubのユーザー名
   GITHUB_REPO: 'ito-event',
   GITHUB_BRANCH: 'main',
   GITHUB_PATH: 'data/form_events.json',
