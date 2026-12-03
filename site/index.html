@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204c">
+<link rel="stylesheet" href="style.css?v=20261204d">
 <!-- JSON-LD:START -->
 <script type="application/ld+json">
 {
@@ -834,8 +834,11 @@
       <button class="icon-btn" id="prevMonth" aria-label="前の月">‹</button>
       <h1 id="monthLabel" aria-live="polite"></h1>
       <button class="icon-btn" id="nextMonth" aria-label="次の月">›</button>
-      <button class="text-btn" id="todayBtn">今日</button>
-      <a class="text-btn week-btn" href="week.html">今週<span class="wide-only">のイベント</span></a>
+      <span class="range-btns" role="group" aria-label="表示する期間">
+        <button class="text-btn range-btn" data-range="month" aria-pressed="true">今月</button>
+        <button class="text-btn range-btn" data-range="week" aria-pressed="false">今週</button>
+        <button class="text-btn range-btn" data-range="today" aria-pressed="false">今日</button>
+      </span>
     </div>
     <div class="view-toggle" role="tablist">
       <button role="tab" data-view="calendar" aria-selected="false">カレンダー</button>
@@ -935,6 +938,6 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261204c"></script>
+<script src="app.js?v=20261204d"></script>
 </body>
 </html>
