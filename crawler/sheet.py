@@ -66,6 +66,13 @@ def load_overrides() -> dict:
 def rows_to_events(rows: list[dict], today: dt.date, parse_dates, categorize, area_of) -> list[dict]:
     events = []
     overrides = load_overrides()
+    # 同じ掲載元URLの行が複数あれば、いちばん下（最新）の行だけを使う
+    last_row = {}
+    for i, r in enumerate(rows):
+        u = (r.get("掲載元URL") or "").strip()
+        if u:
+            last_row[u] = i
+    rows = [r for i, r in enumerate(rows) if last_row.get((r.get("掲載元URL") or "").strip(), i) == i]
     for i, r in enumerate(rows):
         g = lambda k: unicodedata.normalize("NFKC", (r.get(k) or "")).strip()  # noqa: E731
         title, when, venue, url, flag = g("タイトル"), g("日時"), g("会場"), (r.get("掲載元URL") or "").strip(), g("掲載")
