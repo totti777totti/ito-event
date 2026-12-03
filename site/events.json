@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T17:25+09:00",
+ "updatedAt": "2026-12-03T17:53+09:00",
  "events": [
   {
    "id": "itospa-54711",
@@ -875,6 +875,151 @@
    "source": {
     "name": "伊豆・伊東観光ガイド（伊東観光協会）",
     "url": "https://itospa.com/"
+   }
+  },
+  {
+   "id": "city-13358-2",
+   "title": "Dance&MusicShow",
+   "dates": [
+    {
+     "start": "2026-12-27",
+     "end": "2026-12-27"
+    }
+   ],
+   "dateText": "令和8年12月27日(日曜日)13:30開場 14:00開演",
+   "ongoing": false,
+   "time": "13:30開場 14:00開演",
+   "venue": "ひぐらし会館ホール",
+   "area": "伊東市街地",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "fee": "チケット:1,000円",
+   "links": [
+    {
+     "label": "伊東市のページを見る",
+     "url": "https://www.city.ito.shizuoka.jp/gyosei/bunka_sports/13358.html"
+    }
+   ],
+   "source": {
+    "name": "伊東市公式サイト",
+    "url": "https://www.city.ito.shizuoka.jp/"
+   }
+  },
+  {
+   "id": "city-13358-3",
+   "title": "伊豆ビエンナーレ2027",
+   "dates": [
+    {
+     "start": "2027-03-11",
+     "end": "2027-03-30"
+    }
+   ],
+   "dateText": "会期:令和9年3月11日(木曜日)から令和9年3月30日(火曜日)まで ※17日(水曜日)24日(水曜日)は休館日 開場時間:9:00~17:00(最終日は15:00まで)",
+   "ongoing": false,
+   "time": "9:00~17:00(最終日は15:00まで)",
+   "venue": "池田20世紀美術館 地下展示室",
+   "area": "伊豆高原",
+   "categories": [
+    "文化・クラフト"
+   ],
+   "fee": "",
+   "links": [
+    {
+     "label": "伊東市のページを見る",
+     "url": "https://www.city.ito.shizuoka.jp/gyosei/bunka_sports/13358.html"
+    }
+   ],
+   "source": {
+    "name": "伊東市公式サイト",
+    "url": "https://www.city.ito.shizuoka.jp/"
+   }
+  },
+  {
+   "id": "city-13360-4",
+   "title": "第2回ジオパーク伊豆ウォーキング",
+   "dates": [
+    {
+     "start": "2027-02-20",
+     "end": "2027-02-20"
+    }
+   ],
+   "dateText": "令和9年2月20日(土曜日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "神奈川県小田原市~伊東市",
+   "area": "伊東市街地",
+   "categories": [
+    "スポーツ"
+   ],
+   "fee": "8,000円",
+   "links": [
+    {
+     "label": "伊東市のページを見る",
+     "url": "https://www.city.ito.shizuoka.jp/gyosei/bunka_sports/13360.html"
+    }
+   ],
+   "source": {
+    "name": "伊東市公式サイト",
+    "url": "https://www.city.ito.shizuoka.jp/"
+   }
+  },
+  {
+   "id": "city-14370",
+   "title": "伊東市文化財管理センター企画展「文豪・尾崎士郎~彼が過ごした伊東の時代~」",
+   "dates": [
+    {
+     "start": "2026-11-20",
+     "end": "2027-01-31"
+    }
+   ],
+   "dateText": "令和8年11月20日(金曜日)~令和9年1月31日(日曜日)",
+   "ongoing": false,
+   "time": "午前9時~午後4時30分(入館は午後4時まで)",
+   "venue": "伊東市文化財管理センター",
+   "area": "伊東市街地",
+   "categories": [
+    "文化・クラフト"
+   ],
+   "fee": "無料",
+   "links": [
+    {
+     "label": "伊東市のページを見る",
+     "url": "https://www.city.ito.shizuoka.jp/gyosei/bunka_sports/bunka/bunkashisetsu/14370.html"
+    }
+   ],
+   "source": {
+    "name": "伊東市公式サイト",
+    "url": "https://www.city.ito.shizuoka.jp/"
+   }
+  },
+  {
+   "id": "city-14665-0",
+   "title": "マンション管理セミナー&相談会",
+   "dates": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-05"
+    }
+   ],
+   "dateText": "令和8年12月5日(土曜日) 13:30~16:30(開場13:00)",
+   "ongoing": false,
+   "time": "13:30~16:30(開場13:00)",
+   "venue": "伊東市役所 大会議室",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "fee": "無料(どなたでも参加できます。)",
+   "links": [
+    {
+     "label": "伊東市のページを見る",
+     "url": "https://www.city.ito.shizuoka.jp/gyosei/soshikikarasagasu/kenchikujutakuka/kurashi_tetsuzuki/1/juutakuseisaku/14665.html"
+    }
+   ],
+   "source": {
+    "name": "伊東市公式サイト",
+    "url": "https://www.city.ito.shizuoka.jp/"
    }
   },
   {
