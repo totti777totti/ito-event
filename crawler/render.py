@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EVENTS = ROOT / "site" / "events.json"
 INDEX = ROOT / "site" / "index.html"
+WEEK = ROOT / "site" / "week.html"
 SITE_URL = "https://ito-event.planet-law.com/"
 JST = dt.timezone(dt.timedelta(hours=9))
 WD = "月火水木金土日"
@@ -152,6 +153,127 @@ def build(events: list[dict], today: dt.date) -> tuple[str, str]:
     return static_list, f'<script type="application/ld+json">\n{ld}\n</script>'
 
 
+# ---- 今週のイベント（共有用ページ site/week.html） ----------------------------
+WEEK_DAYS = 7
+LONG_DAYS = 7  # これより長く続くものは「期間中」の欄にまとめる
+
+
+def _week_card(e: dict, when: str) -> str:
+    esc = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
+    meta = "　/　".join(esc(x) for x in (when, e.get("time"), e.get("venue")) if x)
+    cat = e["categories"][0] if e["categories"] else "その他"
+    tags = "".join(f'<span class="tag" data-cat="{esc(c)}">{esc(c)}</span>' for c in e["categories"])
+    return (
+        f'<article class="card" data-cat="{esc(cat)}">'
+        f'<h3 class="title"><a href="./?e={esc(e["id"])}">{esc(e["title"])}</a></h3>'
+        + (f'<span class="meta">{meta}</span>' if meta else "")
+        + f'<span class="tags">{tags}</span></article>'
+    )
+
+
+def build_week(events: list[dict], today: dt.date) -> str:
+    days = [today + dt.timedelta(days=i) for i in range(WEEK_DAYS)]
+    first, last = days[0].isoformat(), days[-1].isoformat()
+    per_day: dict[str, list[str]] = {d.isoformat(): [] for d in days}
+    ongoing: list[tuple[str, str]] = []
+    for e in events:
+        rs = [r for r in e["dates"] if r["start"] <= last and r["end"] >= first and not r.get("approx")]
+        if not rs:
+            continue
+        long_ = e.get("ongoing") or any(
+            r.get("recurring") or r.get("openEnded")
+            or (dt.date.fromisoformat(r["end"]) - dt.date.fromisoformat(r["start"])).days >= LONG_DAYS
+            for r in rs
+        )
+        if long_:
+            when = "毎週" if rs[0].get("recurring") else _range_text(rs[0])
+            ongoing.append((e["title"], _week_card(e, when)))
+            continue
+        for r in rs:
+            d = dt.date.fromisoformat(max(r["start"], first))
+            end = dt.date.fromisoformat(min(r["end"], last))
+            while d <= end:
+                per_day[d.isoformat()].append(_week_card(e, ""))
+                d += dt.timedelta(days=1)
+
+    title = f"今週の伊東市のイベント（{_md(first)}〜{_md(last)}）"
+    sections = []
+    for d in days:
+        cards = per_day[d.isoformat()]
+        label = ("今日 " if d == today else "") + _md(d.isoformat())
+        body = "\n".join(cards) if cards else '<p class="muted">掲載中のイベントはありません</p>'
+        sections.append(f'<section class="week-day"><h2>{label}</h2>\n<div class="card-list">\n{body}\n</div></section>')
+    if ongoing:
+        body = "\n".join(c for _, c in sorted(ongoing))
+        sections.append(f'<section class="week-day"><h2>期間中・毎週のイベント</h2>\n<div class="card-list">\n{body}\n</div></section>')
+    n = sum(len(v) for v in per_day.values())
+    desc = f"{_md(first)}〜{_md(last)}に静岡県伊東市で開かれるイベント・祭り・催しの一覧（毎日更新）。"
+    return WEEK_TEMPLATE.format(title=html.escape(title), desc=html.escape(desc), sections="\n".join(sections), n=n,
+                                updated=f"{today.month}月{today.day}日")
+
+
+WEEK_TEMPLATE = """<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}｜伊東市イベントカレンダー</title>
+<meta name="description" content="{desc}運営：プラネット行政書士事務所">
+<link rel="canonical" href="https://ito-event.planet-law.com/week.html">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ito-event.planet-law.com/week.html">
+<meta property="og:site_name" content="伊東市イベントカレンダー">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ito-event.planet-law.com/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e6e8c'/><path d='M4 21c4-4 8 4 12 0s8 4 12 0v7H4z' fill='%23fff'/><circle cx='22' cy='10' r='4' fill='%23ffb347'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>
+        <span class="brand-name">伊東市イベントカレンダー</span>
+        <span class="brand-sub">非公式・非営利・非広告・ボランティア運営</span>
+      </span>
+    </a>
+    <nav class="header-nav">
+      <a href="./">カレンダーへ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap week-page">
+  <h1>{title}</h1>
+  <p class="muted">今日から7日間のイベントです（{updated}更新・{n}件）。イベント名を押すと詳しい情報を表示します。中止・変更の場合があるため、お出かけ前に主催者の最新情報をご確認ください。</p>
+{sections}
+  <p><a class="btn" href="./">カレンダーで全部のイベントを見る</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-title">伊東市イベントカレンダー（非公式）</p>
+      <p>運営：<a href="https://planet-law.com/" rel="noopener">プラネット行政書士事務所</a>（地域貢献活動として運営）</p>
+    </div>
+    <nav class="footer-links"><a href="about.html">このサイトについて・免責事項</a></nav>
+  </div>
+</footer>
+<script src="config.js"></script>
+</body>
+</html>
+"""
+
+
 def _replace(s: str, start: str, end: str, body: str) -> str:
     i, j = s.index(start) + len(start), s.index(end)
     return s[:i] + "\n" + body + "\n" + s[j:]
@@ -165,6 +287,7 @@ def main(today: dt.date | None = None) -> None:
     page = _replace(page, LIST_START, LIST_END, static_list)
     page = _replace(page, LD_START, LD_END, ld)
     INDEX.write_text(page, encoding="utf-8")
+    WEEK.write_text(build_week(data["events"], today), encoding="utf-8")
     n_ev = ld.count('"@type": "Event"')
     print(f"render: wrote {static_list.count('<article')} cards and {n_ev} events to index.html")
 

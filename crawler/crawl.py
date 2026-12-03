@@ -322,6 +322,27 @@ def load_manual() -> list[dict]:
 
 
 HIDDEN = ROOT / "data" / "hidden.json"
+CAT_OVERRIDES = ROOT / "data" / "category_overrides.json"
+
+
+def apply_category_overrides(events: list[dict], log=print) -> None:
+    """「サイト掲載一覧」タブで手直しした分類に置き換える。IDが変わっても効くよう、イベント名でも照合する"""
+    import merge
+
+    if not CAT_OVERRIDES.exists():
+        return
+    items = json.loads(CAT_OVERRIDES.read_text(encoding="utf-8")).get("items", [])
+    valid = {name for name, _ in CATEGORIES} | {"その他"}
+    by_id = {it["id"]: it for it in items}
+    by_key = {merge._key(it.get("title", "")): it for it in items if merge._key(it.get("title", ""))}
+    for e in events:
+        it = by_id.get(e["id"]) or by_key.get(merge._key(e["title"]))
+        if not it:
+            continue
+        cats = [c for c in it.get("categories", []) if c in valid]
+        if cats and cats != e["categories"]:
+            log(f"category fixed: {e['title']} {e['categories']} -> {cats}")
+            e["categories"] = cats
 
 
 def apply_listing_hidden(events: list[dict], log=print) -> list[dict]:
@@ -425,6 +446,12 @@ def main():
         events = merge.merge_duplicates(events, log)
     except Exception as e:  # noqa: BLE001
         log("merge failed:", e)
+
+    # シートの「サイト掲載一覧」タブの「分類の手直し」を反映する（data/category_overrides.json も Apps Script が書く）
+    try:
+        apply_category_overrides(events, log)
+    except Exception as e:  # noqa: BLE001
+        log("category overrides failed:", e)
 
     # シートの「サイト掲載一覧」タブで ✕ を付けたものを除く（data/hidden.json は Apps Script が書く）
     try:

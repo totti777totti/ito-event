@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/events.json site/index.html data/sheet_events.json data/city_pages.json data/first_seen.json
+          git add site/events.json site/index.html site/week.html data/sheet_events.json data/city_pages.json data/first_seen.json
           git diff --cached --quiet || git commit -m "イベント情報を自動更新"
           git pull --rebase -X theirs || true
           git push || true

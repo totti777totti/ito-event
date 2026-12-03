@@ -303,6 +303,9 @@
     renderNew();
     if (window.matchMedia("(max-width: 720px)").matches) state.selected = todayIso;
     render();
+    // ?e=イベントID で開いたときは、そのイベントの詳細を表示する（スプシの「サイトで見る」リンク・今週のページから）
+    const linked = new URLSearchParams(location.search).get("e");
+    if (linked && EVENTS.some((e) => e.id === linked)) openEvent(linked);
   }
 
   init();
