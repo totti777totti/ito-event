@@ -1,0 +1,276 @@
+(() => {
+  "use strict";
+
+  const CATS = ["花火", "祭り", "市・マルシェ", "ライトアップ", "花・自然", "スポーツ", "体験", "文化・クラフト", "その他"];
+  const WD = ["日", "月", "火", "水", "木", "金", "土"];
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const todayIso = iso(today);
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
+  };
+
+  const state = {
+    y: today.getFullYear(),
+    m: today.getMonth(),
+    view: store.get("ito-view") === "list" ? "list" : "calendar",
+    cats: new Set(),
+    area: "",
+    showRecurring: true,
+    selected: null,
+  };
+
+  let EVENTS = [];
+
+  // ---------- 表示用フォーマット ----------
+  const md = (d) => `${d.getMonth() + 1}月${d.getDate()}日(${WD[d.getDay()]})`;
+  const JUN = (d) => (d <= 10 ? "上旬" : d <= 20 ? "中旬" : "下旬");
+
+  function rangeText(r) {
+    const a = parse(r.start), b = parse(r.end);
+    if (r.approx) {
+      const s = `${a.getMonth() + 1}月${JUN(a.getDate())}`;
+      const e = `${b.getMonth() + 1}月${JUN(b.getDate())}`;
+      return (s === e ? s : `${s}〜${e}`) + "頃";
+    }
+    if (r.start === r.end) return md(a);
+    if (a.getMonth() === b.getMonth()) return `${md(a)}〜${b.getDate()}日(${WD[b.getDay()]})`;
+    return `${md(a)}〜${md(b)}`;
+  }
+
+  function whenText(e, { inMonth } = {}) {
+    if (!e.dates.length) return e.ongoing ? "開催中・通年" : "日程要確認";
+    if (e.dates[0].recurring) {
+      const days = [...new Set(e.dates.map((r) => parse(r.start).getDay()))].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((d) => WD[d]).join("・");
+      return `毎週${days}曜日`;
+    }
+    let ranges = e.dates;
+    if (inMonth) {
+      const f = ranges.filter((r) => overlapsMonth(r, inMonth.y, inMonth.m));
+      if (f.length) ranges = f;
+    }
+    const t = ranges.slice(0, 4).map(rangeText).join("、");
+    return ranges.length > 4 ? `${t} ほか` : t;
+  }
+
+  const overlapsMonth = (r, y, m) => {
+    const ms = iso(new Date(y, m, 1)), me = iso(new Date(y, m + 1, 0));
+    return r.start <= me && r.end >= ms;
+  };
+
+  const nextRange = (e) => e.dates.find((r) => r.end >= todayIso) || e.dates[e.dates.length - 1];
+
+  // ---------- 絞り込み ----------
+  function visible(e) {
+    if (state.area && e.area !== state.area) return false;
+    if (state.cats.size && !e.categories.some((c) => state.cats.has(c))) return false;
+    if (!state.showRecurring && e.dates[0]?.recurring) return false;
+    return true;
+  }
+
+  // 日付 → その日に開催されるイベント
+  function occurrencesByDay(from, to) {
+    const map = new Map();
+    const f = iso(from), t = iso(to);
+    for (const e of EVENTS) {
+      if (!visible(e)) continue;
+      for (const r of e.dates) {
+        if (r.end < f || r.start > t) continue;
+        const long = (parse(r.end) - parse(r.start)) / 864e5 >= 7;
+        for (let d = parse(r.start > f ? r.start : f); iso(d) <= (r.end < t ? r.end : t); d.setDate(d.getDate() + 1)) {
+          const k = iso(d);
+          if (!map.has(k)) map.set(k, []);
+          map.get(k).push({ e, r, long });
+        }
+      }
+    }
+    // 単発 → 期間もの → 定期 の順に並べる
+    const rank = (o) => (o.r.recurring ? 2 : o.long || o.r.approx ? 1 : 0);
+    for (const list of map.values()) list.sort((a, b) => rank(a) - rank(b));
+    return map;
+  }
+
+  // ---------- カレンダー ----------
+  function renderCalendar() {
+    const first = new Date(state.y, state.m, 1);
+    const start = new Date(first); start.setDate(1 - first.getDay());
+    const end = new Date(start); end.setDate(start.getDate() + 41);
+    const occ = occurrencesByDay(start, end);
+    const weeks = Math.ceil((first.getDay() + new Date(state.y, state.m + 1, 0).getDate()) / 7);
+
+    let html = "";
+    for (let i = 0; i < weeks * 7; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      const k = iso(d);
+      const list = occ.get(k) || [];
+      const cls = ["day"];
+      if (d.getMonth() !== state.m) cls.push("out");
+      if (k === todayIso) cls.push("today");
+      if (d.getDay() === 0) cls.push("sun");
+      if (d.getDay() === 6) cls.push("sat");
+      if (state.selected === k) cls.push("selected");
+      const shown = list.slice(0, 3);
+      html += `<div class="${cls.join(" ")}" data-day="${k}" role="gridcell" aria-label="${md(d)} ${list.length}件">
+        <span class="num">${d.getDate()}</span>
+        ${shown.map(({ e, r, long }) => `<button class="ev${r.recurring || long ? " recurring" : ""}${r.approx ? " approx" : ""}" data-cat="${esc(e.categories[0])}" data-id="${esc(e.id)}" title="${esc(e.title)}">${esc(e.title)}</button>`).join("")}
+        ${list.length > 3 ? `<button class="more" data-day="${k}">ほか${list.length - 3}件</button>` : ""}
+        <span class="dots">${list.slice(0, 6).map(({ e, r }) => `<i class="dot${r.recurring ? " recurring" : ""}" data-cat="${esc(e.categories[0])}"></i>`).join("")}</span>
+      </div>`;
+    }
+    $("#calGrid").innerHTML = html;
+    renderDayPanel(occ);
+  }
+
+  function renderDayPanel(occ) {
+    const panel = $("#dayPanel");
+    if (!state.selected) { panel.hidden = true; return; }
+    const list = (occ || occurrencesByDay(parse(state.selected), parse(state.selected))).get(state.selected) || [];
+    const d = parse(state.selected);
+    panel.hidden = false;
+    panel.innerHTML = `<h3>${md(d)} のイベント（${list.length}件）</h3>` +
+      (list.length ? `<div class="card-list">${list.map(({ e }) => card(e)).join("")}</div>` : `<p class="muted">この日のイベントは見つかりませんでした。</p>`);
+  }
+
+  // ---------- リスト ----------
+  function card(e, opts) {
+    const meta = [e.time, e.venue, e.area].filter(Boolean).map(esc).join("　/　");
+    return `<button class="card" data-cat="${esc(e.categories[0])}" data-id="${esc(e.id)}">
+      <span class="when">${esc(whenText(e, opts))}</span>
+      <span class="title">${esc(e.title)}</span>
+      ${meta ? `<span class="meta">${meta}</span>` : ""}
+      <span class="tags">${e.categories.map((c) => `<span class="tag" data-cat="${esc(c)}">${esc(c)}</span>`).join("")}</span>
+    </button>`;
+  }
+
+  function renderList() {
+    const inMonth = { y: state.y, m: state.m };
+    const items = EVENTS.filter((e) => visible(e) && e.dates.some((r) => overlapsMonth(r, state.y, state.m)));
+    const firstIn = (e) => e.dates.find((r) => overlapsMonth(r, state.y, state.m)).start;
+    items.sort((a, b) => (a.dates[0].recurring - b.dates[0].recurring) || firstIn(a).localeCompare(firstIn(b)));
+    $("#listView").innerHTML = items.length
+      ? `<div><h2>${state.y}年${state.m + 1}月のイベント（${items.length}件）</h2><div class="card-list">${items.map((e) => card(e, { inMonth })).join("")}</div></div>`
+      : `<div class="empty">この月に該当するイベントはまだ登録されていません。<br>前後の月もご覧ください。</div>`;
+  }
+
+  function renderExtra() {
+    const items = EVENTS.filter((e) => visible(e) && !e.dates.length);
+    $("#extraSection").hidden = !items.length;
+    $("#extraList").innerHTML = items.map((e) => card(e)).join("");
+  }
+
+  // ---------- 詳細ダイアログ ----------
+  function gcalUrl(e) {
+    const r = nextRange(e);
+    if (!r || r.approx) return null;
+    const end = parse(r.end); end.setDate(end.getDate() + 1);
+    const p = new URLSearchParams({
+      action: "TEMPLATE",
+      text: e.title,
+      dates: `${r.start.replaceAll("-", "")}/${iso(end).replaceAll("-", "")}`,
+      details: [e.time && `時間：${e.time}`, "最新情報は主催者・出典元でご確認ください。", location.href.split("#")[0]].filter(Boolean).join("\n"),
+      location: e.venue ? `${e.venue}（静岡県伊東市）` : "静岡県伊東市",
+    });
+    return `https://calendar.google.com/calendar/render?${p}`;
+  }
+
+  function openEvent(id) {
+    const e = EVENTS.find((x) => x.id === id);
+    if (!e) return;
+    const gc = gcalUrl(e);
+    const rows = [
+      ["日程", whenText(e)],
+      ["時間", e.time],
+      ["会場", e.venue],
+      ["エリア", e.area],
+    ].filter(([, v]) => v);
+    $("#dlgBody").innerHTML = `
+      <div class="tags">${e.categories.map((c) => `<span class="tag" data-cat="${esc(c)}">${esc(c)}</span>`).join("")}</div>
+      <h2 id="dlgTitle">${esc(e.title)}</h2>
+      ${e.summary ? `<p>${esc(e.summary)}</p>` : ""}
+      <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      ${e.dates.length > 1 && !e.dates[0].recurring ? `<p class="muted" style="font-size:13px">開催日一覧：${esc(e.dates.map(rangeText).join("、"))}</p>` : ""}
+      ${e.dateText && !e.dates.length ? `<p class="muted" style="font-size:13px">出典元の表記：${esc(e.dateText)}</p>` : ""}
+      <div class="dlg-actions">
+        ${e.links.map((l) => `<a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}
+        ${gc ? `<a class="btn" href="${esc(gc)}" target="_blank" rel="noopener">Googleカレンダーに追加</a>` : ""}
+      </div>
+      <p class="src">出典：${e.source?.url ? `<a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(e.source.name)}</a>` : esc(e.source?.name || "")}${e.source?.url ? `（「${esc(e.title)}」で検索すると詳細をご覧いただけます）` : ""}<br>
+      中止・変更の場合があります。お出かけ前に必ず主催者・出典元の最新情報をご確認ください。</p>`;
+    $("#eventDialog").showModal();
+  }
+
+  // ---------- 全体描画 ----------
+  function render() {
+    $("#monthLabel").textContent = `${state.y}年 ${state.m + 1}月`;
+    document.querySelectorAll(".view-toggle button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === state.view)));
+    $("#calendarView").hidden = state.view !== "calendar";
+    $("#listView").hidden = state.view !== "list";
+    if (state.view === "calendar") renderCalendar(); else renderList();
+    renderExtra();
+  }
+
+  function buildFilters() {
+    const used = new Set(EVENTS.flatMap((e) => e.categories));
+    $("#catChips").innerHTML = CATS.filter((c) => used.has(c))
+      .map((c) => `<button class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
+    const areas = [...new Set(EVENTS.map((e) => e.area).filter(Boolean))].sort();
+    $("#areaSelect").insertAdjacentHTML("beforeend", areas.map((a) => `<option>${esc(a)}</option>`).join(""));
+  }
+
+  function bind() {
+    const move = (n) => { const d = new Date(state.y, state.m + n, 1); state.y = d.getFullYear(); state.m = d.getMonth(); state.selected = null; render(); };
+    $("#prevMonth").onclick = () => move(-1);
+    $("#nextMonth").onclick = () => move(1);
+    $("#todayBtn").onclick = () => { state.y = today.getFullYear(); state.m = today.getMonth(); state.selected = window.matchMedia("(max-width: 720px)").matches ? todayIso : null; render(); };
+    document.querySelectorAll(".view-toggle button").forEach((b) => (b.onclick = () => { state.view = b.dataset.view; store.set("ito-view", state.view); render(); }));
+    $("#catChips").onclick = (ev) => {
+      const b = ev.target.closest(".chip"); if (!b) return;
+      const c = b.dataset.cat;
+      state.cats.has(c) ? state.cats.delete(c) : state.cats.add(c);
+      b.setAttribute("aria-pressed", String(state.cats.has(c)));
+      render();
+    };
+    $("#areaSelect").onchange = (ev) => { state.area = ev.target.value; render(); };
+    $("#showRecurring").onchange = (ev) => { state.showRecurring = ev.target.checked; render(); };
+
+    document.addEventListener("click", (ev) => {
+      const evBtn = ev.target.closest("[data-id]");
+      if (evBtn && !ev.target.closest("dialog")) { openEvent(evBtn.dataset.id); return; }
+      const more = ev.target.closest(".more");
+      const day = ev.target.closest(".day");
+      const k = more?.dataset.day || (day && window.matchMedia("(max-width: 720px)").matches ? day.dataset.day : null);
+      if (k) { state.selected = state.selected === k ? null : k; renderCalendar(); if (state.selected) $("#dayPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    });
+    $("#eventDialog").addEventListener("click", (ev) => { if (ev.target.id === "eventDialog") ev.target.close(); });
+
+    const url = window.SITE_CONFIG?.submitUrl;
+    if (url) { const a = $("#submitLink"); a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  }
+
+  async function init() {
+    bind();
+    try {
+      const res = await fetch("events.json", { cache: "no-cache" });
+      const data = await res.json();
+      EVENTS = data.events || [];
+      if (data.updatedAt) {
+        const u = new Date(data.updatedAt);
+        $("#updatedAt").textContent = `（最終更新：${u.getFullYear()}年${u.getMonth() + 1}月${u.getDate()}日 ${String(u.getHours()).padStart(2, "0")}:${String(u.getMinutes()).padStart(2, "0")}）`;
+      }
+    } catch (err) {
+      $("#calGrid").innerHTML = `<div class="empty" style="grid-column:1/-1">イベント情報を読み込めませんでした。時間をおいて再度お試しください。</div>`;
+      console.error(err);
+    }
+    buildFilters();
+    if (window.matchMedia("(max-width: 720px)").matches) state.selected = todayIso;
+    render();
+  }
+
+  init();
+})();

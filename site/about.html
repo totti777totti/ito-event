@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトについて｜伊東イベントカレンダー（非公式）</title>
+<meta name="description" content="伊東イベントカレンダーの運営方針・情報の出典・免責事項・掲載依頼について。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e6e8c'/><path d='M4 21c4-4 8 4 12 0s8 4 12 0v7H4z' fill='%23fff'/><circle cx='22' cy='10' r='4' fill='%23ffb347'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>
+        <span class="brand-name">伊東イベントカレンダー</span>
+        <span class="brand-sub">非公式・ボランティア運営</span>
+      </span>
+    </a>
+    <nav class="header-nav">
+      <a href="./">カレンダーへ戻る</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="prose">
+    <h1>このサイトについて</h1>
+    <p>伊東イベントカレンダーは、静岡県伊東市で開かれるお祭り・花火・マルシェ・季節の催しなどを、ひとつのカレンダーでまとめて見られるようにした<strong>非公式のサイト</strong>です。伊東をもっと楽しんでもらうための地域貢献活動として、ボランティアで運営しています。</p>
+    <p>伊東市・伊東観光協会・各イベント主催者の公式サイトではありません。</p>
+
+    <h2>運営者</h2>
+    <p><a href="https://planet-law.com/" rel="noopener">プラネット行政書士事務所</a><br>
+    サイトの利用は無料です。広告は掲載していません。</p>
+
+    <h2 id="policy">掲載の方針</h2>
+    <ul>
+      <li>掲載するのは、イベント名・開催日・時間・会場などの<strong>事実情報</strong>に限っています。</li>
+      <li>出典元の紹介文・写真・イラストは転載していません。詳しい内容は各出典元・主催者のサイトでご確認ください。</li>
+      <li>カテゴリ・エリアの分類は、当サイトが独自に付けているものです。</li>
+      <li>情報は1日1回、出典元の公開ページを確認して自動で更新しています。出典元への負担にならないよう、アクセスの間隔を空けています。</li>
+    </ul>
+
+    <h2 id="sources">情報の出典</h2>
+    <ul>
+      <li><a href="https://itospa.com/" target="_blank" rel="noopener">伊豆・伊東観光ガイド</a>（一般社団法人 伊東観光協会）</li>
+      <li>主催者の皆さまから直接いただいた掲載依頼</li>
+    </ul>
+
+    <h2 id="submit">イベント掲載依頼・掲載内容の修正・掲載停止のご依頼</h2>
+    <p>伊東市内で開催されるイベントであれば、主催者の方からの掲載依頼を受け付けています（無料）。<br>
+    掲載内容の誤りのご指摘や、掲載の停止をご希望の場合も、お気軽にご連絡ください。速やかに対応いたします。</p>
+    <p id="submitBox"><a class="btn primary" href="https://planet-law.com/" rel="noopener">プラネット行政書士事務所へのお問い合わせ</a></p>
+    <p class="muted">お知らせいただきたい内容：イベント名／開催日・時間／会場／公式サイトのURL／主催者名・ご連絡先</p>
+
+    <h2 id="disclaimer">免責事項</h2>
+    <ul>
+      <li>掲載情報の正確さには注意を払っていますが、内容を保証するものではありません。自動で集めているため、日付の読み取りに誤りが生じることがあります。</li>
+      <li>イベントは中止・変更になる場合があります。お出かけ前に、必ず主催者・出典元の最新情報をご確認ください。</li>
+      <li>当サイトの情報を利用したことで生じた損害について、運営者は責任を負いかねます。</li>
+    </ul>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-title">伊東イベントカレンダー（非公式）</p>
+      <p>運営：<a href="https://planet-law.com/" rel="noopener">プラネット行政書士事務所</a>（地域貢献活動として運営）</p>
+    </div>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script>
+  (function () {
+    var url = window.SITE_CONFIG && window.SITE_CONFIG.submitUrl;
+    if (url) {
+      document.getElementById("submitBox").innerHTML =
+        '<a class="btn primary" href="' + encodeURI(url) + '" target="_blank" rel="noopener">掲載依頼フォームを開く ↗</a>';
+    }
+  })();
+</script>
+</body>
+</html>
