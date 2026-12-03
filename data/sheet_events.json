@@ -171,6 +171,29 @@
    }
   },
   {
+   "id": "sheet-0000258954",
+   "title": "Dance & Music Show ダンス&ミュージックショー",
+   "dates": [
+    {
+     "start": "2026-12-27",
+     "end": "2026-12-27"
+    }
+   ],
+   "dateText": "2026年12月27日(日) 13:30開場 14:00開演",
+   "ongoing": false,
+   "time": "13:30",
+   "venue": "ひぐらし会館3階ホール",
+   "area": "伊東市街地",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   }
+  },
+  {
    "id": "sheet-0001660639",
    "title": "複合施設「うさみワオクロス(Usami WOW Cross)」が12月6日に宇佐美駅でオープン",
    "dates": [
