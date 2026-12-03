@@ -100,6 +100,7 @@ def _event_ld(e: dict, r: dict) -> dict:
             },
         },
         "description": desc,
+        "image": [SITE_URL + "ogp.png"],
         "url": (e.get("links") or [{"url": SITE_URL}])[0]["url"],
     }
     if not r.get("openEnded"):

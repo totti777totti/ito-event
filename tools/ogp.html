@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- 共有用画像（site/ogp.png, 1200×630）の元データ。
+     作り直すときは tools/make_ogp.ps1 を実行する -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Zen Maru Gothic", sans-serif;
+    color: #fff;
+    background: linear-gradient(160deg, #0b4f68 0%, #0e6e8c 45%, #1597b5 100%);
+  }
+  .sun {
+    position: absolute; right: 64px; top: 34px; width: 116px; height: 116px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #ffd27a, #ffb347 60%, #f39a2e);
+    box-shadow: 0 0 80px 20px rgba(255, 179, 71, .35);
+  }
+  .burst { position: absolute; }
+  .waves { position: absolute; left: 0; bottom: 0; width: 1200px; height: 190px; }
+  .content { position: absolute; left: 88px; top: 92px; right: 60px; }
+  .mark {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 26px; font-weight: 700; letter-spacing: .08em; opacity: .92;
+  }
+  .mark i { display: inline-block; width: 40px; height: 40px; border-radius: 10px; background: #fff; position: relative; overflow: hidden; }
+  .mark i::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 15px; background: #0e6e8c; }
+  .mark i::after { content: ""; position: absolute; right: 7px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: #ffb347; }
+  h1 {
+    margin: 20px 0 0; font-size: 84px; line-height: 1.12; font-weight: 900; letter-spacing: 0; white-space: nowrap;
+    text-shadow: 0 4px 18px rgba(0, 40, 60, .35);
+  }
+  .sub { margin-top: 18px; font-size: 38px; font-weight: 700; letter-spacing: .03em; }
+  .pills { margin-top: 30px; display: flex; gap: 16px; }
+  .pill {
+    font-size: 27px; font-weight: 700; padding: 9px 26px; border-radius: 999px;
+    background: rgba(255, 255, 255, .95); color: #0b4f68;
+  }
+  .pill.accent { background: #e8833a; color: #fff; }
+  .foot {
+    position: absolute; left: 88px; right: 88px; bottom: 26px; display: flex; justify-content: space-between;
+    font-size: 22px; font-weight: 500; color: #0b4f68;
+  }
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <!-- 花火 -->
+  <svg class="burst" style="left: 1010px; top: 288px" width="130" height="130" viewBox="-85 -85 170 170">
+    <g stroke="#ffe08a" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <line x1="0" y1="-22" x2="0" y2="-70"/><line x1="0" y1="22" x2="0" y2="70"/>
+      <line x1="-22" y1="0" x2="-70" y2="0"/><line x1="22" y1="0" x2="70" y2="0"/>
+      <line x1="16" y1="16" x2="50" y2="50"/><line x1="-16" y1="-16" x2="-50" y2="-50"/>
+      <line x1="16" y1="-16" x2="50" y2="-50"/><line x1="-16" y1="16" x2="-50" y2="50"/>
+    </g>
+    <circle r="7" fill="#fff"/>
+  </svg>
+  <svg class="burst" style="left: 900px; top: 30px" width="90" height="90" viewBox="-55 -55 110 110">
+    <g stroke="#ff9db5" stroke-width="4" stroke-linecap="round" opacity=".85">
+      <line x1="0" y1="-14" x2="0" y2="-45"/><line x1="0" y1="14" x2="0" y2="45"/>
+      <line x1="-14" y1="0" x2="-45" y2="0"/><line x1="14" y1="0" x2="45" y2="0"/>
+      <line x1="10" y1="10" x2="32" y2="32"/><line x1="-10" y1="-10" x2="-32" y2="-32"/>
+      <line x1="10" y1="-10" x2="32" y2="-32"/><line x1="-10" y1="10" x2="-32" y2="32"/>
+    </g>
+    <circle r="5" fill="#fff"/>
+  </svg>
+  <!-- 海 -->
+  <svg class="waves" viewBox="0 0 1200 190" preserveAspectRatio="none">
+    <path d="M0 70 C 150 20, 300 120, 450 70 S 750 20, 900 70 S 1100 120, 1200 60 V190 H0Z" fill="rgba(255,255,255,.35)"/>
+    <path d="M0 105 C 170 60, 330 150, 500 105 S 830 60, 1000 105 S 1150 140, 1200 100 V190 H0Z" fill="#fff"/>
+  </svg>
+
+  <div class="content">
+    <div class="mark"><i></i>静岡県伊東市・非公式</div>
+    <h1>伊東市イベントカレンダー</h1>
+    <div class="sub">今日・今週末の伊東のイベント・祭り・花火</div>
+    <div class="pills">
+      <span class="pill">毎日更新</span>
+      <span class="pill">伊東温泉・伊豆高原・宇佐美・川奈</span>
+      <span class="pill accent">掲載依頼 無料</span>
+    </div>
+  </div>
+  <div class="foot">
+    <span>ito-event.planet-law.com</span>
+    <span>非公式・非営利・非広告・ボランティア運営</span>
+  </div>
+</body>
+</html>
