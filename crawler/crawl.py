@@ -5,6 +5,7 @@
 - 説明文・写真・イラストは取得も掲載もしない
 - カテゴリ・エリアは当サイト独自の分類（キーワードから自動判定）
 - アクセスは1リクエストごとに数秒あけ、1日1回だけ巡回する
+- 伊東市公式サイト・伊東商工会議所は extra_sources.py、情報源をまたいだ重複の統合は merge.py
 - 伊豆・伊東観光ガイドはリンク先をトップページとするよう求めているため、
   許諾を得るまでは個別ページへのディープリンクはしない（DEEP_LINK_ALLOWED）
 
@@ -198,13 +199,13 @@ CATEGORIES = [
     ("祭り", r"祭|まつり|よさこい"),
     ("市・マルシェ", r"市$|朝市|露天市|マルシェ|わくわく市|めちゃくちゃ市"),
     ("ライトアップ", r"イルミ|あかり|ライトアップ|竹あかり"),
-    ("スポーツ", r"マラソン|競走|まくら投げ|サイクル|トライアスロン|ウォーク|駅伝"),
+    ("スポーツ", r"マラソン|競走|まくら投げ|サイクル|トライアスロン|ウォーク|ウォーキング|駅伝|サッカー|カップ|CUP"),
     ("体験", r"体験|地引網|狩り|ウォータ"),
     ("花・自然", r"桜|さくら|サクラ|つばき|椿|ほたる|たけのこ|みかん|紅葉|山焼き|観月|つつじ|あじさい|梅"),
-    ("文化・クラフト", r"按針|クラフト|アート|美術|箸|伝統|文化|展示|特別展|ギャラリー|文豪|西陣"),
+    ("文化・クラフト", r"按針|クラフト|アート|美術|箸|伝統|文化|展示|特別展|企画展|ビエンナーレ|ギャラリー|文豪|西陣"),
     ("講座・交流", r"セミナー|講演|教室|エクササイズ|集会|交流会|トーク|講座|勉強会"),
     ("グルメ・出店", r"出店|レモネード|からあげ|グルメ|カフェ|フード"),
-    ("音楽・ナイト", r"DJ|ライブ|コンサート|Groove|踊ら|ナイト|音楽"),
+    ("音楽・ナイト", r"DJ|ライブ|コンサート|演奏会|Groove|踊ら|ナイト|音楽|ダンス|Dance|Music"),
 ]
 
 AREAS = [
@@ -334,6 +335,19 @@ def main():
         prev = json.loads(OUT.read_text(encoding="utf-8"))
         events = [e for e in prev.get("events", []) if e["id"].startswith("itospa-")]
 
+    # 伊東市公式サイト・伊東商工会議所（extra_sources.py）
+    import extra_sources
+
+    H = {"fetch": fetch, "log": log, "parse_dates": parse_dates, "categorize": categorize, "area_of": area_of}
+    for name, crawler in (("city", extra_sources.crawl_city), ("cci", extra_sources.crawl_cci)):
+        try:
+            events += crawler(today, H)
+        except Exception as e:  # noqa: BLE001
+            log(f"{name} crawl failed:", e)
+            if OUT.exists():  # 失敗したら前回の分を残す
+                prev = json.loads(OUT.read_text(encoding="utf-8")).get("events", [])
+                events += [e for e in prev if e["id"].startswith(name + "-")]
+
     try:
         import sheet  # 同じフォルダの sheet.py
 
@@ -361,6 +375,14 @@ def main():
 
     # 日程が確定していないもの（開催中・通年を除く）は掲載しない
     events = [e for e in events if e["dates"] or e.get("ongoing")]
+
+    # 情報源をまたいだ重複を1件にまとめる
+    try:
+        import merge
+
+        events = merge.merge_duplicates(events, log)
+    except Exception as e:  # noqa: BLE001
+        log("merge failed:", e)
 
     # 1年以上前に終わったものは除外
     cutoff = today - dt.timedelta(days=365)
