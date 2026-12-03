@@ -1,6 +1,6 @@
-"""追加の情報源：伊東市公式サイト・伊東商工会議所
+"""追加の情報源：伊東市公式サイト
 
-どちらも取得するのは事実情報（イベント名・日程・時間・会場・料金）だけ。
+取得するのは事実情報（イベント名・日程・時間・会場・料金）だけ。
 紹介文・写真・問い合わせ先（個人名・電話番号）は取得も掲載もしない。
 
 伊東市公式サイト
@@ -10,9 +10,6 @@
   覚えておき、開催日が過ぎるまで毎日読み直す
 - リンクについて：トップページ以外も原則自由（新しいタブで開くこと）
 
-伊東商工会議所
-- WordPressの公開API（/wp-json/wp/v2/posts）で新着記事を読む
-- 誰でも参加できるセミナー・交流会だけを対象にし、会員限定・募集・採用・制度の案内は除く
 """
 from __future__ import annotations
 
@@ -25,7 +22,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CITY_PAGES = ROOT / "data" / "city_pages.json"
-CCI_EVENTS = ROOT / "data" / "cci_events.json"
 
 CITY = {
     "name": "伊東市公式サイト",
@@ -38,14 +34,6 @@ CITY = {
     },
     "skip_title": r"協議会|委員会|議事録|審議会|募集情報|申込期間|事故|スケジュールのお知らせ",
     "max_pages": 30,
-}
-
-CCI = {
-    "name": "伊東商工会議所",
-    "top": "https://ito-cci.or.jp/",
-    "api": "https://ito-cci.or.jp/wp-json/wp/v2/posts?per_page=20&_fields=id,title,link,content",
-    "want_title": r"開催|セミナー|講演|講座|交流会|経営塾|説明会|勉強会",
-    "skip_title": r"会員親睦|部会員|会員限定|採用|助成|検定|規程|報告|募集",
 }
 
 OUTSIDE = r"小田原|神奈川|東京|熱海|伊豆市|伊豆の国|東伊豆|河津|下田|三島|沼津|函南|静岡市|浜松|富士"
@@ -213,34 +201,3 @@ def crawl_city(today, H) -> list[dict]:
     log(f"city: {len(events)} events from {len(pages)} pages")
     return events
 
-
-# ---- 伊東商工会議所 ------------------------------------------------------
-def crawl_cci(today, H) -> list[dict]:
-    """商工会議所のサイトは GitHub のサーバーからのアクセスを断っている（403）。
-    読めたときの結果を data/cci_events.json に残し、読めないときはそこから
-    開催日が過ぎていないものを使う（パソコンから実行したときに更新される）"""
-    log, fetch = H["log"], H["fetch"]
-    try:
-        posts = json.loads(fetch(CCI["api"]).lstrip("﻿"))
-    except Exception as e:  # noqa: BLE001
-        saved = json.loads(CCI_EVENTS.read_text(encoding="utf-8")).get("events", []) if CCI_EVENTS.exists() else []
-        events = [ev for ev in saved if ev["dates"] and ev["dates"][-1]["end"] >= today.isoformat()]
-        log(f"cci fetch failed ({e}); using {len(events)} saved events")
-        return events
-    events = []
-    for p in posts:
-        title = clean_title(p["title"]["rendered"])
-        if not re.search(CCI["want_title"], title) or re.search(CCI["skip_title"], title):
-            continue
-        lines = html_lines(p["content"]["rendered"])
-        date_text = labeled(lines, DATE_LABELS)
-        if not date_text:
-            continue
-        ev = make_event(f"cci-{p['id']}", title, date_text, labeled(lines, VENUE_LABELS), "",
-                        labeled(lines, FEE_LABELS, 2), p["link"], "伊東商工会議所の案内を見る", CCI, today, H,
-                        cats=["講座・交流"])
-        if ev:
-            events.append(ev)
-    CCI_EVENTS.write_text(json.dumps({"events": events}, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"cci: {len(events)} events")
-    return events

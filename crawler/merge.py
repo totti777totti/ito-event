@@ -4,7 +4,7 @@
 「イベント名が似ていて、開催日が重なる」ものを1件にまとめる。
 
 残すのは優先度の高い情報源の内容。低い方からは、リンクと空欄の項目だけ補う。
-優先度：掲載依頼フォーム > 手動登録 > 観光協会 > 伊東市 > 商工会議所 > Museシート
+優先度：掲載依頼フォーム > 手動登録 > 観光協会 > 伊東市 > Museシート
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import re
 import unicodedata
 from difflib import SequenceMatcher
 
-PRIORITY = ["form-", "manual-", "itospa-", "city-", "cci-", "sheet-"]
+PRIORITY = ["form-", "manual-", "itospa-", "city-", "sheet-"]
 FILL_FIELDS = ["time", "venue", "fee", "organizer"]
 
 

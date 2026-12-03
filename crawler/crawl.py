@@ -5,7 +5,7 @@
 - 説明文・写真・イラストは取得も掲載もしない
 - カテゴリ・エリアは当サイト独自の分類（キーワードから自動判定）
 - アクセスは1リクエストごとに数秒あけ、1日1回だけ巡回する
-- 伊東市公式サイト・伊東商工会議所は extra_sources.py、情報源をまたいだ重複の統合は merge.py
+- 伊東市公式サイトは extra_sources.py、情報源をまたいだ重複の統合は merge.py
 - 伊豆・伊東観光ガイドはリンク先をトップページとするよう求めているため、
   許諾を得るまでは個別ページへのディープリンクはしない（DEEP_LINK_ALLOWED）
 
@@ -335,11 +335,11 @@ def main():
         prev = json.loads(OUT.read_text(encoding="utf-8"))
         events = [e for e in prev.get("events", []) if e["id"].startswith("itospa-")]
 
-    # 伊東市公式サイト・伊東商工会議所（extra_sources.py）
+    # 伊東市公式サイト（extra_sources.py）
     import extra_sources
 
     H = {"fetch": fetch, "log": log, "parse_dates": parse_dates, "categorize": categorize, "area_of": area_of}
-    for name, crawler in (("city", extra_sources.crawl_city), ("cci", extra_sources.crawl_cci)):
+    for name, crawler in (("city", extra_sources.crawl_city),):
         try:
             events += crawler(today, H)
         except Exception as e:  # noqa: BLE001
