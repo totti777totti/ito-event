@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CITY_PAGES = ROOT / "data" / "city_pages.json"
+CCI_EVENTS = ROOT / "data" / "cci_events.json"
 
 CITY = {
     "name": "伊東市公式サイト",
@@ -215,8 +216,17 @@ def crawl_city(today, H) -> list[dict]:
 
 # ---- 伊東商工会議所 ------------------------------------------------------
 def crawl_cci(today, H) -> list[dict]:
+    """商工会議所のサイトは GitHub のサーバーからのアクセスを断っている（403）。
+    読めたときの結果を data/cci_events.json に残し、読めないときはそこから
+    開催日が過ぎていないものを使う（パソコンから実行したときに更新される）"""
     log, fetch = H["log"], H["fetch"]
-    posts = json.loads(fetch(CCI["api"]).lstrip("﻿"))
+    try:
+        posts = json.loads(fetch(CCI["api"]).lstrip("﻿"))
+    except Exception as e:  # noqa: BLE001
+        saved = json.loads(CCI_EVENTS.read_text(encoding="utf-8")).get("events", []) if CCI_EVENTS.exists() else []
+        events = [ev for ev in saved if ev["dates"] and ev["dates"][-1]["end"] >= today.isoformat()]
+        log(f"cci fetch failed ({e}); using {len(events)} saved events")
+        return events
     events = []
     for p in posts:
         title = clean_title(p["title"]["rendered"])
@@ -231,5 +241,6 @@ def crawl_cci(today, H) -> list[dict]:
                         cats=["講座・交流"])
         if ev:
             events.append(ev)
+    CCI_EVENTS.write_text(json.dumps({"events": events}, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"cci: {len(events)} events")
     return events
