@@ -2,7 +2,7 @@ name: イベント情報の更新と公開
 
 on:
   schedule:
-    - cron: "17 20 * * *"   # 毎日 日本時間 5:17 に巡回（UTC 20:17）
+    - cron: "0 21 * * *"    # 毎日 日本時間 6:00 に巡回（UTC 21:00）。GitHubの混雑で数分〜数十分遅れることがあります
   push:
     branches: [main]
   workflow_dispatch: {}      # 手動実行ボタン
