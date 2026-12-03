@@ -211,6 +211,9 @@ dialog::backdrop { background: rgba(10, 20, 25, .45); }
   .brand-name { font-size: 16px; }
   .header-inner { flex-wrap: wrap; row-gap: 6px; padding: 8px 0; }
   .brand-name { white-space: nowrap; }
+  .brand { min-width: 0; }
+  #headerUpdated { display: block; }
+  #headerUpdated:not(:empty)::before { content: none; }
   .header-nav { margin-left: auto; }
   .btn-submit { padding: 5px 12px; font-size: 12.5px; }
   .month-nav h1 { font-size: 19px; min-width: 6.5em; }
