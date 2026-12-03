@@ -321,6 +321,27 @@ def load_manual() -> list[dict]:
     return out
 
 
+HIDDEN = ROOT / "data" / "hidden.json"
+
+
+def apply_listing_hidden(events: list[dict], log=print) -> list[dict]:
+    """「サイト掲載一覧」タブで ✕ を付けたイベントを除く。IDが変わっても外れないよう、イベント名でも照合する"""
+    import merge
+
+    if not HIDDEN.exists():
+        return events
+    h = json.loads(HIDDEN.read_text(encoding="utf-8"))
+    ids = set(h.get("ids", []))
+    keys = {k for k in (merge._key(t) for t in h.get("titles", [])) if k}
+    kept = []
+    for e in events:
+        if e["id"] in ids or merge._key(e["title"]) in keys:
+            log(f"hidden in listing: {e['title']}")
+            continue
+        kept.append(e)
+    return kept
+
+
 FIRST_SEEN = ROOT / "data" / "first_seen.json"
 
 
@@ -404,6 +425,12 @@ def main():
         events = merge.merge_duplicates(events, log)
     except Exception as e:  # noqa: BLE001
         log("merge failed:", e)
+
+    # シートの「サイト掲載一覧」タブで ✕ を付けたものを除く（data/hidden.json は Apps Script が書く）
+    try:
+        events = apply_listing_hidden(events, log)
+    except Exception as e:  # noqa: BLE001
+        log("listing hidden failed:", e)
 
     # 1年以上前に終わったものは除外
     cutoff = today - dt.timedelta(days=365)
