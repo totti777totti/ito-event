@@ -12,6 +12,9 @@ const LISTING = {
   TAB: 'サイト掲載一覧',
   EVENTS_URL: 'https://ito-event.planet-law.com/events.json',
   HIDDEN_PATH: 'data/hidden.json',
+  GITHUB_OWNER: 'totti777totti',
+  GITHUB_REPO: 'ito-event',
+  GITHUB_BRANCH: 'main',
   HEADERS: ['非表示', '初掲載日', '状態', '情報源', 'タイトル', '日程', '時間', '会場', 'リンク', 'ID'],
 };
 const LISTING_MARKS = ['✕', '×', 'x', 'X', '✖'];
@@ -111,23 +114,23 @@ function listingWhen_(e) {
   return ds.slice(0, 3).map(one).join('、') + (ds.length > 3 ? ' ほか' : '');
 }
 
-// putFile_ と同じ。保存先のパスを指定できる版
+// GitHub にファイルを保存する（受付フォームのスクリプトとは別でも動くよう、設定は LISTING に持つ）
 function putFileAt_(path, content, message) {
   const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
-  if (!token) throw new Error('GITHUB_TOKEN が登録されていません');
-  const api = 'https://api.github.com/repos/' + CONFIG.GITHUB_OWNER + '/' + CONFIG.GITHUB_REPO + '/contents/' + path;
+  if (!token) throw new Error('GITHUB_TOKEN が登録されていません（プロジェクトの設定 → スクリプト プロパティ）');
+  const api = 'https://api.github.com/repos/' + LISTING.GITHUB_OWNER + '/' + LISTING.GITHUB_REPO + '/contents/' + path;
   const headers = {
     Authorization: 'Bearer ' + token,
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
   };
   let sha = null;
-  const cur = UrlFetchApp.fetch(api + '?ref=' + CONFIG.GITHUB_BRANCH, { headers: headers, muteHttpExceptions: true });
+  const cur = UrlFetchApp.fetch(api + '?ref=' + LISTING.GITHUB_BRANCH, { headers: headers, muteHttpExceptions: true });
   if (cur.getResponseCode() === 200) sha = JSON.parse(cur.getContentText()).sha;
   const body = {
     message: message,
     content: Utilities.base64Encode(content, Utilities.Charset.UTF_8),
-    branch: CONFIG.GITHUB_BRANCH,
+    branch: LISTING.GITHUB_BRANCH,
   };
   if (sha) body.sha = sha;
   const res = UrlFetchApp.fetch(api, {
