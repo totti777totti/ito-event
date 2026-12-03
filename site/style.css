@@ -165,7 +165,7 @@ button { font: inherit; color: inherit; }
 .new-badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; }
 .new-empty { margin: 0; font-size: 13px; }
 .new-more { margin-top: 8px; }
-.week-link { margin: 12px 0 0; font-size: 14px; font-weight: 700; }
+.week-btn { display: inline-flex; align-items: center; text-decoration: none; color: var(--text); font-size: 13.3px; white-space: nowrap; }
 .week-page h1 { font-family: "Zen Maru Gothic", sans-serif; font-size: 24px; margin: 22px 0 6px; }
 .week-day h2 { font-family: "Zen Maru Gothic", sans-serif; font-size: 18px; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
 .week-page .card .title a { color: inherit; }
@@ -232,7 +232,9 @@ dialog::backdrop { background: rgba(10, 20, 25, .45); }
   .brand { min-width: 0; }
   .header-nav { margin-left: auto; }
   .btn-submit { padding: 5px 12px; font-size: 12.5px; }
-  .month-nav h1 { font-size: 19px; min-width: 6.5em; }
+  .month-nav h1 { font-size: 19px; min-width: 0; margin: 0 2px; }
+  .text-btn { padding: 0 11px; white-space: nowrap; }
+  .wide-only { display: none; }
   .toolbar { margin-top: 14px; }
   .day { min-height: 58px; padding: 3px 2px; align-items: center; cursor: pointer; }
   .day .ev, .day .more { display: none; }
