@@ -72,7 +72,7 @@ TOKEN = re.compile(
     r"(?P<y>\d{4})\s*年"
     r"|(?P<md_m>\d{1,2})\s*[月/]\s*(?P<md_d>\d{1,2})(?!\d)\s*日?"
     r"|(?P<m>\d{1,2})\s*月"
-    r"|(?P<d>\d{1,2})(?![\d:：])\s*日?"
+    r"|(?P<d>\d{1,2})(?![\d:：])\s*(?:日|(?=[、・,，～〜~\s]|$))"
     r"|(?P<range>[～〜~])"
 )
 
@@ -201,7 +201,10 @@ CATEGORIES = [
     ("スポーツ", r"マラソン|競走|まくら投げ|サイクル|トライアスロン|ウォーク|駅伝"),
     ("体験", r"体験|地引網|狩り|ウォータ"),
     ("花・自然", r"桜|さくら|サクラ|つばき|椿|ほたる|たけのこ|みかん|紅葉|山焼き|観月|つつじ|あじさい|梅"),
-    ("文化・クラフト", r"按針|クラフト|アート|美術|箸|伝統|文化"),
+    ("文化・クラフト", r"按針|クラフト|アート|美術|箸|伝統|文化|展示|特別展|ギャラリー|文豪|西陣"),
+    ("講座・交流", r"セミナー|講演|教室|エクササイズ|集会|交流会|トーク|講座|勉強会"),
+    ("グルメ・出店", r"出店|レモネード|からあげ|グルメ|カフェ|フード"),
+    ("音楽・ナイト", r"DJ|ライブ|コンサート|Groove|踊ら|ナイト|音楽"),
 ]
 
 AREAS = [
@@ -331,7 +334,17 @@ def main():
         prev = json.loads(OUT.read_text(encoding="utf-8"))
         events = [e for e in prev.get("events", []) if e["id"].startswith("itospa-")]
 
+    try:
+        import sheet  # 同じフォルダの sheet.py
+
+        events += sheet.load_sheet_events(today, parse_dates, categorize, area_of, log)
+    except Exception as e:  # noqa: BLE001
+        log("sheet load failed:", e)
+
     events += load_manual()
+
+    # 日程が確定していないもの（開催中・通年を除く）は掲載しない
+    events = [e for e in events if e["dates"] or e.get("ongoing")]
 
     # 1年以上前に終わったものは除外
     cutoff = today - dt.timedelta(days=365)

@@ -1,0 +1,121 @@
+"""Googleスプレッドシート（Facebook・Instagram等から集めた情報）の取り込み
+
+スプレッドシートの列：収集日 / 分類 / タイトル / 日時 / 会場 / 内容 / 掲載元URL / （任意）掲載
+
+掲載するもの
+- 日付が読み取れて、まだ終わっていない行だけ（ニュース・活動報告・終了済みは自動で除外）
+- 公開するのは タイトル・日程・時間・会場・元の投稿へのリンク だけ
+- 「内容」列は公開しない（個人名や元投稿の文章が含まれるため）
+
+「掲載」列（任意）
+- 「×」と書いた行は掲載しない
+- 「○」と書いた行は、除外対象のサイト（新聞記事など）でも掲載する
+  ※その場合はタイトルを自分の言葉に書き換えてから○にしてください
+
+自動更新のしかた
+- 環境変数 SHEET_CSV_URL にCSVの取得URLがあれば、そこから読み込む
+- なければ data/sheet_events.json（前回取り込んだ結果）をそのまま使う
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import io
+import json
+import os
+import re
+import unicodedata
+import urllib.request
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+SNAPSHOT = ROOT / "data" / "sheet_events.json"
+
+# 元の投稿元ごとの表示名とリンク文言
+SOURCES = [
+    (r"facebook\.com/ito\.city\.hall", "伊東市公式Facebook", "元の投稿を見る（Facebook）"),
+    (r"facebook\.com", "Facebook", "元の投稿を見る（Facebook）"),
+    (r"instagram\.com", "Instagram", "元の投稿を見る（Instagram）"),
+    (r"goguynet\.jp", "号外NET 伊東・伊豆・熱海・伊豆の国", "元の記事を見る"),
+    (r"izu-np\.co\.jp", "伊豆新聞", "元の記事を見る"),
+]
+# 見出しをそのまま使うと問題になりうる報道サイトは、既定では掲載しない
+EXCLUDE_BY_DEFAULT = [r"izu-np\.co\.jp"]
+
+TIME_RE = re.compile(r"\d{1,2}:\d{2}(?:\s*(?:[〜～~-]|と|、)\s*\d{1,2}:\d{2})*(?:\s*[（(]開場\s*\d{1,2}:\d{2}[)）])?")
+
+
+def _source(url: str) -> tuple[str, str]:
+    for pat, name, label in SOURCES:
+        if re.search(pat, url):
+            return name, label
+    host = urlparse(url).netloc or "掲載元"
+    return host, "元の情報を見る"
+
+
+def rows_to_events(rows: list[dict], today: dt.date, parse_dates, categorize, area_of) -> list[dict]:
+    events = []
+    for i, r in enumerate(rows):
+        g = lambda k: unicodedata.normalize("NFKC", (r.get(k) or "")).strip()  # noqa: E731
+        title, when, venue, url, flag = g("タイトル"), g("日時"), g("会場"), (r.get("掲載元URL") or "").strip(), g("掲載")
+        if not title or flag in ("×", "x", "X", "✕"):
+            continue
+        if flag not in ("○", "〇", "o", "O") and any(re.search(p, url) for p in EXCLUDE_BY_DEFAULT):
+            continue
+        if re.search(r"開催報告|結果報告", title):
+            continue
+        try:
+            base = dt.date.fromisoformat(g("収集日"))
+        except ValueError:
+            base = today
+        dates = parse_dates(when, base)
+        if not dates or dates[-1]["end"] < today.isoformat():
+            continue
+        m = TIME_RE.search(when)
+        src_name, label = _source(url)
+        events.append(
+            {
+                "id": "",
+                "title": title[:80],
+                "dates": dates,
+                "dateText": when[:120],
+                "ongoing": False,
+                "time": m.group(0) if m else "",
+                "venue": venue.split("（")[0][:80] if len(venue) > 40 else venue,
+                "area": area_of(venue + " " + title),
+                "categories": categorize(title),
+                "links": [{"label": label, "url": url}] if url.startswith("http") else [],
+                "source": {"name": src_name, "url": ""},
+            }
+        )
+    # idは実行ごとに変わらないよう、タイトルとURLから安定した値にする
+    for e in events:
+        key = (e["title"] + (e["links"][0]["url"] if e["links"] else "")).encode("utf-8")
+        e["id"] = "sheet-" + format(sum(b * (i + 1) for i, b in enumerate(key)) % 10**10, "010d")
+    return events
+
+
+def fetch_rows(url: str) -> list[dict]:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (ito-event-calendar)"})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        text = res.read().decode("utf-8-sig")
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+def load_sheet_events(today: dt.date, parse_dates, categorize, area_of, log=print) -> list[dict]:
+    url = os.environ.get("SHEET_CSV_URL", "").strip()
+    if url:
+        try:
+            events = rows_to_events(fetch_rows(url), today, parse_dates, categorize, area_of)
+            SNAPSHOT.write_text(json.dumps({"events": events}, ensure_ascii=False, indent=1), encoding="utf-8")
+            log(f"sheet: {len(events)} events")
+            return events
+        except Exception as e:  # noqa: BLE001
+            log("sheet fetch failed; using snapshot:", e)
+    if SNAPSHOT.exists():
+        events = json.loads(SNAPSHOT.read_text(encoding="utf-8")).get("events", [])
+        events = [e for e in events if e["dates"] and e["dates"][-1]["end"] >= today.isoformat()]
+        log(f"sheet snapshot: {len(events)} events")
+        return events
+    return []

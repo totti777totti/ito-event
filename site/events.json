@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T09:02+09:00",
+ "updatedAt": "2026-12-03T09:21+09:00",
  "events": [
   {
    "id": "itospa-54711",
@@ -398,24 +398,6 @@
    }
   },
   {
-   "id": "itospa-10017",
-   "title": "夕涼みわくわく市",
-   "dates": [],
-   "dateText": "【7月】 24(金)・31(金)【8月】 1(土)・4(火)・7(金)・16(日)・21(金)～23(日)・29(土)",
-   "ongoing": false,
-   "time": "17:30~21:30",
-   "venue": "松川藤の広場",
-   "area": "伊東市街地",
-   "categories": [
-    "市・マルシェ"
-   ],
-   "links": [],
-   "source": {
-    "name": "伊豆・伊東観光ガイド（伊東観光協会）",
-    "url": "https://itospa.com/"
-   }
-  },
-  {
    "id": "itospa-10006",
    "title": "サクラ交流会",
    "dates": [
@@ -431,7 +413,8 @@
    "venue": "さくらの里",
    "area": "伊豆高原",
    "categories": [
-    "花・自然"
+    "花・自然",
+    "講座・交流"
    ],
    "links": [],
    "source": {
@@ -487,24 +470,6 @@
    "area": "伊東市街地",
    "categories": [
     "花火"
-   ],
-   "links": [],
-   "source": {
-    "name": "伊豆・伊東観光ガイド（伊東観光協会）",
-    "url": "https://itospa.com/"
-   }
-  },
-  {
-   "id": "itospa-54433",
-   "title": "観光地引網体験",
-   "dates": [],
-   "dateText": "毎年5月・6月毎日曜日",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "体験"
    ],
    "links": [],
    "source": {
@@ -910,6 +875,223 @@
    "source": {
     "name": "伊豆・伊東観光ガイド（伊東観光協会）",
     "url": "https://itospa.com/"
+   }
+  },
+  {
+   "id": "sheet-0001660639",
+   "title": "複合施設「うさみワオクロス(Usami WOW Cross)」が12月6日に宇佐美駅でオープン",
+   "dates": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06"
+    }
+   ],
+   "dateText": "2026年12月6日13:00 一般オープン",
+   "ongoing": false,
+   "time": "13:00",
+   "venue": "JR宇佐美駅舎内(伊東市宇佐美1818)",
+   "area": "宇佐美",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://ito-izu-atami-izunokuni.goguynet.jp/2026/12/01/wowspaceusami/"
+    }
+   ],
+   "source": {
+    "name": "号外NET 伊東・伊豆・熱海・伊豆の国",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0002016305",
+   "title": "きっかけエクササイズ 八幡野コース(無料・申込締切12月4日)",
+   "dates": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08"
+    },
+    {
+     "start": "2027-01-12",
+     "end": "2027-01-12"
+    },
+    {
+     "start": "2027-02-02",
+     "end": "2027-02-02"
+    },
+    {
+     "start": "2027-03-16",
+     "end": "2027-03-16"
+    }
+   ],
+   "dateText": "12月8日、2027年1月12日、2月2日、3月16日の各火曜日10:00〜11:30",
+   "ongoing": false,
+   "time": "10:00〜11:30",
+   "venue": "八幡野コミュニティセンター",
+   "area": "伊豆高原",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Facebook）",
+     "url": "https://www.facebook.com/ito.city.hall1/posts/pfbid0SsE5H8dJPzJZwfSrNsdHesjpv1QChJbSH9XBACgLuGHBaR9yon37oYQyPQF8hsoEl"
+    }
+   ],
+   "source": {
+    "name": "伊東市公式Facebook",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000554603",
+   "title": "伊豆レモネード専門店 Sanlimone 12月出店情報",
+   "dates": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-05"
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    }
+   ],
+   "dateText": "12月5日、12月12日ほか",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東マリンタウン、伊東温泉花火、JA富士伊豆農業祭(伊東地区)、三島市内マルシェ",
+   "area": "伊東市街地",
+   "categories": [
+    "グルメ・出店"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Instagram）",
+     "url": "https://www.instagram.com/p/DgcoWzLHxtl/"
+    }
+   ],
+   "source": {
+    "name": "Instagram",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000491734",
+   "title": "からあげ はまの 12月出店スケジュール",
+   "dates": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-05"
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    }
+   ],
+   "dateText": "12月5日、12月12日ほか",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東海岸・藤の広場(伊東温泉花火&還暦花火)、松川藤の広場(JA富士伊豆農業祭・伊東地区)",
+   "area": "伊東市街地",
+   "categories": [
+    "グルメ・出店"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Instagram）",
+     "url": "https://www.instagram.com/p/Dgb3cE-mmA_/"
+    }
+   ],
+   "source": {
+    "name": "Instagram",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0002289754",
+   "title": "特別展「文豪 尾崎士郎―伊東で過ごした時間―」ギャラリートーク",
+   "dates": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06"
+    }
+   ],
+   "dateText": "12月6日 10:00と13:30の2回(各約1時間)",
+   "ongoing": false,
+   "time": "10:00と13:30",
+   "venue": "伊東市文化財管理センター",
+   "area": "伊東市街地",
+   "categories": [
+    "文化・クラフト",
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Facebook）",
+     "url": "https://www.facebook.com/ito.city.hall1/posts/pfbid0pgXxTEz8V3tizKvAyHwdNqykga8P14RLVxLM3WoVbb8XYb2BA1YY15p86k9qsSPdl"
+    }
+   ],
+   "source": {
+    "name": "伊東市公式Facebook",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0001414386",
+   "title": "第9回 伊東市100人との交流集会",
+   "dates": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09"
+    }
+   ],
+   "dateText": "12月9日(水)18:30〜21:00(開場18:15)",
+   "ongoing": false,
+   "time": "18:30〜21:00(開場18:15)",
+   "venue": "伊東市生涯学習センターひぐらし会館2階第1会議室",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Facebook）",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Zb77tf2igBN6iygB5nt55812EifDJZUGLv3GudT1iSMZSQhQ9FT7eQfyisoGRRT3l&id=61584542786907"
+    }
+   ],
+   "source": {
+    "name": "Facebook",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000256781",
+   "title": "Xmas Groove IZU踊らナイト",
+   "dates": [
+    {
+     "start": "2026-12-19",
+     "end": "2026-12-19"
+    }
+   ],
+   "dateText": "12月19日(土)17:00〜24:00",
+   "ongoing": false,
+   "time": "17:00〜24:00",
+   "venue": "SPORTS BAR BASE8",
+   "area": "伊東市街地",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Instagram）",
+     "url": "https://www.instagram.com/p/Dgcq4cQyssX/"
+    }
+   ],
+   "source": {
+    "name": "Instagram",
+    "url": ""
    }
   }
  ]

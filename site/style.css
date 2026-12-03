@@ -108,7 +108,15 @@ button { font: inherit; color: inherit; }
 [data-cat="花・自然"] { --c: var(--c-nature); }
 [data-cat="文化・クラフト"] { --c: var(--c-culture); }
 [data-cat="体験"] { --c: var(--c-taiken); }
+[data-cat="グルメ・出店"] { --c: #e67700; }
+[data-cat="講座・交流"] { --c: #5f3dc4; }
+[data-cat="音楽・ナイト"] { --c: #a61e4d; }
 [data-cat="その他"] { --c: var(--c-other); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-cat="グルメ・出店"] { --c: #ffa94d; }
+  :root:not([data-theme="light"]) [data-cat="講座・交流"] { --c: #b197fc; }
+  :root:not([data-theme="light"]) [data-cat="音楽・ナイト"] { --c: #f783ac; }
+}
 
 /* calendar */
 .calendar { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
