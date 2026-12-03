@@ -5,7 +5,7 @@
 - 説明文・写真・イラストは取得も掲載もしない
 - カテゴリ・エリアは当サイト独自の分類（キーワードから自動判定）
 - アクセスは1リクエストごとに数秒あけ、1日1回だけ巡回する
-- 伊東市公式サイトは extra_sources.py、情報源をまたいだ重複の統合は merge.py
+- 伊東市公式サイトは extra_sources.py、index.html への書き出しは render.py、情報源をまたいだ重複の統合は merge.py
 - 伊豆・伊東観光ガイドはリンク先をトップページとするよう求めているため、
   許諾を得るまでは個別ページへのディープリンクはしない（DEEP_LINK_ALLOWED）
 
@@ -398,6 +398,14 @@ def main():
         encoding="utf-8",
     )
     log(f"wrote {len(events)} events -> {OUT}")
+
+    # 検索エンジン向けに、イベント一覧と構造化データを index.html に書き込む
+    try:
+        import render
+
+        render.main(today)
+    except Exception as e:  # noqa: BLE001
+        log("render failed:", e)
 
 
 if __name__ == "__main__":
