@@ -65,9 +65,10 @@ button { font: inherit; color: inherit; }
 }
 .brand-name { display: block; font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 18px; line-height: 1.2; }
 .brand-sub { display: block; font-size: 11px; color: var(--muted); }
-#headerUpdated:not(:empty)::before { content: "｜"; margin: 0 4px; }
+.brand-stats { display: block; }
+.brand-stats > span + span:not(:empty)::before { content: "｜"; margin: 0 4px; }
 .header-nav { display: flex; align-items: center; gap: 14px; font-size: 13px; }
-.header-nav a { text-decoration: none; }
+.header-nav a { text-decoration: none; white-space: nowrap; }
 .btn-submit { background: var(--accent); color: #fff !important; padding: 7px 12px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
 
 /* toolbar */
@@ -212,8 +213,6 @@ dialog::backdrop { background: rgba(10, 20, 25, .45); }
   .header-inner { flex-wrap: wrap; row-gap: 6px; padding: 8px 0; }
   .brand-name { white-space: nowrap; }
   .brand { min-width: 0; }
-  #headerUpdated { display: block; }
-  #headerUpdated:not(:empty)::before { content: none; }
   .header-nav { margin-left: auto; }
   .btn-submit { padding: 5px 12px; font-size: 12.5px; }
   .month-nav h1 { font-size: 19px; min-width: 6.5em; }
