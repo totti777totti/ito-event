@@ -39,6 +39,7 @@
       const e = `${b.getMonth() + 1}月${JUN(b.getDate())}`;
       return (s === e ? s : `${s}〜${e}`) + "頃";
     }
+    if (r.openEnded) return `${md(a)}〜（終了日は元の情報でご確認ください）`;
     if (r.start === r.end) return md(a);
     if (a.getMonth() === b.getMonth()) return `${md(a)}〜${b.getDate()}日(${WD[b.getDay()]})`;
     return `${md(a)}〜${md(b)}`;

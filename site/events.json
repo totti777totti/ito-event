@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T09:21+09:00",
+ "updatedAt": "2026-12-03T09:26+09:00",
  "events": [
   {
    "id": "itospa-54711",
@@ -906,6 +906,63 @@
    }
   },
   {
+   "id": "sheet-0000576685",
+   "title": "西陣織で再現した伊藤若冲作品の展示",
+   "dates": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "openEnded": true
+    }
+   ],
+   "dateText": "12月11日〜",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東市ふれあいセンター",
+   "area": "伊東市街地",
+   "categories": [
+    "文化・クラフト"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/education/115849"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000437374",
+   "title": "終活セミナー「損しない終活」",
+   "dates": [
+    {
+     "start": "2026-12-25",
+     "end": "2026-12-25"
+    }
+   ],
+   "dateText": "12月25日",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東市健康福祉センター",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/society/115845"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
    "id": "sheet-0002016305",
    "title": "きっかけエクササイズ 八幡野コース(無料・申込締切12月4日)",
    "dates": [
@@ -1063,6 +1120,34 @@
    ],
    "source": {
     "name": "Facebook",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000491861",
+   "title": "講演会「中村哲さんの志を継ぐ」",
+   "dates": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06"
+    }
+   ],
+   "dateText": "12月6日",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東・ホテル南",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/education/115868"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
     "url": ""
    }
   },

@@ -54,14 +54,27 @@ def _source(url: str) -> tuple[str, str]:
     return host, "元の情報を見る"
 
 
+OVERRIDES = ROOT / "data" / "title_overrides.json"
+
+
+def load_overrides() -> dict:
+    if not OVERRIDES.exists():
+        return {}
+    return json.loads(OVERRIDES.read_text(encoding="utf-8")).get("overrides", {})
+
+
 def rows_to_events(rows: list[dict], today: dt.date, parse_dates, categorize, area_of) -> list[dict]:
     events = []
+    overrides = load_overrides()
     for i, r in enumerate(rows):
         g = lambda k: unicodedata.normalize("NFKC", (r.get(k) or "")).strip()  # noqa: E731
         title, when, venue, url, flag = g("タイトル"), g("日時"), g("会場"), (r.get("掲載元URL") or "").strip(), g("掲載")
         if not title or flag in ("×", "x", "X", "✕"):
             continue
-        if flag not in ("○", "〇", "o", "O") and any(re.search(p, url) for p in EXCLUDE_BY_DEFAULT):
+        ov = overrides.get(url)
+        if ov:
+            title = ov.get("title", title)
+        elif flag not in ("○", "〇", "o", "O") and any(re.search(p, url) for p in EXCLUDE_BY_DEFAULT):
             continue
         if re.search(r"開催報告|結果報告", title):
             continue
@@ -72,6 +85,8 @@ def rows_to_events(rows: list[dict], today: dt.date, parse_dates, categorize, ar
         dates = parse_dates(when, base)
         if not dates or dates[-1]["end"] < today.isoformat():
             continue
+        if re.search(r"[〜～~]\s*$", when):  # 「12月11日〜」のように終了日が書かれていない
+            dates[-1]["openEnded"] = True
         m = TIME_RE.search(when)
         src_name, label = _source(url)
         events.append(

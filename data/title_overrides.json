@@ -1,0 +1,14 @@
+{
+ "_説明": "スプレッドシートの行のタイトルを、当サイト独自のタイトルに差し替えます。キーは掲載元URL。ここに載せた行は、新聞記事など既定で除外するサイトでも掲載されます。新聞の見出しをそのまま使わず、イベント名・内容・会場などの事実から自分の言葉で書いてください。",
+ "overrides": {
+  "https://digital.izu-np.co.jp/news/education/115849": {
+   "title": "西陣織で再現した伊藤若冲作品の展示"
+  },
+  "https://digital.izu-np.co.jp/news/society/115845": {
+   "title": "終活セミナー「損しない終活」"
+  },
+  "https://digital.izu-np.co.jp/news/education/115868": {
+   "title": "講演会「中村哲さんの志を継ぐ」"
+  }
+ }
+}
