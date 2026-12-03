@@ -189,6 +189,8 @@
       ["時間", e.time],
       ["会場", e.venue],
       ["エリア", e.area],
+      ["料金", e.fee],
+      ["主催", e.organizer],
     ].filter(([, v]) => v);
     $("#dlgBody").innerHTML = `
       <div class="tags">${e.categories.map((c) => `<span class="tag" data-cat="${esc(c)}">${esc(c)}</span>`).join("")}</div>

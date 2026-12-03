@@ -341,6 +341,14 @@ def main():
     except Exception as e:  # noqa: BLE001
         log("sheet load failed:", e)
 
+    try:
+        import form  # 同じフォルダの form.py（掲載依頼フォームで承認されたもの）
+
+        valid = {name for name, _ in CATEGORIES} | {"その他"}
+        events += form.load_form_events(today, parse_dates, categorize, area_of, valid, log)
+    except Exception as e:  # noqa: BLE001
+        log("form load failed:", e)
+
     events += load_manual()
 
     # 日程が確定していないもの（開催中・通年を除く）は掲載しない
