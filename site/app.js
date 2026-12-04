@@ -405,7 +405,7 @@
     $("#newSection").hidden = false;
     $("#newTitleText").textContent = items.length ? `${label}（${items.length}件）` : label;
     if (!items.length) {
-      $("#newList").innerHTML = `<p class="muted new-empty">本日の新着イベントはまだありません。情報は毎朝6時ごろに更新します。</p>`;
+      $("#newList").innerHTML = `<p class="muted new-empty">本日の新着イベントはまだありません。情報は毎日深夜（3時ごろ）に更新します。</p>`;
       $("#newMore").hidden = true;
       return;
     }

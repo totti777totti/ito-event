@@ -1,6 +1,7 @@
 // ===== サイト掲載一覧（伊東市イベント情報スプシの「サイト掲載一覧」「サイト状況」タブ） =====
 // 受付フォームと同じ Apps Script プロジェクトの「掲載一覧」ファイルに貼り付ける。
-// 初回だけ setupListing を実行する（1時間ごとに自動で一覧を更新するようになる）。
+// 初回（と、この設定を変えたとき）だけ setupListing を実行する。
+// 毎日 3:30〜4:00 に一覧を書き出し（サイトの更新 3:03 のあと・Muse の朝の報告 5:00 の前）、1時間ごとにも ✕ を確認する。
 //
 // 「サイト掲載一覧」タブ
 // ・サイトに載っている全イベント（Muse・伊東市サイト・伊東温泉観光協会・フォーム）を一覧にする
@@ -37,9 +38,12 @@ function setupListing() {
   ScriptApp.getProjectTriggers().forEach((t) => {
     if (t.getHandlerFunction() === 'syncListing') ScriptApp.deleteTrigger(t);
   });
+  // 毎日の書き出し：3:30〜4:00 の間（サイトの更新 3:03 のあと、Muse の朝の報告 5:00 の前）
+  ScriptApp.newTrigger('syncListing').timeBased().everyDays(1).atHour(3).nearMinute(45).inTimezone('Asia/Tokyo').create();
+  // ✕・分類の手直しを早くサイトに反映するため、1時間ごとにも確認する
   ScriptApp.newTrigger('syncListing').timeBased().everyHours(1).create();
   syncListing();
-  Logger.log('サイト掲載一覧の自動更新を設定しました（1時間ごと）');
+  Logger.log('サイト掲載一覧の自動更新を設定しました（毎日3時台＋1時間ごと）');
 }
 
 function syncListing() {
