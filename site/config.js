@@ -31,3 +31,8 @@ window.SITE_CONFIG = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showToday);
   else showToday();
 })();
+
+// ホーム画面に追加して使えるようにする（電波がないときは前回の内容を表示）
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}

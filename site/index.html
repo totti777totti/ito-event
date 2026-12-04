@@ -21,7 +21,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204e">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e6e8c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="伊東イベント">
+<link rel="stylesheet" href="style.css?v=20261204f">
 <!-- JSON-LD:START -->
 <script type="application/ld+json">
 {
@@ -824,6 +828,7 @@
 </header>
 
 <main class="wrap">
+  <div class="fav-notice" id="favNotice" role="status" hidden></div>
   <section class="newbox" id="newSection" aria-labelledby="newTitle" hidden>
     <h2 id="newTitle"><span class="new-badge">NEW</span><span id="newTitleText"></span></h2>
     <div class="card-list" id="newList"></div>
@@ -837,6 +842,7 @@
       <span class="range-btns" role="group" aria-label="表示する期間">
         <button class="text-btn range-btn" data-range="month" aria-pressed="true">今月</button>
         <button class="text-btn range-btn" data-range="week" aria-pressed="false">今週</button>
+        <button class="text-btn range-btn" data-range="weekend" aria-pressed="false">今週末</button>
         <button class="text-btn range-btn" data-range="today" aria-pressed="false">今日</button>
         <button class="text-btn range-btn fav-range" data-range="fav" aria-pressed="false"><span class="fav-heart" aria-hidden="true">♥</span>お気に入り<span id="favCount" class="fav-count" hidden></span></button>
       </span>
@@ -848,12 +854,12 @@
   </section>
 
   <section class="filters" aria-label="絞り込み">
+    <label class="search"><span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="searchBox" placeholder="キーワードで探す（例：花火）" aria-label="キーワードで探す" enterkeyhint="search">
+    </label>
     <div class="chips" id="catChips"></div>
     <div class="filter-row">
-      <label class="select">
-        <span>エリア</span>
-        <select id="areaSelect"><option value="">すべて</option></select>
-      </label>
+      <div class="area-filter"><span class="area-label">エリア</span><div class="chips" id="areaChips" role="group" aria-label="エリア"></div></div>
       <label class="check">
         <input type="checkbox" id="showRecurring" checked>
         <span>毎週の定期開催も表示</span>
@@ -928,6 +934,7 @@
     <div class="footer-links">
       <a href="about.html">このサイトについて・免責事項</a>
       <a href="about.html#sources">情報の出典</a>
+      <a href="about.html#home">スマホのホーム画面に追加する方法</a>
       <a href="about.html#submit" id="footerSubmitLink">イベント掲載依頼・掲載内容の修正・掲載停止のご依頼</a>
     </div>
   </div>
@@ -939,6 +946,6 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261204e"></script>
+<script src="app.js?v=20261204f"></script>
 </body>
 </html>

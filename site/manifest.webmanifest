@@ -1,0 +1,16 @@
+{
+  "name": "伊東市イベントカレンダー",
+  "short_name": "伊東イベント",
+  "description": "静岡県伊東市のイベント・祭り・花火を毎日更新（非公式・非営利）",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#0e6e8c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

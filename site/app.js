@@ -24,6 +24,7 @@
     area: "",
     showRecurring: true,
     selected: null,
+    q: "", // キーワード検索
     range: "month", // 今月・今週・今日 のどれを表示しているか（今週＝今日から7日間）
   };
 
@@ -42,6 +43,7 @@
     store.set(FAV_KEY, JSON.stringify(FAVS));
     document.querySelectorAll(`.fav-btn[data-fav="${CSS.escape(id)}"]`).forEach((b) => setFavBtn(b, isFav(e)));
     updateFavCount();
+    renderFavNotice();
     if (state.range === "fav") renderList();
   }
   function setFavBtn(b, on) {
@@ -100,7 +102,16 @@
   const nextRange = (e) => e.dates.find((r) => r.end >= todayIso) || e.dates[e.dates.length - 1];
 
   // ---------- 絞り込み ----------
+  const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+  function matchQ(e) {
+    if (!state.q) return true;
+    const hay = norm([e.title, e.venue, e.area, e.dateText, e.time, ...(e.categories || [])].join(" "));
+    // 「花火 宇佐美」のように区切ると、すべての言葉を含むものを探す
+    return String(state.q).normalize("NFKC").split(/[\s,、]+/).filter(Boolean).every((w) => hay.includes(norm(w)));
+  }
+
   function visible(e) {
+    if (!matchQ(e)) return false;
     if (state.area && e.area !== state.area) return false;
     if (state.cats.size && !e.categories.some((c) => state.cats.has(c))) return false;
     if (!state.showRecurring && e.dates[0]?.recurring) return false;
@@ -190,27 +201,104 @@
     items.sort((a, b) => ended(a) - ended(b) || next(a).localeCompare(next(b)));
     $("#listView").innerHTML = `<div><h2>♥ お気に入りのイベント（${items.length}件）</h2>` +
       (items.length
-        ? `<div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>
+        ? `<div class="fav-tools"><button class="btn" id="icsBtn">📅 まとめてカレンダーに追加</button>
+             <span class="muted">iPhone・Android・Googleカレンダーなどに、これからの開催日をまとめて登録できます</span></div>
+           <div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>
            <p class="muted fav-note">お気に入りは、この端末のブラウザの中だけに保存しています（ほかの端末やブラウザには引き継がれません）。</p>`
         : `<div class="empty">まだお気に入りはありません。<br>イベントの ♡ を押すと、ここに表示されます。</div>`) + `</div>`;
   }
 
+  // お気に入りのこれからの開催日を、カレンダーに読み込めるファイル（.ics）にする
+  function downloadIcs() {
+    const pad = (n) => String(n).padStart(2, "0");
+    const txt = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/[,;]/g, (c) => "\\" + c).replace(/\r?\n/g, "\\n");
+    const ymd = (s) => s.replaceAll("-", "");
+    const now = new Date();
+    const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ito-event.planet-law.com//favorites//JA", "CALSCALE:GREGORIAN",
+      "X-WR-CALNAME:伊東市イベント（お気に入り）", "X-WR-TIMEZONE:Asia/Tokyo"];
+    let n = 0;
+    EVENTS.filter(isFav).forEach((e) => {
+      const t = String(e.time || "").normalize("NFKC");
+      const m = t.match(/(\d{1,2}):(\d{2})\s*(?:開演|開始)/) || t.match(/(\d{1,2}):(\d{2})/);
+      const m2 = t.match(/\d{1,2}:\d{2}\s*[〜~～-]\s*(\d{1,2}):(\d{2})/);
+      e.dates.filter((r) => !r.approx && !r.recurring && r.end >= todayIso).slice(0, 20).forEach((r) => {
+        lines.push("BEGIN:VEVENT", `UID:${e.id}-${r.start}@ito-event.planet-law.com`, `DTSTAMP:${stamp}`);
+        if (m && r.start === r.end) {
+          const sh = +m[1], sm = +m[2];
+          const [eh, em] = m2 && +m2[1] * 60 + +m2[2] > sh * 60 + sm ? [+m2[1], +m2[2]] : [Math.min(sh + 2, 23), sm];
+          lines.push(`DTSTART;TZID=Asia/Tokyo:${ymd(r.start)}T${pad(sh)}${pad(sm)}00`, `DTEND;TZID=Asia/Tokyo:${ymd(r.start)}T${pad(eh)}${pad(em)}00`);
+        } else {
+          const end = parse(r.end); end.setDate(end.getDate() + 1);
+          lines.push(`DTSTART;VALUE=DATE:${ymd(r.start)}`, `DTEND;VALUE=DATE:${ymd(iso(end))}`);
+        }
+        lines.push(`SUMMARY:${txt(e.title)}`, e.venue ? `LOCATION:${txt(e.venue + "（静岡県伊東市）")}` : "",
+          `DESCRIPTION:${txt([e.time && "時間：" + e.time, "中止・変更の場合があります。最新情報は主催者・出典元でご確認ください。", eventUrl(e)].filter(Boolean).join("\n"))}`,
+          `URL:${eventUrl(e)}`, "END:VEVENT");
+        n++;
+      });
+    });
+    lines.push("END:VCALENDAR");
+    if (!n) { alert("これから開催される日程が決まっているお気に入りがありません。"); return; }
+    const blob = new Blob([lines.filter(Boolean).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "ito-event-favorites.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+
+  // ---------- お気に入りのお知らせ（今日・明日に開かれるお気に入りがあれば上に出す） ----------
+  function renderFavNotice() {
+    const box = $("#favNotice"); if (!box) return;
+    const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
+    const tIso = iso(tomorrow);
+    const on = (e, d) => e.dates.some((r) => !r.approx && !r.recurring && r.start <= d && r.end >= d);
+    const favs = EVENTS.filter(isFav);
+    const list = [...favs.filter((e) => on(e, todayIso)).map((e) => ["今日", e]), ...favs.filter((e) => !on(e, todayIso) && on(e, tIso)).map((e) => ["明日", e])];
+    if (!list.length || store.get("ito-favnotice-closed") === todayIso) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = `<span class="fav-notice-head">♥ お気に入りのイベント</span>
+      <span class="fav-notice-list">${list.map(([w, e]) => `<button class="link-btn" data-id="${esc(e.id)}"><b>${w}</b> ${esc(e.title)}</button>`).join("")}</span>
+      <button class="fav-notice-close" id="favNoticeClose" aria-label="今日はこのお知らせを閉じる">×</button>`;
+  }
+
   function renderRange() {
     if (state.range === "fav") { renderFavs(); return; }
-    const end = new Date(today); end.setDate(end.getDate() + (state.range === "week" ? 6 : 0));
-    const endIso = iso(end);
-    const hit = (r) => !r.approx && r.start <= endIso && r.end >= todayIso;
+    // 今週末：今日が土曜なら今日と明日、日曜なら今日だけ、平日なら次の土日
+    const start = new Date(today), end = new Date(today);
+    if (state.range === "week") end.setDate(end.getDate() + 6);
+    if (state.range === "weekend") {
+      const dow = today.getDay();
+      if (dow >= 1 && dow <= 5) start.setDate(start.getDate() + (6 - dow));
+      end.setTime(start.getTime()); if (start.getDay() === 6) end.setDate(end.getDate() + 1);
+    }
+    const startIso = iso(start), endIso = iso(end);
+    const hit = (r) => !r.approx && r.start <= endIso && r.end >= startIso;
     const items = EVENTS.filter((e) => visible(e) && e.dates.some(hit));
-    const first = (e) => (e.dates.find(hit).start < todayIso ? todayIso : e.dates.find(hit).start);
+    const first = (e) => (e.dates.find(hit).start < startIso ? startIso : e.dates.find(hit).start);
     items.sort((a, b) => (a.dates[0].recurring - b.dates[0].recurring) || first(a).localeCompare(first(b)) || (a.time || "").localeCompare(b.time || ""));
-    const label = state.range === "week" ? `今週 ${md(today)}〜${md(end)} のイベント` : `今日 ${md(today)} のイベント`;
+    const label = state.range === "week" ? `今週 ${md(today)}〜${md(end)} のイベント`
+      : state.range === "weekend" ? `今週末 ${md(start)}${startIso === endIso ? "" : `・${md(end)}`} のイベント`
+      : `今日 ${md(today)} のイベント`;
     $("#listView").innerHTML = `<div><h2>${label}（${items.length}件）</h2>` +
       (items.length
         ? `<div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>`
-        : `<div class="empty">${state.range === "week" ? "この7日間" : "今日"}開催のイベントは見つかりませんでした。</div>`) + `</div>`;
+        : `<div class="empty">${{ week: "この7日間", weekend: "今週末" }[state.range] || "今日"}開催のイベントは見つかりませんでした。</div>`) + `</div>`;
+  }
+
+  function renderSearch() {
+    const live = (e) => !e.dates.length || e.dates[e.dates.length - 1].end >= todayIso;
+    const items = EVENTS.filter((e) => visible(e) && live(e));
+    const next = (e) => nextRange(e)?.start || "9999";
+    items.sort((a, b) => (a.dates[0]?.recurring ? 1 : 0) - (b.dates[0]?.recurring ? 1 : 0) || next(a).localeCompare(next(b)));
+    $("#listView").innerHTML = `<div><h2>「${esc(state.q)}」の検索結果（${items.length}件）</h2>` +
+      (items.length
+        ? `<div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>`
+        : `<div class="empty">これから開かれるイベントの中に、該当するものは見つかりませんでした。<br>言葉を変えて探してみてください。</div>`) + `</div>`;
   }
 
   function renderList() {
+    if (state.q && state.range !== "fav") { renderSearch(); return; }
     if (state.range !== "month") { renderRange(); return; }
     const inMonth = { y: state.y, m: state.m };
     const items = EVENTS.filter((e) => visible(e) && e.dates.some((r) => overlapsMonth(r, state.y, state.m)));
@@ -242,6 +330,12 @@
     return `https://calendar.google.com/calendar/render?${p}`;
   }
 
+  const SITE_URL = "https://ito-event.planet-law.com/";
+  const eventUrl = (e) => `${SITE_URL}?e=${encodeURIComponent(e.id)}`;
+  const lineUrl = (e) => `https://line.me/R/share?text=${encodeURIComponent(`${e.title}\n${whenText(e, { upcoming: true })}\n${eventUrl(e)}`)}`;
+  // 会場が「A、B、C」のように複数書かれているときは最初の1つで探す
+  const mapUrl = (e) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.venue.split(/[、,／/]/)[0].trim()} 静岡県伊東市`)}`;
+
   function openEvent(id) {
     const e = EVENTS.find((x) => x.id === id);
     if (!e) return;
@@ -265,6 +359,13 @@
         ${favBtn(e, "fav-wide")}
         ${e.links.map((l) => `<a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}
         ${gc ? `<a class="btn" href="${esc(gc)}" target="_blank" rel="noopener">Googleカレンダーに追加</a>` : ""}
+        ${e.venue ? `<a class="btn" href="${esc(mapUrl(e))}" target="_blank" rel="noopener">📍 地図で見る</a>` : ""}
+      </div>
+      <div class="share-row">
+        <span class="share-label">共有：</span>
+        <a class="btn line-btn" href="${esc(lineUrl(e))}" target="_blank" rel="noopener">LINEで送る</a>
+        <button class="btn" data-copy="${esc(eventUrl(e))}">リンクをコピー</button>
+        ${navigator.share ? `<button class="btn" data-share="${esc(e.id)}">その他のアプリ</button>` : ""}
       </div>
       <p class="src">出典：${e.source?.url ? `<a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(e.source.name)}</a>` : esc(e.source?.name || "")}${e.source?.url ? `（「${esc(e.title)}」で検索すると詳細をご覧いただけます）` : ""}<br>
       中止・変更の場合があります。お出かけ前に必ず主催者・出典元の最新情報をご確認ください。</p>`;
@@ -299,7 +400,7 @@
     $("#listView").hidden = state.view !== "list";
     const isThisMonth = state.y === today.getFullYear() && state.m === today.getMonth();
     document.querySelectorAll(".range-btn").forEach((b) => b.setAttribute("aria-pressed",
-      String(b.dataset.range === state.range && (state.range !== "month" || isThisMonth))));
+      String(b.dataset.range === state.range && (state.range !== "month" || (isThisMonth && !state.q)))));
     if (state.view === "calendar") renderCalendar(); else renderList();
     renderExtra();
   }
@@ -309,7 +410,11 @@
     $("#catChips").innerHTML = CATS.filter((c) => used.has(c))
       .map((c) => `<button class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
     const areas = [...new Set(EVENTS.map((e) => e.area).filter(Boolean))].sort();
-    $("#areaSelect").insertAdjacentHTML("beforeend", areas.map((a) => `<option>${esc(a)}</option>`).join(""));
+    // エリアごとに、これから開かれるイベントの件数を添える
+    const live = (e) => !e.dates.length || e.dates[e.dates.length - 1].end >= todayIso;
+    const count = (a) => EVENTS.filter((e) => live(e) && (!a || e.area === a)).length;
+    $("#areaChips").innerHTML = ["", ...areas].map((a) =>
+      `<button class="chip area-chip" data-area="${esc(a)}" aria-pressed="${a === state.area}">${esc(a || "すべて")}<span class="chip-count">${count(a)}</span></button>`).join("");
   }
 
   function bind() {
@@ -317,7 +422,17 @@
     $("#prevMonth").onclick = () => move(-1);
     $("#nextMonth").onclick = () => move(1);
     // 今月・今週・今日：今週と今日はリストで、その期間に開催するイベントだけを表示する
+    let qTimer;
+    $("#searchBox").addEventListener("input", (ev) => {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(() => {
+        state.q = ev.target.value.trim();
+        if (state.q && state.range !== "fav") { state.range = "month"; state.view = "list"; }
+        render();
+      }, 250);
+    });
     document.querySelectorAll(".range-btn").forEach((b) => (b.onclick = () => {
+      if (b.dataset.range !== "fav" && state.q) { state.q = ""; $("#searchBox").value = ""; }
       state.range = b.dataset.range;
       state.y = today.getFullYear(); state.m = today.getMonth();
       state.selected = window.matchMedia("(max-width: 720px)").matches ? todayIso : null;
@@ -333,10 +448,29 @@
       b.setAttribute("aria-pressed", String(state.cats.has(c)));
       render();
     };
-    $("#areaSelect").onchange = (ev) => { state.area = ev.target.value; render(); };
+    $("#areaChips").onclick = (ev) => {
+      const b = ev.target.closest(".area-chip"); if (!b) return;
+      state.area = b.dataset.area;
+      document.querySelectorAll(".area-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    };
     $("#showRecurring").onchange = (ev) => { state.showRecurring = ev.target.checked; render(); };
 
     document.addEventListener("click", (ev) => {
+      if (ev.target.closest("#icsBtn")) { downloadIcs(); return; }
+      if (ev.target.closest("#favNoticeClose")) { store.set("ito-favnotice-closed", todayIso); $("#favNotice").hidden = true; return; }
+      const copy = ev.target.closest("[data-copy]");
+      if (copy) {
+        const done = () => { copy.textContent = "コピーしました ✓"; setTimeout(() => (copy.textContent = "リンクをコピー"), 2000); };
+        (navigator.clipboard?.writeText(copy.dataset.copy) || Promise.reject()).then(done, () => { window.prompt("このリンクをコピーしてください", copy.dataset.copy); });
+        return;
+      }
+      const share = ev.target.closest("[data-share]");
+      if (share) {
+        const e = EVENTS.find((x) => x.id === share.dataset.share);
+        if (e) navigator.share({ title: e.title, text: `${e.title}（${whenText(e, { upcoming: true })}）`, url: eventUrl(e) }).catch(() => {});
+        return;
+      }
       const fav = ev.target.closest(".fav-btn");
       if (fav) { ev.stopPropagation(); toggleFav(fav.dataset.fav); return; }
       const evBtn = ev.target.closest("[data-id]");
@@ -378,6 +512,7 @@
     }
     buildFilters();
     updateFavCount();
+    renderFavNotice();
     renderNew();
     if (window.matchMedia("(max-width: 720px)").matches) state.selected = todayIso;
     render();

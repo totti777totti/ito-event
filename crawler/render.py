@@ -234,7 +234,11 @@ WEEK_TEMPLATE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204e">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e6e8c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="伊東イベント">
+<link rel="stylesheet" href="style.css?v=20261204f">
 </head>
 <body>
 <header class="site-header">
