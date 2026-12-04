@@ -194,34 +194,6 @@
    }
   },
   {
-   "id": "sheet-0000480923",
-   "title": "プレ公開講座『古楽の聴きどころ』",
-   "dates": [
-    {
-     "start": "2026-12-04",
-     "end": "2026-12-04"
-    }
-   ],
-   "dateText": "12月4日(金)14:00",
-   "ongoing": false,
-   "time": "14:00",
-   "venue": "伊豆高原アトリエ・パルティータ",
-   "area": "伊豆高原",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://www.youtube.com/shorts/00LIIzhTmrw"
-    }
-   ],
-   "source": {
-    "name": "www.youtube.com",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000315863",
    "title": "クリスマス・コンサート",
    "dates": [
@@ -302,6 +274,90 @@
    ],
    "source": {
     "name": "号外NET 伊東・伊豆・熱海・伊豆の国",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000171871",
+   "title": "民話講演会",
+   "dates": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13"
+    }
+   ],
+   "dateText": "2026年12月13日",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-05/116035"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000384220",
+   "title": "就労支援事業所のパネル展示",
+   "dates": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09"
+    }
+   ],
+   "dateText": "12月9日まで",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東市役所",
+   "area": "伊東市街地",
+   "categories": [
+    "文化・クラフト"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-05/116037"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000601818",
+   "title": "川奈ホテル「絶景星空ガーデン」",
+   "dates": [
+    {
+     "start": "2026-12-26",
+     "end": "2027-02-28"
+    }
+   ],
+   "dateText": "2026年12月26日〜2027年2月28日 19:00〜22:00",
+   "ongoing": false,
+   "time": "19:00〜22:00",
+   "venue": "川奈ホテル前庭",
+   "area": "川奈",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://home.kingsoft.jp/news/life/urbanlifemetro/21802.html"
+    }
+   ],
+   "source": {
+    "name": "home.kingsoft.jp",
     "url": ""
    }
   },
