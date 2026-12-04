@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T07:23+09:00",
+ "updatedAt": "2026-12-05T07:33+09:00",
  "events": [
   {
    "id": "itospa-54711",
@@ -1367,35 +1367,6 @@
    ],
    "source": {
     "name": "伊豆新聞",
-    "url": ""
-   },
-   "addedAt": "2026-12-05"
-  },
-  {
-   "id": "sheet-0000601818",
-   "title": "川奈ホテル「絶景星空ガーデン」",
-   "dates": [
-    {
-     "start": "2026-12-26",
-     "end": "2027-02-28"
-    }
-   ],
-   "dateText": "2026年12月26日〜2027年2月28日 19:00〜22:00",
-   "ongoing": false,
-   "time": "19:00〜22:00",
-   "venue": "川奈ホテル前庭",
-   "area": "川奈",
-   "categories": [
-    "その他"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://home.kingsoft.jp/news/life/urbanlifemetro/21802.html"
-    }
-   ],
-   "source": {
-    "name": "home.kingsoft.jp",
     "url": ""
    },
    "addedAt": "2026-12-05"
