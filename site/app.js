@@ -44,7 +44,7 @@
     document.querySelectorAll(`.fav-btn[data-fav="${CSS.escape(id)}"]`).forEach((b) => setFavBtn(b, isFav(e)));
     updateFavCount();
     renderFavNotice();
-    if (state.range === "fav") renderList();
+    if (state.range === "fav") { renderList(); updateAreaCounts(); }
   }
   function setFavBtn(b, on) {
     b.setAttribute("aria-pressed", String(on));
@@ -195,7 +195,7 @@
   }
 
   function renderFavs() {
-    const items = EVENTS.filter(isFav);
+    const items = EVENTS.filter((e) => isFav(e) && visible(e));
     const next = (e) => nextRange(e)?.start || "9999";
     const ended = (e) => e.dates.length && e.dates[e.dates.length - 1].end < todayIso;
     items.sort((a, b) => ended(a) - ended(b) || next(a).localeCompare(next(b)));
@@ -262,9 +262,8 @@
       <button class="fav-notice-close" id="favNoticeClose" aria-label="今日はこのお知らせを閉じる">×</button>`;
   }
 
-  function renderRange() {
-    if (state.range === "fav") { renderFavs(); return; }
-    // 今週末：今日が土曜なら今日と明日、日曜なら今日だけ、平日なら次の土日
+  // 今週・今週末・今日 の期間。今週末は、今日が土曜なら今日と明日、日曜なら今日だけ、平日なら次の土日
+  function rangeBounds() {
     const start = new Date(today), end = new Date(today);
     if (state.range === "week") end.setDate(end.getDate() + 6);
     if (state.range === "weekend") {
@@ -273,7 +272,31 @@
       end.setTime(start.getTime()); if (start.getDay() === 6) end.setDate(end.getDate() + 1);
     }
     const startIso = iso(start), endIso = iso(end);
-    const hit = (r) => !r.approx && r.start <= endIso && r.end >= startIso;
+    return { start, end, startIso, endIso, hit: (r) => !r.approx && r.start <= endIso && r.end >= startIso };
+  }
+
+  // いま一覧に出している期間・条件に入るか（エリア以外の条件で判定。エリアの件数表示に使う）
+  function inScope(e) {
+    if (!matchQ(e)) return false;
+    if (state.cats.size && !e.categories.some((c) => state.cats.has(c))) return false;
+    if (!state.showRecurring && e.dates[0]?.recurring) return false;
+    if (state.range === "fav") return isFav(e);
+    if (state.q) return !e.dates.length || e.dates[e.dates.length - 1].end >= todayIso;
+    if (state.range === "month") return e.dates.some((r) => overlapsMonth(r, state.y, state.m));
+    return e.dates.some(rangeBounds().hit);
+  }
+
+  // エリアのボタンの件数を、いま表示している一覧の件数に合わせる
+  function updateAreaCounts() {
+    document.querySelectorAll(".area-chip").forEach((b) => {
+      const a = b.dataset.area;
+      b.querySelector(".chip-count").textContent = EVENTS.filter((e) => inScope(e) && (!a || e.area === a)).length;
+    });
+  }
+
+  function renderRange() {
+    if (state.range === "fav") { renderFavs(); return; }
+    const { start, end, startIso, endIso, hit } = rangeBounds();
     const items = EVENTS.filter((e) => visible(e) && e.dates.some(hit));
     const first = (e) => (e.dates.find(hit).start < startIso ? startIso : e.dates.find(hit).start);
     items.sort((a, b) => (a.dates[0].recurring - b.dates[0].recurring) || first(a).localeCompare(first(b)) || (a.time || "").localeCompare(b.time || ""));
@@ -403,6 +426,7 @@
       String(b.dataset.range === state.range && (state.range !== "month" || (isThisMonth && !state.q)))));
     if (state.view === "calendar") renderCalendar(); else renderList();
     renderExtra();
+    updateAreaCounts();
   }
 
   function buildFilters() {
@@ -410,11 +434,9 @@
     $("#catChips").innerHTML = CATS.filter((c) => used.has(c))
       .map((c) => `<button class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
     const areas = [...new Set(EVENTS.map((e) => e.area).filter(Boolean))].sort();
-    // エリアごとに、これから開かれるイベントの件数を添える
-    const live = (e) => !e.dates.length || e.dates[e.dates.length - 1].end >= todayIso;
-    const count = (a) => EVENTS.filter((e) => live(e) && (!a || e.area === a)).length;
+    // 件数は updateAreaCounts() で、表示している一覧に合わせて入れる
     $("#areaChips").innerHTML = ["", ...areas].map((a) =>
-      `<button class="chip area-chip" data-area="${esc(a)}" aria-pressed="${a === state.area}">${esc(a || "すべて")}<span class="chip-count">${count(a)}</span></button>`).join("");
+      `<button class="chip area-chip" data-area="${esc(a)}" aria-pressed="${a === state.area}">${esc(a || "すべて")}<span class="chip-count"></span></button>`).join("");
   }
 
   function bind() {
