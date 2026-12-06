@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T09:27+09:00",
+ "updatedAt": "2026-12-07T07:24+09:00",
  "events": [
   {
    "id": "itospa-54711",
@@ -499,11 +499,6 @@
    "title": "湯どころいとうの朝市",
    "dates": [
     {
-     "start": "2026-12-06",
-     "end": "2026-12-06",
-     "recurring": true
-    },
-    {
      "start": "2026-12-12",
      "end": "2026-12-12",
      "recurring": true
@@ -756,6 +751,11 @@
     {
      "start": "2027-06-05",
      "end": "2027-06-05",
+     "recurring": true
+    },
+    {
+     "start": "2027-06-06",
+     "end": "2027-06-06",
      "recurring": true
     }
    ],
@@ -1080,36 +1080,6 @@
    "addedAt": "2026-12-03"
   },
   {
-   "id": "sheet-0002289754",
-   "title": "特別展「文豪 尾崎士郎―伊東で過ごした時間―」ギャラリートーク",
-   "dates": [
-    {
-     "start": "2026-12-06",
-     "end": "2026-12-06"
-    }
-   ],
-   "dateText": "12月6日 10:00と13:30の2回(各約1時間)",
-   "ongoing": false,
-   "time": "10:00と13:30",
-   "venue": "伊東市文化財管理センター",
-   "area": "伊東市街地",
-   "categories": [
-    "文化・クラフト",
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の投稿を見る（Facebook）",
-     "url": "https://www.facebook.com/ito.city.hall1/posts/pfbid0pgXxTEz8V3tizKvAyHwdNqykga8P14RLVxLM3WoVbb8XYb2BA1YY15p86k9qsSPdl"
-    }
-   ],
-   "source": {
-    "name": "伊東市公式Facebook",
-    "url": ""
-   },
-   "addedAt": "2026-12-03"
-  },
-  {
    "id": "sheet-0001414386",
    "title": "第9回 伊東市100人との交流集会",
    "dates": [
@@ -1134,35 +1104,6 @@
    ],
    "source": {
     "name": "Facebook",
-    "url": ""
-   },
-   "addedAt": "2026-12-03"
-  },
-  {
-   "id": "sheet-0000491861",
-   "title": "講演会「中村哲さんの志を継ぐ」",
-   "dates": [
-    {
-     "start": "2026-12-06",
-     "end": "2026-12-06"
-    }
-   ],
-   "dateText": "12月6日",
-   "ongoing": false,
-   "time": "",
-   "venue": "伊東・ホテル南",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/news/education/115868"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
     "url": ""
    },
    "addedAt": "2026-12-03"
@@ -1207,7 +1148,7 @@
    ],
    "dateText": "12月20日(日)",
    "ongoing": false,
-   "time": "",
+   "time": "13:00",
    "venue": "道の駅伊東マリンタウン",
    "area": "伊東市街地",
    "categories": [
@@ -1284,33 +1225,1221 @@
    "addedAt": "2026-12-05"
   },
   {
-   "id": "sheet-0001660639",
-   "title": "複合施設「うさみワオクロス(Usami WOW Cross)」が12月6日に宇佐美駅でオープン",
+   "id": "sheet-0000040266",
+   "title": "サルサレッスン",
    "dates": [
     {
-     "start": "2026-12-06",
-     "end": "2026-12-06"
+     "start": "2026-12-07",
+     "end": "2026-12-07"
+    },
+    {
+     "start": "2026-12-21",
+     "end": "2026-12-21"
     }
    ],
-   "dateText": "2026年12月6日13:00 一般オープン",
+   "dateText": "2026年12月7日(月)、12月21日(月) 15:00〜16:30",
+   "ongoing": false,
+   "time": "15:00〜16:30",
+   "venue": "伊豆高原コロナパーク",
+   "area": "伊豆高原",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000130625",
+   "title": "映画上映「めんたいぴりり」",
+   "dates": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月9日(水) 10:00〜/14:00〜",
+   "ongoing": false,
+   "time": "10:00",
+   "venue": "観光会館ホール",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000311585",
+   "title": "伊東経営塾「さわやかの大切にしたいこと」",
+   "dates": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09"
+    }
+   ],
+   "dateText": "2026年12月9日(水) 19:00〜21:00",
+   "ongoing": false,
+   "time": "19:00〜21:00",
+   "venue": "伊東商工会議所2F",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000202546",
+   "title": "幼児の作ろう遊ぼう「お正月飾り」",
+   "dates": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月10日(木) 10:00〜",
+   "ongoing": false,
+   "time": "10:00",
+   "venue": "玖須美児童館",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000052817",
+   "title": "伊豆高原バザール",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13"
+    }
+   ],
+   "dateText": "2026年12月12日(土)、12月13日(日) 9:00〜15:00",
+   "ongoing": false,
+   "time": "9:00〜15:00",
+   "venue": "崔如琢美術館駐車場",
+   "area": "伊豆高原",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000008423",
+   "title": "農業祭",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    }
+   ],
+   "dateText": "2026年12月12日(土) 9:30〜14:30",
+   "ongoing": false,
+   "time": "9:30〜14:30",
+   "venue": "藤の広場",
+   "area": "伊東市街地",
+   "categories": [
+    "祭り"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000066436",
+   "title": "網代温泉ひもの祭り",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13"
+    }
+   ],
+   "dateText": "2026年12月12日(土)、12月13日(日) 10:00〜14:30",
+   "ongoing": false,
+   "time": "10:00〜14:30",
+   "venue": "網代大縄公園",
+   "area": "伊東市街地",
+   "categories": [
+    "祭り"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000051576",
+   "title": "わんわんマルシェ",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13"
+    }
+   ],
+   "dateText": "2026年12月12日(土)、12月13日(日) 10:00〜15:00",
+   "ongoing": false,
+   "time": "10:00〜15:00",
+   "venue": "葵の森リゾート",
+   "area": "伊東市街地",
+   "categories": [
+    "市・マルシェ"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000069117",
+   "title": "思い出の写真撮影会",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    }
+   ],
+   "dateText": "2026年12月12日(土) 10:00〜15:00",
+   "ongoing": false,
+   "time": "10:00〜15:00",
+   "venue": "メモリアルセンター伊東ホール",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000081518",
+   "title": "クリスマスコンサート",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月12日(土) 13:00〜",
    "ongoing": false,
    "time": "13:00",
-   "venue": "JR宇佐美駅舎内(伊東市宇佐美1818)",
+   "venue": "川奈聖書教会",
+   "area": "川奈",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-04"
+  },
+  {
+   "id": "sheet-0000040438",
+   "title": "冬のおはなし会",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    }
+   ],
+   "dateText": "2026年12月12日(土) 13:30〜14:30",
+   "ongoing": false,
+   "time": "13:30〜14:30",
+   "venue": "伊東図書館4F",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000051895",
+   "title": "稲わらお飾り作り",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    }
+   ],
+   "dateText": "2026年12月12日(土) 13:30〜14:30",
+   "ongoing": false,
+   "time": "13:30〜14:30",
+   "venue": "玖須美児童館",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000318490",
+   "title": "学習講演会「ともに生きる社会を目指して」",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月12日(土) 14:00〜",
+   "ongoing": false,
+   "time": "14:00",
+   "venue": "ひぐらし会館2F",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000030089",
+   "title": "小さな蚤の市",
+   "dates": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13"
+    }
+   ],
+   "dateText": "2026年12月13日(日) 10:00〜15:00",
+   "ongoing": false,
+   "time": "10:00〜15:00",
+   "venue": "伊豆高原駅改札前",
+   "area": "伊豆高原",
+   "categories": [
+    "市・マルシェ"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000184182",
+   "title": "大田区立伊豆高原学園「感謝祭」",
+   "dates": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13"
+    }
+   ],
+   "dateText": "2026年12月13日(日) 10:30〜15:00",
+   "ongoing": false,
+   "time": "10:30〜15:00",
+   "venue": "大田区立伊豆高原学園",
+   "area": "伊豆高原",
+   "categories": [
+    "祭り"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000266692",
+   "title": "「清坐奏楽」料理教室&ランチフルコース",
+   "dates": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月13日(日) 11:00〜",
+   "ongoing": false,
+   "time": "11:00",
+   "venue": "ABBA RESORTS IZU レストランやまもも",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000235022",
+   "title": "伊東ミュージックフェス番外編「響」",
+   "dates": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13"
+    }
+   ],
+   "dateText": "2026年12月13日(日) 12:00〜17:10",
+   "ongoing": false,
+   "time": "12:00〜17:10",
+   "venue": "ガレリア439",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000162925",
+   "title": "こどものクリスマス礼拝・祝会",
+   "dates": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13"
+    }
+   ],
+   "dateText": "2026年12月13日(日) 13:00〜14:30",
+   "ongoing": false,
+   "time": "13:00〜14:30",
+   "venue": "伊豆高原教会",
+   "area": "伊豆高原",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000211353",
+   "title": "梅原圭 クラシックピアノコンサート",
+   "dates": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月13日(日) 19:00〜",
+   "ongoing": false,
+   "time": "19:00",
+   "venue": "伊豆高原バターンノート",
+   "area": "伊豆高原",
+   "categories": [
+    "花・自然",
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000081518",
+   "title": "クリスマスコンサート",
+   "dates": [
+    {
+     "start": "2026-12-16",
+     "end": "2026-12-16"
+    }
+   ],
+   "dateText": "2026年12月16日(水) 14:30〜15:20",
+   "ongoing": false,
+   "time": "14:30〜15:20",
+   "venue": "伊東市民病院2F",
+   "area": "伊東市街地",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-04"
+  },
+  {
+   "id": "sheet-0000040288",
+   "title": "1日限定DIYカフェ",
+   "dates": [
+    {
+     "start": "2026-12-16",
+     "end": "2026-12-16"
+    }
+   ],
+   "dateText": "2026年12月16日(水) 15:00〜21:00",
+   "ongoing": false,
+   "time": "15:00〜21:00",
+   "venue": "シェリカフェ",
+   "area": "伊東市街地",
+   "categories": [
+    "グルメ・出店"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000158297",
+   "title": "「大人の社会科見学 in 宇佐美」",
+   "dates": [
+    {
+     "start": "2026-12-17",
+     "end": "2026-12-17"
+    }
+   ],
+   "dateText": "2026年12月17日(木) 11:20〜18:30",
+   "ongoing": false,
+   "time": "11:20〜18:30",
+   "venue": "伊東駅集合",
    "area": "宇佐美",
    "categories": [
     "その他"
    ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://ito-izu-atami-izunokuni.goguynet.jp/2026/12/01/wowspaceusami/"
-    }
-   ],
+   "links": [],
    "source": {
-    "name": "号外NET 伊東・伊豆・熱海・伊豆の国",
+    "name": "掲載元",
     "url": ""
    },
-   "addedAt": "2026-12-03"
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000041692",
+   "title": "ながはま特設市",
+   "dates": [
+    {
+     "start": "2026-12-19",
+     "end": "2026-12-19"
+    },
+    {
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   ],
+   "dateText": "2026年12月19日(土)、12月20日(日) 9:00〜15:00",
+   "ongoing": false,
+   "time": "9:00〜15:00",
+   "venue": "伊豆多賀長浜海岸",
+   "area": "伊東市街地",
+   "categories": [
+    "市・マルシェ"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000084983",
+   "title": "クリスマス会&マルシェ",
+   "dates": [
+    {
+     "start": "2026-12-19",
+     "end": "2026-12-19"
+    }
+   ],
+   "dateText": "2026年12月19日(土) 10:00〜15:00",
+   "ongoing": false,
+   "time": "10:00〜15:00",
+   "venue": "AJIRO MUSUBI",
+   "area": "伊東市街地",
+   "categories": [
+    "市・マルシェ"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000071004",
+   "title": "クリスマスイベント2026",
+   "dates": [
+    {
+     "start": "2026-12-19",
+     "end": "2026-12-19"
+    }
+   ],
+   "dateText": "2026年12月19日(土) 10:30〜12:00/13:30〜15:00",
+   "ongoing": false,
+   "time": "10:30〜12:00",
+   "venue": "中央児童館",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000184487",
+   "title": "伊東市民劇場「みんなの楽芸会」",
+   "dates": [
+    {
+     "start": "2026-12-19",
+     "end": "2026-12-19",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月19日(土) 13:00〜",
+   "ongoing": false,
+   "time": "13:00",
+   "venue": "ひぐらし会館ホール",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000289131",
+   "title": "伊豆高原クリスマス音楽祭 Happy Jazz & 笑タイム",
+   "dates": [
+    {
+     "start": "2026-12-19",
+     "end": "2026-12-19",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月19日(土) 13:30〜",
+   "ongoing": false,
+   "time": "13:30",
+   "venue": "崔如琢美術館",
+   "area": "伊豆高原",
+   "categories": [
+    "祭り",
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000495245",
+   "title": "ワークショップ「クリスマスオーナメントの小さな枠」",
+   "dates": [
+    {
+     "start": "2026-12-19",
+     "end": "2026-12-19"
+    }
+   ],
+   "dateText": "2026年12月19日(土) 14:00〜15:30",
+   "ongoing": false,
+   "time": "14:00〜15:30",
+   "venue": "カフェソワ",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000081195",
+   "title": "よさこいソーラン祭り",
+   "dates": [
+    {
+     "start": "2026-12-19",
+     "end": "2026-12-19"
+    }
+   ],
+   "dateText": "2026年12月19日(土) 15:00〜20:30",
+   "ongoing": false,
+   "time": "15:00〜20:30",
+   "venue": "なぎさ公園&藤の広場",
+   "area": "伊東市街地",
+   "categories": [
+    "祭り"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000134610",
+   "title": "「みんなで葵でるマルシェ」",
+   "dates": [
+    {
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   ],
+   "dateText": "2026年12月20日(日) 10:00〜15:00",
+   "ongoing": false,
+   "time": "10:00〜15:00",
+   "venue": "葵の森リゾート",
+   "area": "伊東市街地",
+   "categories": [
+    "市・マルシェ"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000041357",
+   "title": "クリスマス礼拝",
+   "dates": [
+    {
+     "start": "2026-12-20",
+     "end": "2026-12-20",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月20日(日) 10:30〜",
+   "ongoing": false,
+   "time": "10:30",
+   "venue": "伊豆高原教会",
+   "area": "伊豆高原",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000346898",
+   "title": "ワークショップ「竹ペン日めくりカレンダー」",
+   "dates": [
+    {
+     "start": "2026-12-20",
+     "end": "2026-12-20",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月20日(日) 14:00〜",
+   "ongoing": false,
+   "time": "14:00",
+   "venue": "カフェソワ",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000102343",
+   "title": "K-CREW クリスマス JAZZ ライブ",
+   "dates": [
+    {
+     "start": "2026-12-20",
+     "end": "2026-12-20",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月20日(日) 17:00〜",
+   "ongoing": false,
+   "time": "17:00",
+   "venue": "りんがふらんか城ヶ崎文化資料館",
+   "area": "伊豆高原",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000025641",
+   "title": "Xmas コロコン",
+   "dates": [
+    {
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   ],
+   "dateText": "2026年12月20日(日) 18:00〜21:00",
+   "ongoing": false,
+   "time": "18:00〜21:00",
+   "venue": "コロナパーク",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000157550",
+   "title": "お正月寿ぎの花ワークショップ",
+   "dates": [
+    {
+     "start": "2026-12-23",
+     "end": "2026-12-23",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月23日(水) 14:00〜",
+   "ongoing": false,
+   "time": "14:00",
+   "venue": "りんがふらんか",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000264900",
+   "title": "YURI ピアノ&ボーカル クリスマスソングス",
+   "dates": [
+    {
+     "start": "2026-12-23",
+     "end": "2026-12-23",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月23日(水) 18:00〜",
+   "ongoing": false,
+   "time": "18:00",
+   "venue": "ジョイントブリュウイング",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000089742",
+   "title": "JAZZ&クリスマスディナー",
+   "dates": [
+    {
+     "start": "2026-12-23",
+     "end": "2026-12-23"
+    }
+   ],
+   "dateText": "2026年12月23日(水) 18:00〜20:15",
+   "ongoing": false,
+   "time": "18:00〜20:15",
+   "venue": "ステーキハウス AGED",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000080230",
+   "title": "生け花ワークショップ",
+   "dates": [
+    {
+     "start": "2026-12-24",
+     "end": "2026-12-24",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月24日(木) 10:00〜/13:00〜",
+   "ongoing": false,
+   "time": "10:00",
+   "venue": "りんがふらんか",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000795691",
+   "title": "「ミシャロン・ベルトラン・ノエル 80歳をジャズバンドと美味で祝う」",
+   "dates": [
+    {
+     "start": "2026-12-24",
+     "end": "2026-12-24"
+    }
+   ],
+   "dateText": "2026年12月24日(木) 12:00〜15:00",
+   "ongoing": false,
+   "time": "12:00〜15:00",
+   "venue": "カフェ&イタリアン アルテ",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000104603",
+   "title": "Red Stella ロビーコンサート",
+   "dates": [
+    {
+     "start": "2026-12-24",
+     "end": "2026-12-24"
+    }
+   ],
+   "dateText": "2026年12月24日(木) 16:00〜17:00/19:30〜20:30",
+   "ongoing": false,
+   "time": "16:00〜17:00",
+   "venue": "川奈ホテル",
+   "area": "川奈",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000100257",
+   "title": "クリスマスイヴ燭火礼拝",
+   "dates": [
+    {
+     "start": "2026-12-24",
+     "end": "2026-12-24",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月24日(木) 19:00〜",
+   "ongoing": false,
+   "time": "19:00",
+   "venue": "伊豆高原教会",
+   "area": "伊豆高原",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000029788",
+   "title": "書き初め教室",
+   "dates": [
+    {
+     "start": "2026-12-26",
+     "end": "2026-12-26"
+    }
+   ],
+   "dateText": "2026年12月26日(土) 13:00〜15:30",
+   "ongoing": false,
+   "time": "13:00〜15:30",
+   "venue": "中央児童館",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000171466",
+   "title": "Organic Duo アコースティックライブ",
+   "dates": [
+    {
+     "start": "2026-12-26",
+     "end": "2026-12-26"
+    }
+   ],
+   "dateText": "2026年12月26日(土) 19:30〜20:45",
+   "ongoing": false,
+   "time": "19:30〜20:45",
+   "venue": "カフェテリアガレリア",
+   "area": "伊東市街地",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000096927",
+   "title": "ハンドメイドお飾り作り",
+   "dates": [
+    {
+     "start": "2026-12-28",
+     "end": "2026-12-28",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月28日(月) 10:00〜",
+   "ongoing": false,
+   "time": "10:00",
+   "venue": "中央児童館",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000123270",
+   "title": "Hot Hot Salsa 忘年会スペシャル",
+   "dates": [
+    {
+     "start": "2026-12-30",
+     "end": "2026-12-30"
+    }
+   ],
+   "dateText": "2026年12月30日(水) 17:00〜22:00",
+   "ongoing": false,
+   "time": "17:00〜22:00",
+   "venue": "ジョイントブリュウイング",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000012616",
+   "title": "Joynt Countdown",
+   "dates": [
+    {
+     "start": "2026-12-31",
+     "end": "2026-12-31"
+    }
+   ],
+   "dateText": "2026年12月31日(木)",
+   "ongoing": false,
+   "time": "",
+   "venue": "ジョイントブリュウイング",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000123578",
+   "title": "小室山リフト 初日の出営業",
+   "dates": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-01",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2027年1月1日(金) 5:30〜",
+   "ongoing": false,
+   "time": "5:30",
+   "venue": "小室山リフト",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000132648",
+   "title": "New Year スペシャルコンサート",
+   "dates": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-01",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2027年1月1日(金) 11:30〜/12:30〜/13:30〜/14:30〜",
+   "ongoing": false,
+   "time": "11:30",
+   "venue": "川奈ステンドグラス美術館",
+   "area": "川奈",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "sheet-0000132648",
+   "title": "New Year スペシャルコンサート",
+   "dates": [
+    {
+     "start": "2027-01-02",
+     "end": "2027-01-02",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2027年1月2日(土) 11:30/12:30/13:30/14:30〜",
+   "ongoing": false,
+   "time": "11:30",
+   "venue": "川奈ステンドグラス美術館",
+   "area": "川奈",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-07"
   },
   {
    "id": "sheet-0002016305",
