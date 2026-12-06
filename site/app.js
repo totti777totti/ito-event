@@ -271,6 +271,12 @@
       if (dow >= 1 && dow <= 5) start.setDate(start.getDate() + (6 - dow));
       end.setTime(start.getTime()); if (start.getDay() === 6) end.setDate(end.getDate() + 1);
     }
+    // 来週末：今週末の土曜日（日曜なら前日の土曜）の7日後の土日
+    if (state.range === "nextweekend") {
+      const dow = today.getDay();
+      start.setDate(start.getDate() + (dow === 0 ? -1 : 6 - dow) + 7);
+      end.setTime(start.getTime()); end.setDate(end.getDate() + 1);
+    }
     const startIso = iso(start), endIso = iso(end);
     return { start, end, startIso, endIso, hit: (r) => !r.approx && r.start <= endIso && r.end >= startIso };
   }
@@ -302,11 +308,12 @@
     items.sort((a, b) => (a.dates[0].recurring - b.dates[0].recurring) || first(a).localeCompare(first(b)) || (a.time || "").localeCompare(b.time || ""));
     const label = state.range === "week" ? `今週 ${md(today)}〜${md(end)} のイベント`
       : state.range === "weekend" ? `今週末 ${md(start)}${startIso === endIso ? "" : `・${md(end)}`} のイベント`
+      : state.range === "nextweekend" ? `来週末 ${md(start)}・${md(end)} のイベント`
       : `今日 ${md(today)} のイベント`;
     $("#listView").innerHTML = `<div><h2>${label}（${items.length}件）</h2>` +
       (items.length
         ? `<div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>`
-        : `<div class="empty">${{ week: "この7日間", weekend: "今週末" }[state.range] || "今日"}開催のイベントは見つかりませんでした。</div>`) + `</div>`;
+        : `<div class="empty">${{ week: "この7日間", weekend: "今週末", nextweekend: "来週末" }[state.range] || "今日"}開催のイベントは見つかりませんでした。</div>`) + `</div>`;
   }
 
   function renderSearch() {
