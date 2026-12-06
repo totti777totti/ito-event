@@ -163,7 +163,7 @@ button { font: inherit; color: inherit; }
 }
 .newbox h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: "Zen Maru Gothic", sans-serif; font-size: 18px; }
 .new-badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; }
-.new-empty { margin: 0; font-size: 13px; }
+.new-empty { margin: 0; font-size: 13px; grid-column: 1 / -1; } /* カード用の列に押し込まれて途中で折り返さないよう、横幅いっぱいに */
 .new-more { margin-top: 8px; }
 .text-btn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
 .range-btns { display: inline-flex; gap: 4px; margin-left: 4px; }
