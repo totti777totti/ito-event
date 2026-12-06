@@ -1,7 +1,8 @@
 // ===== サイト掲載一覧（伊東市イベント情報スプシの「サイト掲載一覧」「サイト状況」タブ） =====
 // 受付フォームと同じ Apps Script プロジェクトの「掲載一覧」ファイルに貼り付ける。
 // 初回（と、この設定を変えたとき）だけ setupListing を実行する。
-// 毎日 3:30〜4:00 に一覧を書き出し（サイトの更新 3:03 のあと・Muse の朝の報告 5:00 の前）、1時間ごとにも ✕ を確認する。
+// 毎日 3時ごろにサイトの更新を起こし（GitHub の定時実行は数時間遅れることがあるため、こちらから起こす）、
+// 4時ごろに一覧を書き出す（Muse の朝の報告 5:00 の前）。1時間ごとにも ✕ を確認する。
 //
 // 「サイト掲載一覧」タブ
 // ・サイトに載っている全イベント（Muse・伊東市サイト・伊東温泉観光協会・フォーム）を一覧にする
@@ -36,14 +37,38 @@ const LISTING_MARKS = ['✕', '×', 'x', 'X', '✖'];
 
 function setupListing() {
   ScriptApp.getProjectTriggers().forEach((t) => {
-    if (t.getHandlerFunction() === 'syncListing') ScriptApp.deleteTrigger(t);
+    const fn = t.getHandlerFunction();
+    if (fn === 'syncListing' || fn === 'kickSiteUpdate') ScriptApp.deleteTrigger(t);
   });
-  // 毎日の書き出し：3:30〜4:00 の間（サイトの更新 3:03 のあと、Muse の朝の報告 5:00 の前）
-  ScriptApp.newTrigger('syncListing').timeBased().everyDays(1).atHour(3).nearMinute(45).inTimezone('Asia/Tokyo').create();
+  // 毎日のサイト更新：3時ごろ（Muse の収集 2:00 のあと）。更新は数分で終わる
+  ScriptApp.newTrigger('kickSiteUpdate').timeBased().everyDays(1).atHour(3).nearMinute(5).inTimezone('Asia/Tokyo').create();
+  // 毎日の書き出し：4時ごろ（サイトの更新のあと、Muse の朝の報告 5:00 の前）
+  ScriptApp.newTrigger('syncListing').timeBased().everyDays(1).atHour(4).nearMinute(0).inTimezone('Asia/Tokyo').create();
   // ✕・分類の手直しを早くサイトに反映するため、1時間ごとにも確認する
   ScriptApp.newTrigger('syncListing').timeBased().everyHours(1).create();
   syncListing();
-  Logger.log('サイト掲載一覧の自動更新を設定しました（毎日3時台＋1時間ごと）');
+  Logger.log('自動更新を設定しました（3時ごろサイトを更新・4時ごろ一覧を書き出し・1時間ごとに ✕ を確認）');
+}
+
+// サイトの更新を起こす：GitHub に小さなファイル（data/update_request.json）を保存すると、サイトの作り直しが始まる
+function kickSiteUpdate() {
+  const now = Utilities.formatDate(new Date(), 'Asia/Tokyo', "yyyy-MM-dd'T'HH:mm:ssXXX");
+  putFileAt_(UPDATE_REQUEST_PATH, JSON.stringify({ requestedAt: now }, null, 1), 'サイトの毎日の更新を開始（Apps Script から）');
+  PropertiesService.getScriptProperties().setProperty('LISTING_KICKED_DATE', now.slice(0, 10));
+  Logger.log('サイトの更新を開始しました：' + now);
+}
+const UPDATE_REQUEST_PATH = 'data/update_request.json';
+
+// 4時を過ぎてもサイトが今日の更新になっていなければ、1日1回だけ更新を起こし直す（念のため）
+function ensureUpdatedToday_(data) {
+  const now = new Date();
+  const today = Utilities.formatDate(now, 'Asia/Tokyo', 'yyyy-MM-dd');
+  const hour = Number(Utilities.formatDate(now, 'Asia/Tokyo', 'H'));
+  if (hour < 4 || String(data.updatedAt || '').slice(0, 10) === today) return;
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('LISTING_RETRY_DATE') === today) return;
+  props.setProperty('LISTING_RETRY_DATE', today);
+  kickSiteUpdate();
 }
 
 function syncListing() {
@@ -54,6 +79,7 @@ function syncListing() {
     if (res.getResponseCode() !== 200) throw new Error('events.json の取得に失敗（' + res.getResponseCode() + '）');
     const data = JSON.parse(res.getContentText());
     const events = data.events || [];
+    try { ensureUpdatedToday_(data); } catch (e) { Logger.log('更新の起こし直しに失敗：' + e); }
 
     const ss = SpreadsheetApp.openById(LISTING.SHEET_ID);
     let sh = ss.getSheetByName(LISTING.TAB);
