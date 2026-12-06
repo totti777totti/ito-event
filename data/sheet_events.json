@@ -194,62 +194,6 @@
    }
   },
   {
-   "id": "sheet-0000315863",
-   "title": "クリスマス・コンサート",
-   "dates": [
-    {
-     "start": "2026-12-05",
-     "end": "2026-12-05"
-    }
-   ],
-   "dateText": "12月5日(土)14:00",
-   "ongoing": false,
-   "time": "14:00",
-   "venue": "伊豆高原アトリエ・パルティータ",
-   "area": "伊豆高原",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://www.youtube.com/shorts/00LIIzhTmrw"
-    }
-   ],
-   "source": {
-    "name": "www.youtube.com",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000517699",
-   "title": "よしもとお笑いライブ",
-   "dates": [
-    {
-     "start": "2026-12-05",
-     "end": "2026-12-05"
-    }
-   ],
-   "dateText": "12月5日(土)",
-   "ongoing": false,
-   "time": "",
-   "venue": "道の駅伊東マリンタウン",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://ito-izu-atami-izunokuni.goguynet.jp/2026/11/18/marinetownautumn/"
-    }
-   ],
-   "source": {
-    "name": "号外NET 伊東・伊豆・熱海・伊豆の国",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000811863",
    "title": "スチールパン・クリスマスコンサート",
    "dates": [

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T07:33+09:00",
+ "updatedAt": "2026-12-06T09:00+09:00",
  "events": [
   {
    "id": "itospa-54711",
@@ -499,11 +499,6 @@
    "title": "湯どころいとうの朝市",
    "dates": [
     {
-     "start": "2026-12-05",
-     "end": "2026-12-05",
-     "recurring": true
-    },
-    {
      "start": "2026-12-06",
      "end": "2026-12-06",
      "recurring": true
@@ -756,6 +751,11 @@
     {
      "start": "2027-05-30",
      "end": "2027-05-30",
+     "recurring": true
+    },
+    {
+     "start": "2027-06-05",
+     "end": "2027-06-05",
      "recurring": true
     }
    ],
@@ -1021,36 +1021,6 @@
    "addedAt": "2026-12-03"
   },
   {
-   "id": "city-14665-0",
-   "title": "マンション管理セミナー&相談会",
-   "dates": [
-    {
-     "start": "2026-12-05",
-     "end": "2026-12-05"
-    }
-   ],
-   "dateText": "令和8年12月5日(土曜日) 13:30~16:30(開場13:00)",
-   "ongoing": false,
-   "time": "13:30~16:30(開場13:00)",
-   "venue": "伊東市役所 大会議室",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "fee": "無料(どなたでも参加できます。)",
-   "links": [
-    {
-     "label": "伊東市のページを見る",
-     "url": "https://www.city.ito.shizuoka.jp/gyosei/soshikikarasagasu/kenchikujutakuka/kurashi_tetsuzuki/1/juutakuseisaku/14665.html"
-    }
-   ],
-   "source": {
-    "name": "伊東市公式サイト",
-    "url": "https://www.city.ito.shizuoka.jp/"
-   },
-   "addedAt": "2026-12-03"
-  },
-  {
    "id": "sheet-0000576685",
    "title": "西陣織で再現した伊藤若冲作品の展示",
    "dates": [
@@ -1225,64 +1195,6 @@
     "url": ""
    },
    "addedAt": "2026-12-03"
-  },
-  {
-   "id": "sheet-0000315863",
-   "title": "クリスマス・コンサート",
-   "dates": [
-    {
-     "start": "2026-12-05",
-     "end": "2026-12-05"
-    }
-   ],
-   "dateText": "12月5日(土)14:00",
-   "ongoing": false,
-   "time": "14:00",
-   "venue": "伊豆高原アトリエ・パルティータ",
-   "area": "伊豆高原",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://www.youtube.com/shorts/00LIIzhTmrw"
-    }
-   ],
-   "source": {
-    "name": "www.youtube.com",
-    "url": ""
-   },
-   "addedAt": "2026-12-04"
-  },
-  {
-   "id": "sheet-0000517699",
-   "title": "よしもとお笑いライブ",
-   "dates": [
-    {
-     "start": "2026-12-05",
-     "end": "2026-12-05"
-    }
-   ],
-   "dateText": "12月5日(土)",
-   "ongoing": false,
-   "time": "",
-   "venue": "道の駅伊東マリンタウン",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://ito-izu-atami-izunokuni.goguynet.jp/2026/11/18/marinetownautumn/"
-    }
-   ],
-   "source": {
-    "name": "号外NET 伊東・伊豆・熱海・伊豆の国",
-    "url": ""
-   },
-   "addedAt": "2026-12-04"
   },
   {
    "id": "sheet-0000811863",
