@@ -429,7 +429,8 @@
 
   function renderExtra() {
     const items = EVENTS.filter((e) => visible(e) && !e.dates.length);
-    $("#extraSection").hidden = !items.length;
+    // お気に入りを表示しているときは、下の「開催中・通年」の欄も出さない
+    $("#extraSection").hidden = !items.length || state.range === "fav";
     $("#extraList").innerHTML = items.map((e) => card(e)).join("");
   }
 
