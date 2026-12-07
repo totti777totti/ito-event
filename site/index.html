@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0e6e8c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="伊東イベント">
-<link rel="stylesheet" href="style.css?v=20261207d">
+<link rel="stylesheet" href="style.css?v=20261207e">
 <!-- JSON-LD:START -->
 <script type="application/ld+json">
 {
@@ -1869,9 +1869,11 @@
 <main class="wrap">
   <div class="fav-notice" id="favNotice" role="status" hidden></div>
   <section class="newbox" id="newSection" aria-labelledby="newTitle" hidden>
-    <h2 id="newTitle"><span class="new-badge">NEW</span><span id="newTitleText"></span></h2>
-    <div class="card-list" id="newList"></div>
-    <button class="text-btn new-more" id="newMore" hidden></button>
+    <h2 id="newTitle"><button class="new-toggle" id="newToggle" type="button" aria-expanded="false" aria-controls="newBody"><span class="new-badge">NEW</span><span id="newTitleText"></span><span class="new-toggle-label" id="newToggleLabel">表示する</span></button></h2>
+    <div class="new-body" id="newBody" hidden>
+      <div class="card-list" id="newList"></div>
+      <button class="text-btn new-more" id="newMore" hidden></button>
+    </div>
   </section>
   <section class="toolbar" aria-label="表示の切り替えと絞り込み">
     <div class="month-nav">
@@ -2031,6 +2033,6 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261207d"></script>
+<script src="app.js?v=20261207e"></script>
 </body>
 </html>

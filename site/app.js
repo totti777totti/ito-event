@@ -493,17 +493,27 @@
   // ---------- 本日の新着 ----------
   const NEW_LIMIT = window.matchMedia("(max-width: 720px)").matches ? 3 : 6; // スマホでは3件まで
   let newExpanded = false;
+  let newOpen = false; // 新着のカードは最初は隠しておき、見出しを押すと表示する
   function renderNew() {
     const items = EVENTS.filter((e) => e.addedAt === todayIso && (!e.dates.length || e.dates[e.dates.length - 1].end >= todayIso))
       .sort((a, b) => (nextRange(a)?.start || "9").localeCompare(nextRange(b)?.start || "9"));
     const label = `本日（${today.getMonth() + 1}/${today.getDate()}）の新着`;
     $("#newSection").hidden = false;
     $("#newTitleText").textContent = items.length ? `${label}（${items.length}件）` : label;
+    const toggle = $("#newToggle");
     if (!items.length) {
+      // 新着がないときは、開け閉めせずに一言だけ出す
+      toggle.disabled = true; toggle.removeAttribute("aria-expanded"); $("#newToggleLabel").hidden = true;
+      $("#newBody").hidden = false;
       $("#newList").innerHTML = `<p class="muted new-empty">本日の新着イベントはまだありません。情報は毎日深夜（3時ごろ）に更新します。</p>`;
       $("#newMore").hidden = true;
       return;
     }
+    toggle.disabled = false; $("#newToggleLabel").hidden = false;
+    toggle.setAttribute("aria-expanded", String(newOpen));
+    $("#newToggleLabel").textContent = newOpen ? "閉じる" : "表示する";
+    $("#newBody").hidden = !newOpen;
+    if (!newOpen) return;
     const shown = newExpanded ? items : items.slice(0, NEW_LIMIT);
     $("#newList").innerHTML = shown.map((e) => card(e, { upcoming: true })).join("");
     $("#newMore").hidden = items.length <= NEW_LIMIT;
@@ -605,6 +615,7 @@
     $("#eventDialog").addEventListener("click", (ev) => {
       if (ev.target.id === "eventDialog") ev.target.close(); });
     $("#newMore").onclick = () => { newExpanded = !newExpanded; renderNew(); };
+    $("#newToggle").onclick = () => { newOpen = !newOpen; if (!newOpen) newExpanded = false; renderNew(); };
 
     const url = window.SITE_CONFIG?.submitUrl;
     if (url) {

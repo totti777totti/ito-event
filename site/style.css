@@ -167,11 +167,24 @@ button { font: inherit; color: inherit; }
 
 /* 本日の新着 */
 .newbox {
-  margin-top: 16px; padding: 14px 14px 12px; border-radius: 14px;
+  margin-top: 16px; padding: 8px 16px; border-radius: 14px;
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
 }
 .newbox h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-family: "Zen Maru Gothic", sans-serif; font-size: 22px; line-height: 1.5; }
+.newbox h2 { margin: 0; }
+.new-toggle { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.new-toggle:disabled { cursor: default; }
+.new-toggle-label { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--brand); white-space: nowrap; }
+.new-toggle-label::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.new-toggle[aria-expanded="true"] .new-toggle-label::after { transform: translateY(2px) rotate(-135deg); }
+.new-toggle:hover:not(:disabled) .new-toggle-label { text-decoration: underline; }
+.new-toggle-label[hidden] { display: none; }
+.new-body { margin: 8px 0 8px; }
+.new-body[hidden] { display: none; }
 .new-badge { background: var(--accent-strong); color: var(--chip-ink); font-size: 14px; line-height: 1.5; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; }
 .new-empty { margin: 0; font-size: 16px; grid-column: 1 / -1; } /* カード用の列に押し込まれて途中で折り返さないよう、横幅いっぱいに */
 .new-more { margin-top: 8px; }
@@ -266,6 +279,15 @@ dialog::backdrop { background: rgba(10, 20, 25, .45); }
   /* スマホでは見出しが3行になるため、上に固定せず一緒にスクロールさせる（画面を広く使う） */
   .site-header { position: static; }
   .newbox h2, .list h2, .extra h2, .week-day h2 { font-size: 20px; }
+  /* 新着の見出しは1行に収める：文字を少し小さくし、「表示する」は矢印だけにする（読み上げでは文字も読む） */
+  .newbox h2 { font-size: 17px; }
+  .new-toggle { gap: 6px; }
+  .new-toggle-label { font-size: 0; padding: 0 4px; }
+  .new-toggle-label::after { width: 10px; height: 10px; }
+}
+@media (max-width: 380px) {
+  .newbox h2 { font-size: 16px; }
+  .newbox { padding: 8px 12px; }
   .card .title { font-size: 17px; line-height: 1.6; }
   .brand-name { white-space: nowrap; }
   .brand { min-width: 0; }
