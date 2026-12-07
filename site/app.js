@@ -358,10 +358,48 @@
       : state.range === "nextweekend" ? `来週末 ${md(start)}・${md(end)} のイベント`
       : state.range === "holidays" ? `${today.getMonth() + 1}月の土日祝（${bounds.days.length ? bounds.days.map((k) => { const d = parse(k); return `${d.getDate()}日(${WD[d.getDay()]}${holidayName(d) ? "・祝" : ""})`; }).join("・") : "今月はもうありません"}）のイベント`
       : `今日 ${md(today)} のイベント`;
+    if (state.range === "holidays" && items.length) { renderHolidayWeeks(items, bounds); return; }
     $("#listView").innerHTML = `<div><h2>${label}（${items.length}件）</h2>` +
       (items.length
         ? `<div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>`
         : `<div class="empty">${{ week: "この7日間", weekend: "今週末", nextweekend: "来週末", holidays: "今月の残りの土日祝" }[state.range] || "今日"}開催のイベントは見つかりませんでした。</div>`) + `</div>`;
+  }
+
+  // 土日祝：月曜始まりの週ごとにまとめる。毎週の定期開催と、8日以上続くもの（展示など）・すでに始まっていて終了日が分からないものは最後の欄に1回だけ出す
+  function renderHolidayWeeks(items, bounds) {
+    const dayLabel = (k) => { const d = parse(k); return `${d.getDate()}日(${WD[d.getDay()]}${holidayName(d) ? "・祝" : ""})`; };
+    const weekStart = (k) => { const d = parse(k); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(d); };
+    const covers = (r, k) => !r.approx && r.start <= k && r.end >= k;
+    const isLong = (r) => r.recurring || (parse(r.end) - parse(r.start)) / 864e5 >= 7;
+    const weeks = new Map();
+    for (const k of bounds.days) {
+      const w = weekStart(k);
+      if (!weeks.has(w)) weeks.set(w, []);
+      weeks.get(w).push(k);
+    }
+    const longOnes = [];
+    const groups = [...weeks].map(([w, days]) => ({ w, days, list: [] }));
+    for (const e of items) {
+      // 終了日が分からないもの（〜）は、開始日がある週に出す
+      const short = e.dates.map((r) => (r.openEnded && !r.recurring ? { ...r, end: r.start } : r)).filter((r) => !isLong(r));
+      let placed = false;
+      for (const g of groups) {
+        const k = g.days.find((d) => short.some((r) => covers(r, d)));
+        if (k) { g.list.push({ e, k }); placed = true; }
+      }
+      if (!placed) longOnes.push(e);
+    }
+    const byDay = (a, b) => a.k.localeCompare(b.k) || (a.e.time || "").localeCompare(b.e.time || "");
+    const head = (g) => {
+      const s = parse(g.w), en = new Date(s); en.setDate(s.getDate() + 6);
+      const range = s.getMonth() === en.getMonth() ? `${md(s)}〜${en.getDate()}日(${WD[en.getDay()]})` : `${md(s)}〜${md(en)}`;
+      return `${range}の週<span class="group-days">${g.days.map(dayLabel).join("・")}</span>`;
+    };
+    const section = (title, list) => `<section class="range-group"><h3>${title}<span class="group-count">${list.length}件</span></h3>` +
+      (list.length ? `<div class="card-list">${list.map((e) => card(e, { upcoming: true })).join("")}</div>` : `<p class="muted group-empty">この週の土日祝に開催するイベントは見つかりませんでした。</p>`) + `</section>`;
+    $("#listView").innerHTML = `<div><h2>${today.getMonth() + 1}月の土日祝のイベント（${items.length}件）</h2>` +
+      groups.map((g) => section(head(g), g.list.sort(byDay).map((x) => x.e))).join("") +
+      (longOnes.length ? section("期間中・毎週のイベント", longOnes) : "") + `</div>`;
   }
 
   function renderSearch() {

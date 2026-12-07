@@ -201,6 +201,12 @@ button { font: inherit; color: inherit; }
 /* list */
 .list { display: flex; flex-direction: column; gap: 24px; }
 .list h2 { font-family: "Zen Maru Gothic", sans-serif; font-size: 22px; line-height: 1.5; margin: 4px 0 12px; }
+/* 土日祝：週ごとのまとまり */
+.range-group + .range-group { margin-top: 24px; }
+.range-group h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); font-size: 18px; line-height: 1.6; }
+.group-days { font-size: 16px; font-weight: 400; color: var(--muted); }
+.group-count { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: auto; }
+.group-empty { margin: 0; font-size: 16px; }
 .card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c);
