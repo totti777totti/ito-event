@@ -11,6 +11,37 @@
   const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const todayIso = iso(today);
 
+  // ---------- 日本の祝日（祝日法に基づいて計算。振替休日・国民の休日を含む） ----------
+  const holidayCache = new Map();
+  function holidaysOf(y) {
+    if (holidayCache.has(y)) return holidayCache.get(y);
+    const h = new Map();
+    const put = (m, d, name) => h.set(iso(new Date(y, m - 1, d)), name);
+    const nthMon = (m, n) => { const w = new Date(y, m - 1, 1).getDay(); return 1 + ((8 - w) % 7) + (n - 1) * 7; };
+    const k = y - 1980, q = Math.floor(k / 4);
+    put(1, 1, "元日"); put(1, nthMon(1, 2), "成人の日"); put(2, 11, "建国記念の日"); put(2, 23, "天皇誕生日");
+    put(3, Math.floor(20.8431 + 0.242194 * k - q), "春分の日"); put(4, 29, "昭和の日");
+    put(5, 3, "憲法記念日"); put(5, 4, "みどりの日"); put(5, 5, "こどもの日"); put(7, nthMon(7, 3), "海の日");
+    put(8, 11, "山の日"); put(9, nthMon(9, 3), "敬老の日"); put(9, Math.floor(23.2488 + 0.242194 * k - q), "秋分の日");
+    put(10, nthMon(10, 2), "スポーツの日"); put(11, 3, "文化の日"); put(11, 23, "勤労感謝の日");
+    // 国民の休日：祝日にはさまれた平日（9月の敬老の日と秋分の日の間など）
+    for (const key of [...h.keys()]) {
+      const d = parse(key); d.setDate(d.getDate() + 2);
+      const mid = new Date(d); mid.setDate(d.getDate() - 1);
+      if (h.has(iso(d)) && !h.has(iso(mid)) && mid.getDay() !== 0) h.set(iso(mid), "国民の休日");
+    }
+    // 振替休日：祝日が日曜なら、その後の最初の祝日でない日
+    for (const key of [...h.keys()].sort()) {
+      const d = parse(key);
+      if (d.getDay() !== 0) continue;
+      do d.setDate(d.getDate() + 1); while (h.has(iso(d)));
+      h.set(iso(d), "振替休日");
+    }
+    holidayCache.set(y, h);
+    return h;
+  }
+  const holidayName = (d) => holidaysOf(d.getFullYear()).get(iso(d)) || "";
+
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
@@ -25,7 +56,7 @@
     showRecurring: true,
     selected: null,
     q: "", // キーワード検索
-    range: "month", // 今月・今週・今日 のどれを表示しているか（今週＝今日から7日間）
+    range: "month", // 今月・今週・今週末・来週末・土日祝・今日・お気に入り のどれを表示しているか（今週＝今日から7日間）
   };
 
   let EVENTS = [];
@@ -59,7 +90,7 @@
   }
 
   // ---------- 表示用フォーマット ----------
-  const md = (d) => `${d.getMonth() + 1}月${d.getDate()}日(${WD[d.getDay()]})`;
+  const md = (d) => `${d.getMonth() + 1}月${d.getDate()}日(${WD[d.getDay()]}${holidayName(d) ? "・祝" : ""})`;
   const JUN = (d) => (d <= 10 ? "上旬" : d <= 20 ? "中旬" : "下旬");
 
   function rangeText(r) {
@@ -157,12 +188,13 @@
       if (d.getMonth() !== state.m) cls.push("out");
       if (k === todayIso) cls.push("today");
       if (k < todayIso) cls.push("past");
-      if (d.getDay() === 0) cls.push("sun");
+      const hn = holidayName(d);
+      if (d.getDay() === 0 || hn) cls.push("sun");
       if (d.getDay() === 6) cls.push("sat");
       if (state.selected === k) cls.push("selected");
       const shown = list.slice(0, 3);
-      html += `<div class="${cls.join(" ")}" data-day="${k}" role="gridcell" aria-label="${md(d)} ${list.length}件">
-        <span class="num">${d.getDate()}</span>
+      html += `<div class="${cls.join(" ")}" data-day="${k}" role="gridcell" aria-label="${md(d)}${hn ? ` ${hn}` : ""} ${list.length}件">
+        <span class="day-top"><span class="num">${d.getDate()}</span>${hn ? `<span class="hol-name">${esc(hn)}</span>` : ""}</span>
         ${shown.map(({ e, r, long }) => `<button class="ev${r.recurring || long ? " recurring" : ""}${r.approx ? " approx" : ""}" data-cat="${esc(e.categories[0])}" data-id="${esc(e.id)}" title="${esc(e.title)}">${esc(e.title)}</button>`).join("")}
         ${list.length > 3 ? `<button class="more" data-day="${k}">ほか${list.length - 3}件</button>` : ""}
         <span class="dots">${list.slice(0, 6).map(({ e, r }) => `<i class="dot${r.recurring ? " recurring" : ""}" data-cat="${esc(e.categories[0])}"></i>`).join("")}</span>
@@ -277,6 +309,16 @@
       start.setDate(start.getDate() + (dow === 0 ? -1 : 6 - dow) + 7);
       end.setTime(start.getTime()); end.setDate(end.getDate() + 1);
     }
+    // 今月の土日祝：今日から月末までの土曜・日曜・祝日
+    if (state.range === "holidays") {
+      end.setTime(new Date(today.getFullYear(), today.getMonth() + 1, 0).getTime());
+      const days = [];
+      for (const d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+        if (d.getDay() === 0 || d.getDay() === 6 || holidayName(d)) days.push(iso(d));
+      }
+      return { start, end, startIso: iso(start), endIso: iso(end), days,
+        hit: (r) => !r.approx && days.some((k) => r.start <= k && r.end >= k) };
+    }
     const startIso = iso(start), endIso = iso(end);
     return { start, end, startIso, endIso, hit: (r) => !r.approx && r.start <= endIso && r.end >= startIso };
   }
@@ -304,16 +346,22 @@
     if (state.range === "fav") { renderFavs(); return; }
     const { start, end, startIso, endIso, hit } = rangeBounds();
     const items = EVENTS.filter((e) => visible(e) && e.dates.some(hit));
-    const first = (e) => (e.dates.find(hit).start < startIso ? startIso : e.dates.find(hit).start);
-    items.sort((a, b) => (a.dates[0].recurring - b.dates[0].recurring) || first(a).localeCompare(first(b)) || (a.time || "").localeCompare(b.time || ""));
+    const bounds = rangeBounds();
+    const first = (e) => {
+      const r = e.dates.find(hit);
+      if (bounds.days) return bounds.days.find((k) => r.start <= k && r.end >= k);
+      return r.start < startIso ? startIso : r.start;
+    };
+    items.sort((a, b) => (!!a.dates[0].recurring - !!b.dates[0].recurring) || first(a).localeCompare(first(b)) || (a.time || "").localeCompare(b.time || ""));
     const label = state.range === "week" ? `今週 ${md(today)}〜${md(end)} のイベント`
       : state.range === "weekend" ? `今週末 ${md(start)}${startIso === endIso ? "" : `・${md(end)}`} のイベント`
       : state.range === "nextweekend" ? `来週末 ${md(start)}・${md(end)} のイベント`
+      : state.range === "holidays" ? `${today.getMonth() + 1}月の土日祝（${bounds.days.length ? bounds.days.map((k) => { const d = parse(k); return `${d.getDate()}日(${WD[d.getDay()]}${holidayName(d) ? "・祝" : ""})`; }).join("・") : "今月はもうありません"}）のイベント`
       : `今日 ${md(today)} のイベント`;
     $("#listView").innerHTML = `<div><h2>${label}（${items.length}件）</h2>` +
       (items.length
         ? `<div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>`
-        : `<div class="empty">${{ week: "この7日間", weekend: "今週末", nextweekend: "来週末" }[state.range] || "今日"}開催のイベントは見つかりませんでした。</div>`) + `</div>`;
+        : `<div class="empty">${{ week: "この7日間", weekend: "今週末", nextweekend: "来週末", holidays: "今月の残りの土日祝" }[state.range] || "今日"}開催のイベントは見つかりませんでした。</div>`) + `</div>`;
   }
 
   function renderSearch() {
@@ -333,7 +381,7 @@
     const inMonth = { y: state.y, m: state.m };
     const items = EVENTS.filter((e) => visible(e) && e.dates.some((r) => overlapsMonth(r, state.y, state.m)));
     const firstIn = (e) => e.dates.find((r) => overlapsMonth(r, state.y, state.m)).start;
-    items.sort((a, b) => (a.dates[0].recurring - b.dates[0].recurring) || firstIn(a).localeCompare(firstIn(b)));
+    items.sort((a, b) => (!!a.dates[0].recurring - !!b.dates[0].recurring) || firstIn(a).localeCompare(firstIn(b)));
     $("#listView").innerHTML = items.length
       ? `<div><h2>${state.y}年${state.m + 1}月のイベント（${items.length}件）</h2><div class="card-list">${items.map((e) => card(e, { inMonth })).join("")}</div></div>`
       : `<div class="empty">この月に該当するイベントはまだ登録されていません。<br>前後の月もご覧ください。</div>`;

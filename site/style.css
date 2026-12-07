@@ -146,6 +146,9 @@ button { font: inherit; color: inherit; }
 .day.past > * { opacity: .4; filter: grayscale(1); }
 .day.today { background: var(--today); }
 .day.today .num { background: var(--accent-strong); color: var(--chip-ink) !important; border-radius: 999px; padding: 0 8px; }
+.day-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.hol-name { font-size: 14px; color: var(--sun); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.day.past .hol-name, .day.out .hol-name { opacity: .6; }
 .num { font-size: 14px; line-height: 1.5; font-weight: 700; align-self: flex-start; }
 .ev {
   --c: var(--c-other);
@@ -266,9 +269,11 @@ dialog::backdrop { background: rgba(10, 20, 25, .45); }
   .month-nav h1 { font-size: 22px; min-width: 0; margin: 0 2px; white-space: nowrap; }
   .text-btn { padding: 0 12px; white-space: nowrap; }
   .month-nav { flex-wrap: wrap; }
-  /* スマホ：期間ボタンは4つ＋2つの2段（押せる範囲 44px・文字 16px を守るため）。お気に入りは件数が付くので3つ分の幅 */
+  /* スマホ：期間ボタンは4つ＋3つの2段（押せる範囲 44px・文字 16px を守るため）。お気に入りは件数が付くので2つ分の幅 */
   .range-btns { width: 100%; margin: 12px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .range-btns .fav-range { grid-column: span 3; }
+  .range-btns .fav-range { grid-column: span 2; }
+  .hol-name { display: none; }
+  .day .day-top { justify-content: center; }
   .range-btns .text-btn { padding: 0 4px; justify-content: center; display: inline-flex; align-items: center; }
   .range-btns .fav-range { gap: 2px; }
   .toolbar { margin-top: 14px; }

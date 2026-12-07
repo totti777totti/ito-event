@@ -238,7 +238,7 @@ WEEK_TEMPLATE = """<!doctype html>
 <meta name="theme-color" content="#0e6e8c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="伊東イベント">
-<link rel="stylesheet" href="style.css?v=20261207a">
+<link rel="stylesheet" href="style.css?v=20261207b">
 </head>
 <body>
 <header class="site-header">
