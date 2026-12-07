@@ -84,8 +84,10 @@
     b.textContent = on ? "♥" : "♡";
   }
   const favBtn = (e, cls = "") => `<button class="fav-btn ${cls}" data-fav="${esc(e.id)}" aria-pressed="${isFav(e)}" aria-label="${isFav(e) ? "お気に入りから外す" : "お気に入りに追加"}" title="${isFav(e) ? "お気に入りから外す" : "お気に入りに追加"}">${isFav(e) ? "♥" : "♡"}</button>`;
+  // お気に入りの一覧に出すもの：開催中・通年（日程のない常設のもの）は出さない
+  const favListed = (e) => isFav(e) && !(!e.dates.length && e.ongoing);
   function updateFavCount() {
-    const n = EVENTS.filter(isFav).length;
+    const n = EVENTS.filter(favListed).length;
     const c = $("#favCount"); if (c) { c.textContent = n ? String(n) : ""; c.hidden = !n; }
   }
 
@@ -227,7 +229,7 @@
   }
 
   function renderFavs() {
-    const items = EVENTS.filter((e) => isFav(e) && visible(e));
+    const items = EVENTS.filter((e) => favListed(e) && visible(e));
     const next = (e) => nextRange(e)?.start || "9999";
     const ended = (e) => e.dates.length && e.dates[e.dates.length - 1].end < todayIso;
     items.sort((a, b) => ended(a) - ended(b) || next(a).localeCompare(next(b)));
@@ -328,7 +330,7 @@
     if (!matchQ(e)) return false;
     if (state.cats.size && !e.categories.some((c) => state.cats.has(c))) return false;
     if (!state.showRecurring && e.dates[0]?.recurring) return false;
-    if (state.range === "fav") return isFav(e);
+    if (state.range === "fav") return favListed(e);
     if (state.q) return !e.dates.length || e.dates[e.dates.length - 1].end >= todayIso;
     if (state.range === "month") return e.dates.some((r) => overlapsMonth(r, state.y, state.m));
     return e.dates.some(rangeBounds().hit);
