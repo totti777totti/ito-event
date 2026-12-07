@@ -383,8 +383,8 @@
       <h2 id="dlgTitle">${esc(e.title)}</h2>
       ${e.summary ? `<p>${esc(e.summary)}</p>` : ""}
       <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-      ${e.dates.length > 1 && !e.dates[0].recurring ? `<p class="muted" style="font-size:13px">開催日一覧：${esc(e.dates.map(rangeText).join("、"))}</p>` : ""}
-      ${e.dateText && !e.dates.length ? `<p class="muted" style="font-size:13px">出典元の表記：${esc(e.dateText)}</p>` : ""}
+      ${e.dates.length > 1 && !e.dates[0].recurring ? `<p class="muted" style="font-size:14px">開催日一覧：${esc(e.dates.map(rangeText).join("、"))}</p>` : ""}
+      ${e.dateText && !e.dates.length ? `<p class="muted" style="font-size:14px">出典元の表記：${esc(e.dateText)}</p>` : ""}
       <div class="dlg-actions">
         ${favBtn(e, "fav-wide")}
         ${e.links.map((l) => `<a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}
