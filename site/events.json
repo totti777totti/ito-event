@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T12:52+09:00",
+ "updatedAt": "2026-12-10T03:14+09:00",
  "events": [
   {
    "id": "itospa-54711",
@@ -1080,35 +1080,6 @@
    "addedAt": "2026-12-03"
   },
   {
-   "id": "sheet-0001414386",
-   "title": "第9回 伊東市100人との交流集会",
-   "dates": [
-    {
-     "start": "2026-12-09",
-     "end": "2026-12-09"
-    }
-   ],
-   "dateText": "12月9日(水)18:30〜21:00(開場18:15)",
-   "ongoing": false,
-   "time": "18:30〜21:00(開場18:15)",
-   "venue": "伊東市生涯学習センターひぐらし会館2階第1会議室",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の投稿を見る（Facebook）",
-     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Zb77tf2igBN6iygB5nt55812EifDJZUGLv3GudT1iSMZSQhQ9FT7eQfyisoGRRT3l&id=61584542786907"
-    }
-   ],
-   "source": {
-    "name": "Facebook",
-    "url": ""
-   },
-   "addedAt": "2026-12-03"
-  },
-  {
    "id": "sheet-0000256781",
    "title": "Xmas Groove IZU踊らナイト",
    "dates": [
@@ -1196,35 +1167,6 @@
    "addedAt": "2026-12-05"
   },
   {
-   "id": "sheet-0000384220",
-   "title": "就労支援事業所のパネル展示",
-   "dates": [
-    {
-     "start": "2026-12-09",
-     "end": "2026-12-09"
-    }
-   ],
-   "dateText": "12月9日まで",
-   "ongoing": false,
-   "time": "",
-   "venue": "伊東市役所",
-   "area": "伊東市街地",
-   "categories": [
-    "文化・クラフト"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/date/2026-12-05/116037"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   },
-   "addedAt": "2026-12-05"
-  },
-  {
    "id": "sheet-0000040266",
    "title": "サルサレッスン",
    "dates": [
@@ -1242,55 +1184,6 @@
    "time": "15:00〜16:30",
    "venue": "伊豆高原コロナパーク",
    "area": "伊豆高原",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000130625",
-   "title": "映画上映「めんたいぴりり」",
-   "dates": [
-    {
-     "start": "2026-12-09",
-     "end": "2026-12-09",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月9日(水) 10:00〜/14:00〜",
-   "ongoing": false,
-   "time": "10:00",
-   "venue": "観光会館ホール",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000311585",
-   "title": "伊東経営塾「さわやかの大切にしたいこと」",
-   "dates": [
-    {
-     "start": "2026-12-09",
-     "end": "2026-12-09"
-    }
-   ],
-   "dateText": "2026年12月9日(水) 19:00〜21:00",
-   "ongoing": false,
-   "time": "19:00〜21:00",
-   "venue": "伊東商工会議所2F",
-   "area": "伊東市街地",
    "categories": [
     "その他"
    ],
