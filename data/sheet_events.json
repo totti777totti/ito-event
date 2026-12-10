@@ -192,30 +192,6 @@
    }
   },
   {
-   "id": "sheet-0000202546",
-   "title": "幼児の作ろう遊ぼう「お正月飾り」",
-   "dates": [
-    {
-     "start": "2026-12-10",
-     "end": "2026-12-10",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月10日(木) 10:00〜",
-   "ongoing": false,
-   "time": "10:00",
-   "venue": "玖須美児童館",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000052817",
    "title": "伊豆高原バザール",
    "dates": [
@@ -1398,6 +1374,147 @@
    "links": [],
    "source": {
     "name": "掲載元",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000381914",
+   "title": "第33回 伊東温泉めちゃくちゃ市",
+   "dates": [
+    {
+     "start": "2027-01-23",
+     "end": "2027-01-24"
+    }
+   ],
+   "dateText": "2027年1月23日(土) 9:00〜16:00、1月24日(日) 9:00〜15:00",
+   "ongoing": false,
+   "time": "9:00〜16:00",
+   "venue": "松川藤の広場",
+   "area": "伊東市街地",
+   "categories": [
+    "市・マルシェ"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Instagram）",
+     "url": "https://www.instagram.com/p/DgwfHFizQKS/"
+    }
+   ],
+   "source": {
+    "name": "Instagram",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0001123697",
+   "title": "伊東ショッピングプラザデュオ30周年記念 トマト兄さん音楽ライブ",
+   "dates": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月13日(日) 11:00〜/14:00〜",
+   "ongoing": false,
+   "time": "11:00",
+   "venue": "伊東ショッピングプラザデュオ センターコート",
+   "area": "伊東市街地",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Instagram）",
+     "url": "https://www.instagram.com/reel/DgwJB1DTQ4-/"
+    }
+   ],
+   "source": {
+    "name": "Instagram",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0001289507",
+   "title": "さとちゃん お気軽JAZZセッション",
+   "dates": [
+    {
+     "start": "2027-01-24",
+     "end": "2027-01-24"
+    }
+   ],
+   "dateText": "2027年1月24日(日) 14:00〜17:00",
+   "ongoing": false,
+   "time": "14:00〜17:00",
+   "venue": "コロナパーク",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Facebook）",
+     "url": "https://www.facebook.com/satoshi.tahara.77/posts/pfbid05C7XbougAibmaBKY9HB7Y5UnQrD6bxrjdezRNnZd7AMQnVUugdtrLn2Db6RQ3Mrvl"
+    }
+   ],
+   "source": {
+    "name": "Facebook",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0001999001",
+   "title": "伊豆東海岸の朝日写真展「おはよう Izu ~冬・秋~」",
+   "dates": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-20"
+    }
+   ],
+   "dateText": "2026年12月9日(水)〜12月20日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "りんがふらんか城ケ崎文化資料館",
+   "area": "伊豆高原",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Facebook）",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02KtsY7ZbMJN9vnXei4vK6gDtPuaoSZCuycuj4osWuYV4TwZUvy7JDhoFy4CA2Co8l&id=100011990202352"
+    }
+   ],
+   "source": {
+    "name": "Facebook",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000209846",
+   "title": "伊東の海の写真展",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2027-01-05"
+    }
+   ],
+   "dateText": "2026年12月12日(土)〜2027年1月5日(火) 7:30〜19:30",
+   "ongoing": false,
+   "time": "7:30〜19:30",
+   "venue": "うさみワオクロス",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の投稿を見る（Instagram）",
+     "url": "https://www.instagram.com/p/Dgw782HEqIm/"
+    }
+   ],
+   "source": {
+    "name": "Instagram",
     "url": ""
    }
   },
