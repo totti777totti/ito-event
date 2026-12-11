@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T18:21+09:00",
+ "updatedAt": "2026-12-12T03:14+09:00",
  "events": [
   {
    "id": "itospa-54711",
@@ -1026,36 +1026,6 @@
    "addedAt": "2026-12-03"
   },
   {
-   "id": "sheet-0000576685",
-   "title": "西陣織で再現した伊藤若冲作品の展示",
-   "dates": [
-    {
-     "start": "2026-12-11",
-     "end": "2026-12-11",
-     "openEnded": true
-    }
-   ],
-   "dateText": "12月11日〜",
-   "ongoing": false,
-   "time": "",
-   "venue": "伊東市ふれあいセンター",
-   "area": "伊東市街地",
-   "categories": [
-    "文化・クラフト"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/news/education/115849"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   },
-   "addedAt": "2026-12-03"
-  },
-  {
    "id": "sheet-0000437374",
    "title": "終活セミナー「損しない終活」",
    "dates": [
@@ -1717,7 +1687,12 @@
    "categories": [
     "その他"
    ],
-   "links": [],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://jmty.jp/shizuoka/eve-etc/article-1trvyq"
+    }
+   ],
    "source": {
     "name": "掲載元",
     "url": ""
@@ -2430,6 +2405,64 @@
     "url": ""
    },
    "addedAt": "2026-12-11"
+  },
+  {
+   "id": "sheet-0000548994",
+   "title": "在宅医療と介護を考えるシンポジウム",
+   "dates": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12"
+    }
+   ],
+   "dateText": "2026年12月12日(土)",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/society/116274"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-12"
+  },
+  {
+   "id": "sheet-0000570913",
+   "title": "クラシック名曲アレンジ音楽イベント",
+   "dates": [
+    {
+     "start": "2026-12-18",
+     "end": "2026-12-18"
+    }
+   ],
+   "dateText": "2026年12月18日(金)",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/education/116260"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-12"
   },
   {
    "id": "sheet-0002016305",
