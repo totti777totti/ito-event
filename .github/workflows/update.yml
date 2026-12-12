@@ -9,6 +9,9 @@ on:
     - cron: "23 18 * * *"
   push:
     branches: [main]
+    # 写真は1枚ずつ届くので、写真だけの変更では作り直さない（最後に届く photos.json で作り直す）
+    paths-ignore:
+      - "site/photos/**"
   workflow_dispatch: {}      # 手動実行ボタン
 
 permissions:

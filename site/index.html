@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0e6e8c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="伊東イベント">
-<link rel="stylesheet" href="style.css?v=20261207f">
+<link rel="stylesheet" href="style.css?v=20261212a">
 <!-- JSON-LD:START -->
 <script type="application/ld+json">
 {
@@ -1824,6 +1824,17 @@
 
 <main class="wrap">
   <div class="fav-notice" id="favNotice" role="status" hidden></div>
+  <section class="photo-slider" id="photoSlider" aria-roledescription="カルーセル" aria-label="伊東のイベントの写真" hidden>
+    <div class="ps-frame">
+      <ul class="ps-track" id="psTrack" aria-live="off"></ul>
+      <button class="ps-nav ps-prev" id="psPrev" type="button" aria-label="前の写真">‹</button>
+      <button class="ps-nav ps-next" id="psNext" type="button" aria-label="次の写真">›</button>
+    </div>
+    <div class="ps-bar">
+      <span class="ps-count" id="psCount"></span>
+      <button class="text-btn ps-play" id="psPlay" type="button">❚❚ 一時停止</button>
+    </div>
+  </section>
   <section class="newbox" id="newSection" aria-labelledby="newTitle" hidden>
     <h2 id="newTitle"><button class="new-toggle" id="newToggle" type="button" aria-expanded="false" aria-controls="newBody"><span class="new-badge">NEW</span><span id="newTitleText"></span><span class="new-toggle-label" id="newToggleLabel">表示する</span></button></h2>
     <div class="new-body" id="newBody" hidden>
@@ -1989,6 +2000,7 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261207f"></script>
+<script src="app.js?v=20261212a"></script>
+<script src="slider.js?v=20261212a"></script>
 </body>
 </html>
