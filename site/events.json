@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T00:18+09:00",
+ "updatedAt": "2026-12-13T03:14+09:00",
  "events": [
   {
    "id": "itospa-54711",
@@ -2288,6 +2288,126 @@
     "url": ""
    },
    "addedAt": "2026-12-12"
+  },
+  {
+   "id": "sheet-0000872893",
+   "title": "まぼろし博覧会見学&セーラちゃんとトークイベント",
+   "dates": [
+    {
+     "start": "2026-12-18",
+     "end": "2026-12-18"
+    }
+   ],
+   "dateText": "2026年12月18日(金) 12:00〜15:00",
+   "ongoing": false,
+   "time": "12:00〜15:00",
+   "venue": "まぼろし博覧会",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://prtimes.jp/main/html/rd/p/000000004.000175963.html"
+    }
+   ],
+   "source": {
+    "name": "prtimes.jp",
+    "url": ""
+   },
+   "addedAt": "2026-12-13"
+  },
+  {
+   "id": "sheet-0000651330",
+   "title": "木の実と海藻の室内飾り作りワークショップ",
+   "dates": [
+    {
+     "start": "2026-12-18",
+     "end": "2026-12-18"
+    }
+   ],
+   "dateText": "2026年12月18日(金)",
+   "ongoing": false,
+   "time": "",
+   "venue": "ジオテラス伊東",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-12/116349"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-13"
+  },
+  {
+   "id": "sheet-0000620408",
+   "title": "八幡宮来宮神社の社宝の由来を学ぶ勉強会",
+   "dates": [
+    {
+     "start": "2026-12-18",
+     "end": "2026-12-18"
+    }
+   ],
+   "dateText": "2026年12月18日(金)",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-12/116345"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-13"
+  },
+  {
+   "id": "sheet-0000419806",
+   "title": "上原力也選手主催サッカー大会",
+   "dates": [
+    {
+     "start": "2026-12-26",
+     "end": "2026-12-26"
+    },
+    {
+     "start": "2026-12-27",
+     "end": "2026-12-27"
+    }
+   ],
+   "dateText": "2026年12月26日(土)・27日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "スポーツ"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-12/116346"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-13"
   },
   {
    "id": "sheet-0002016305",
