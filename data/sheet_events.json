@@ -190,29 +190,6 @@
    }
   },
   {
-   "id": "sheet-0000008423",
-   "title": "農業祭",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    }
-   ],
-   "dateText": "2026年12月12日(土) 9:30〜14:30",
-   "ongoing": false,
-   "time": "9:30〜14:30",
-   "venue": "藤の広場",
-   "area": "伊東市街地",
-   "categories": [
-    "祭り"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000066436",
    "title": "網代温泉ひもの祭り",
    "dates": [
@@ -259,123 +236,6 @@
    "area": "伊東市街地",
    "categories": [
     "市・マルシェ"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000069117",
-   "title": "思い出の写真撮影会",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    }
-   ],
-   "dateText": "2026年12月12日(土) 10:00〜15:00",
-   "ongoing": false,
-   "time": "10:00〜15:00",
-   "venue": "メモリアルセンター伊東ホール",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000081518",
-   "title": "クリスマスコンサート",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月12日(土) 13:00〜",
-   "ongoing": false,
-   "time": "13:00",
-   "venue": "川奈聖書教会",
-   "area": "川奈",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000040438",
-   "title": "冬のおはなし会",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    }
-   ],
-   "dateText": "2026年12月12日(土) 13:30〜14:30",
-   "ongoing": false,
-   "time": "13:30〜14:30",
-   "venue": "伊東図書館4F",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000051895",
-   "title": "稲わらお飾り作り",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    }
-   ],
-   "dateText": "2026年12月12日(土) 13:30〜14:30",
-   "ongoing": false,
-   "time": "13:30〜14:30",
-   "venue": "玖須美児童館",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000318490",
-   "title": "学習講演会「ともに生きる社会を目指して」",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月12日(土) 14:00〜",
-   "ongoing": false,
-   "time": "14:00",
-   "venue": "ひぐらし会館2F",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
    ],
    "links": [],
    "source": {
@@ -1490,34 +1350,6 @@
    }
   },
   {
-   "id": "sheet-0000548994",
-   "title": "在宅医療と介護を考えるシンポジウム",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    }
-   ],
-   "dateText": "2026年12月12日(土)",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/news/society/116274"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000570913",
    "title": "クラシック名曲アレンジ音楽イベント",
    "dates": [
@@ -1610,70 +1442,6 @@
    ],
    "source": {
     "name": "伊東市公式Facebook",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000554603",
-   "title": "伊豆レモネード専門店 Sanlimone 12月出店情報",
-   "dates": [
-    {
-     "start": "2026-12-05",
-     "end": "2026-12-05"
-    },
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    }
-   ],
-   "dateText": "12月5日、12月12日ほか",
-   "ongoing": false,
-   "time": "",
-   "venue": "伊東マリンタウン、伊東温泉花火、JA富士伊豆農業祭(伊東地区)、三島市内マルシェ",
-   "area": "伊東市街地",
-   "categories": [
-    "グルメ・出店"
-   ],
-   "links": [
-    {
-     "label": "元の投稿を見る（Instagram）",
-     "url": "https://www.instagram.com/p/DgcoWzLHxtl/"
-    }
-   ],
-   "source": {
-    "name": "Instagram",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000491734",
-   "title": "からあげ はまの 12月出店スケジュール",
-   "dates": [
-    {
-     "start": "2026-12-05",
-     "end": "2026-12-05"
-    },
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    }
-   ],
-   "dateText": "12月5日、12月12日ほか",
-   "ongoing": false,
-   "time": "",
-   "venue": "伊東海岸・藤の広場(伊東温泉花火&還暦花火)、松川藤の広場(JA富士伊豆農業祭・伊東地区)",
-   "area": "伊東市街地",
-   "categories": [
-    "グルメ・出店"
-   ],
-   "links": [
-    {
-     "label": "元の投稿を見る（Instagram）",
-     "url": "https://www.instagram.com/p/Dgb3cE-mmA_/"
-    }
-   ],
-   "source": {
-    "name": "Instagram",
     "url": ""
    }
   }
