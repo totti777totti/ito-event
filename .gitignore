@@ -4,3 +4,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 写真は作るたびにドライブから取り込み、顔をぼかして作る（リポジトリには置かない）
+site/photos/
+site/photos.json

@@ -9,9 +9,6 @@ on:
     - cron: "23 18 * * *"
   push:
     branches: [main]
-    # 写真は1枚ずつ届くので、写真だけの変更では作り直さない（最後に届く photos.json で作り直す）
-    paths-ignore:
-      - "site/photos/**"
   workflow_dispatch: {}      # 手動実行ボタン
 
 permissions:
@@ -47,6 +44,13 @@ jobs:
           git diff --cached --quiet || git commit -m "イベント情報を自動更新"
           git pull --rebase -X theirs || true
           git push || true
+
+      # イベントの写真：ドライブから取り込み、人の顔をぼかしてサイトに置く（失敗してもサイトの更新は続ける）
+      - name: 写真を取り込んで顔をぼかす
+        continue-on-error: true
+        run: |
+          pip install --quiet "opencv-python-headless==4.10.0.84"
+          python crawler/photos.py
 
       - uses: actions/configure-pages@v5
 
