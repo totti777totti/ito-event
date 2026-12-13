@@ -47,6 +47,7 @@ ERRORS: dict[str, int] = {}  # 受け取れなかった理由の数（合言葉�
 def fetch(pid: str) -> bytes | None:
     """Apps Script のウェブアプリから、縮小版の写真を受け取る"""
     url = PHOTOS_URL + "?" + urllib.parse.urlencode({"key": PHOTOS_KEY, "id": pid})
+    last = ""
     for i in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "ito-event photo fetch"})
@@ -59,9 +60,10 @@ def fetch(pid: str) -> bytes | None:
             log("受け取れない", pid, err)
             return None
         except Exception as e:  # noqa: BLE001
-            log("取得に失敗", pid, type(e).__name__)  # URL には合言葉が入るので出さない
+            last = type(e).__name__
+            log("取得に失敗", pid, last)  # URL には合言葉が入るので出さない
             time.sleep(3 * (i + 1))
-    err = "fetch:" + type(e).__name__
+    err = "fetch:" + last
     ERRORS[err] = ERRORS.get(err, 0) + 1
     return None
 
