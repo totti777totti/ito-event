@@ -48,6 +48,9 @@ jobs:
       # イベントの写真：ドライブから取り込み、人の顔をぼかしてサイトに置く（失敗してもサイトの更新は続ける）
       - name: 写真を取り込んで顔をぼかす
         continue-on-error: true
+        env:
+          PHOTOS_URL: ${{ secrets.PHOTOS_URL }}
+          PHOTOS_KEY: ${{ secrets.PHOTOS_KEY }}
         run: |
           pip install --quiet "opencv-python-headless==4.10.0.84"
           python crawler/photos.py

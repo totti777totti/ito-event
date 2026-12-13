@@ -1,7 +1,10 @@
 """イベントの写真：Google ドライブの写真を取り込み、人の顔をぼかしてサイトに置く。
 
 - data/photos.json（Apps Script「写真」が書く）に、載せる写真のドライブの ID と説明が入っている
-- ドライブの縮小版（横 1600px）を取り込み、顔を見つけてぼかし、site/photos/ に保存する
+- Apps Script のウェブアプリ（gas/写真.gs の doGet）から、合言葉つきで縮小版（横 1600px）を受け取り、
+  顔を見つけてぼかし、site/photos/ に保存する。ドライブのフォルダは非公開（制限付き）でよい
+- 合言葉と窓口の URL は、GitHub の Secrets「PHOTOS_KEY」「PHOTOS_URL」（環境変数で渡す）
+- サイトのファイル名は、ドライブのファイル ID から推測できない名前（ハッシュ）にする
 - ぼかす前の写真は GitHub に置かない（作るたびにドライブから取り込む）
 - 保存し直すので、撮影情報（EXIF・GPS）は付かない
 - 顔の見つけ方：OpenCV の YuNet（crawler/models/face_detection_yunet_2023mar.onnx）。
@@ -11,8 +14,12 @@
 """
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
+import os
 import sys
+import urllib.parse
 import time
 import urllib.request
 from pathlib import Path
@@ -25,7 +32,8 @@ MANIFEST = ROOT / "data" / "photos.json"
 OUT_DIR = ROOT / "site" / "photos"
 OUT_JSON = ROOT / "site" / "photos.json"
 MODEL = ROOT / "crawler" / "models" / "face_detection_yunet_2023mar.onnx"
-THUMB = "https://drive.google.com/thumbnail?id={id}&sz=w1600"
+PHOTOS_URL = os.environ.get("PHOTOS_URL", "")
+PHOTOS_KEY = os.environ.get("PHOTOS_KEY", "")
 SCORE = 0.6  # 顔とみなす確からしさ（低いほど多く拾う）
 
 
@@ -33,18 +41,21 @@ def log(*a):
     print("[photos]", *a, file=sys.stderr)
 
 
-def fetch(url: str) -> bytes | None:
+def fetch(pid: str) -> bytes | None:
+    """Apps Script のウェブアプリから、縮小版の写真を受け取る"""
+    url = PHOTOS_URL + "?" + urllib.parse.urlencode({"key": PHOTOS_KEY, "id": pid})
     for i in range(3):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (ito-event photo fetch)"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                if r.headers.get("Content-Type", "").startswith("image/"):
-                    return r.read()
-                log("画像ではない応答", url, r.headers.get("Content-Type"))
-                return None
+            req = urllib.request.Request(url, headers={"User-Agent": "ito-event photo fetch"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                res = json.loads(r.read().decode("utf-8"))
+            if res.get("ok"):
+                return base64.b64decode(res["data"])
+            log("受け取れない", pid, res.get("error"))
+            return None
         except Exception as e:  # noqa: BLE001
-            log("取得に失敗", url, e)
-            time.sleep(2 * (i + 1))
+            log("取得に失敗", pid, type(e).__name__)  # URL には合言葉が入るので出さない
+            time.sleep(3 * (i + 1))
     return None
 
 
@@ -105,6 +116,9 @@ def process(data: bytes) -> tuple[bytes, int] | None:
 
 
 def main() -> None:
+    if not PHOTOS_URL or not PHOTOS_KEY:
+        log("PHOTOS_URL / PHOTOS_KEY が未設定なので、写真は載せない")
+        return
     if not MANIFEST.exists():
         log("data/photos.json がないので、写真は載せない")
         return
@@ -115,8 +129,8 @@ def main() -> None:
         pid, ver = p.get("id", ""), p.get("ver", "")
         if not pid:
             continue
-        name = f"{pid}-{ver}.jpg"
-        data = fetch(THUMB.format(id=pid))
+        name = hashlib.sha256(f"ito-event:{pid}:{ver}".encode()).hexdigest()[:20] + ".jpg"
+        data = fetch(pid)
         if not data:
             log("飛ばす（取り込めない）", pid)
             continue

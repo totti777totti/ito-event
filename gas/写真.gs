@@ -2,10 +2,13 @@
 // 受付フォームと同じ Apps Script プロジェクトの「写真」ファイルに貼り付ける。
 // 初回（と、この設定を変えたとき）だけ setupPhotos を実行する（ドライブを読む許可を求められたら「許可」）。
 // 以後は1時間ごとにフォルダを確かめ、写真の一覧（data/photos.json）が変わったら GitHub に保存する。
-// GitHub 側（crawler/photos.py）が写真を取り込み、人の顔をぼかしてからサイトに載せる。
-// ぼかす前の写真は GitHub に置かない。
+// GitHub 側（crawler/photos.py）は、このスクリプトの「ウェブアプリ」（doGet）から合言葉つきで写真を受け取り、
+// 人の顔をぼかしてからサイトに載せる。ぼかす前の写真は GitHub に置かない。
 //
-// ・フォルダ：0.伊東市写真（下の PHOTOS.FOLDER_ID）。「リンクを知っている全員が閲覧可」のままにしておく（GitHub が取り込むため）
+// ・フォルダ：0.伊東市写真（下の PHOTOS.FOLDER_ID）。共有は「制限付き」（非公開）でよい
+// ・合言葉：スクリプト プロパティ PHOTOS_KEY と、GitHub の Secrets「PHOTOS_KEY」に同じものを登録する
+// ・ウェブアプリ：デプロイ →「新しいデプロイ」→ 種類「ウェブアプリ」、実行ユーザー「自分」、アクセス「全員」。
+//   出てきた URL を GitHub の Secrets「PHOTOS_URL」に登録する（合言葉がないと写真は返さない）
 // ・新しい順に最大 PHOTOS.MAX 枚をサイトに出す
 // ・写真の下に出す説明：ドライブの「説明」欄に書いたもの。なければファイル名（IMG_1234 のようなカメラの名前は出さない）
 
@@ -24,6 +27,17 @@ function setupPhotos() {
   });
   ScriptApp.newTrigger('syncPhotos').timeBased().everyHours(1).create();
   syncPhotos();
+  if (!PropertiesService.getScriptProperties().getProperty('PHOTOS_KEY')) {
+    Logger.log('注意：スクリプト プロパティ PHOTOS_KEY（合言葉）が未登録です。登録しないと写真はサイトに載りません');
+  }
+  const it = DriveApp.getFolderById(PHOTOS.FOLDER_ID).getFiles();
+  while (it.hasNext()) {
+    const f = it.next();
+    if (!/^image\//.test(f.getMimeType())) continue;
+    const bytes = photoThumb_(f.getId());
+    Logger.log(bytes ? '写真の取り出しテスト：OK（' + Math.round(bytes.length / 1024) + ' KB）' : '写真の取り出しテスト：失敗');
+    break;
+  }
   Logger.log('写真の自動更新を設定しました（1時間ごとにフォルダを確認）');
 }
 
@@ -58,6 +72,39 @@ function syncPhotos() {
   } finally {
     lock.releaseLock();
   }
+}
+
+// GitHub が写真を受け取る窓口（ウェブアプリ）。?key=合言葉&id=ファイルID で、横1600pxの縮小版を base64 で返す。
+// 合言葉が違うとき・フォルダの外のファイルのときは何も返さない。
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  const out = (obj) => ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+  const key = PropertiesService.getScriptProperties().getProperty('PHOTOS_KEY');
+  if (!key || p.key !== key) return out({ ok: false, error: 'forbidden' });
+  try {
+    const file = DriveApp.getFileById(String(p.id || ''));
+    let inFolder = false;
+    const parents = file.getParents();
+    while (parents.hasNext()) if (parents.next().getId() === PHOTOS.FOLDER_ID) inFolder = true;
+    if (!inFolder || !/^image\//.test(file.getMimeType())) return out({ ok: false, error: 'not found' });
+    const bytes = photoThumb_(file.getId());
+    if (!bytes) return out({ ok: false, error: 'no thumbnail' });
+    return out({ ok: true, data: Utilities.base64Encode(bytes) });
+  } catch (err) {
+    return out({ ok: false, error: 'not found' });
+  }
+}
+
+// ドライブが作る縮小版（横1600px・撮影情報なし）を取り出す
+function photoThumb_(id) {
+  const auth = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() };
+  const meta = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?fields=thumbnailLink&supportsAllDrives=true',
+    { headers: auth, muteHttpExceptions: true });
+  if (meta.getResponseCode() !== 200) return null;
+  const link = JSON.parse(meta.getContentText()).thumbnailLink;
+  if (!link) return null;
+  const img = UrlFetchApp.fetch(link.replace(/=s\d+$/, '=s1600'), { headers: auth, muteHttpExceptions: true });
+  return img.getResponseCode() === 200 ? img.getContent() : null;
 }
 
 // 写真の下に出す説明
