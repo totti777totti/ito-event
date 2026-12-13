@@ -41,6 +41,9 @@ def log(*a):
     print("[photos]", *a, file=sys.stderr)
 
 
+ERRORS: dict[str, int] = {}  # 受け取れなかった理由の数（合言葉や URL は入れない）
+
+
 def fetch(pid: str) -> bytes | None:
     """Apps Script のウェブアプリから、縮小版の写真を受け取る"""
     url = PHOTOS_URL + "?" + urllib.parse.urlencode({"key": PHOTOS_KEY, "id": pid})
@@ -51,11 +54,15 @@ def fetch(pid: str) -> bytes | None:
                 res = json.loads(r.read().decode("utf-8"))
             if res.get("ok"):
                 return base64.b64decode(res["data"])
-            log("受け取れない", pid, res.get("error"))
+            err = str(res.get("error"))[:30]
+            ERRORS[err] = ERRORS.get(err, 0) + 1
+            log("受け取れない", pid, err)
             return None
         except Exception as e:  # noqa: BLE001
             log("取得に失敗", pid, type(e).__name__)  # URL には合言葉が入るので出さない
             time.sleep(3 * (i + 1))
+    err = "fetch:" + type(e).__name__
+    ERRORS[err] = ERRORS.get(err, 0) + 1
     return None
 
 
@@ -142,7 +149,10 @@ def main() -> None:
         (OUT_DIR / name).write_bytes(jpg)
         log(f"{name}: 顔 {n} 件をぼかした")
         out.append({"src": f"photos/{name}", "caption": p.get("caption", "")})
-    OUT_JSON.write_text(json.dumps({"photos": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    doc = {"photos": out}
+    if ERRORS:
+        doc["skipped"] = ERRORS
+    OUT_JSON.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"サイトに {len(out)} 枚")
 
 
