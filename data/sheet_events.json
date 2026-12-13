@@ -108,34 +108,6 @@
    }
   },
   {
-   "id": "sheet-0000171871",
-   "title": "民話講演会",
-   "dates": [
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13"
-    }
-   ],
-   "dateText": "2026年12月13日",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/date/2026-12-05/116035"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000040266",
    "title": "サルサレッスン",
    "dates": [
@@ -155,228 +127,6 @@
    "area": "伊豆高原",
    "categories": [
     "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000052817",
-   "title": "伊豆高原バザール",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    },
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13"
-    }
-   ],
-   "dateText": "2026年12月12日(土)、12月13日(日) 9:00〜15:00",
-   "ongoing": false,
-   "time": "9:00〜15:00",
-   "venue": "崔如琢美術館駐車場",
-   "area": "伊豆高原",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000066436",
-   "title": "網代温泉ひもの祭り",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    },
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13"
-    }
-   ],
-   "dateText": "2026年12月12日(土)、12月13日(日) 10:00〜14:30",
-   "ongoing": false,
-   "time": "10:00〜14:30",
-   "venue": "網代大縄公園",
-   "area": "伊東市街地",
-   "categories": [
-    "祭り"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000051576",
-   "title": "わんわんマルシェ",
-   "dates": [
-    {
-     "start": "2026-12-12",
-     "end": "2026-12-12"
-    },
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13"
-    }
-   ],
-   "dateText": "2026年12月12日(土)、12月13日(日) 10:00〜15:00",
-   "ongoing": false,
-   "time": "10:00〜15:00",
-   "venue": "葵の森リゾート",
-   "area": "伊東市街地",
-   "categories": [
-    "市・マルシェ"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000030089",
-   "title": "小さな蚤の市",
-   "dates": [
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13"
-    }
-   ],
-   "dateText": "2026年12月13日(日) 10:00〜15:00",
-   "ongoing": false,
-   "time": "10:00〜15:00",
-   "venue": "伊豆高原駅改札前",
-   "area": "伊豆高原",
-   "categories": [
-    "市・マルシェ"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000184182",
-   "title": "大田区立伊豆高原学園「感謝祭」",
-   "dates": [
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13"
-    }
-   ],
-   "dateText": "2026年12月13日(日) 10:30〜15:00",
-   "ongoing": false,
-   "time": "10:30〜15:00",
-   "venue": "大田区立伊豆高原学園",
-   "area": "伊豆高原",
-   "categories": [
-    "祭り"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000266692",
-   "title": "「清坐奏楽」料理教室&ランチフルコース",
-   "dates": [
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月13日(日) 11:00〜",
-   "ongoing": false,
-   "time": "11:00",
-   "venue": "ABBA RESORTS IZU レストランやまもも",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000235022",
-   "title": "伊東ミュージックフェス番外編「響」",
-   "dates": [
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13"
-    }
-   ],
-   "dateText": "2026年12月13日(日) 12:00〜17:10",
-   "ongoing": false,
-   "time": "12:00〜17:10",
-   "venue": "ガレリア439",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000162925",
-   "title": "こどものクリスマス礼拝・祝会",
-   "dates": [
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13"
-    }
-   ],
-   "dateText": "2026年12月13日(日) 13:00〜14:30",
-   "ongoing": false,
-   "time": "13:00〜14:30",
-   "venue": "伊豆高原教会",
-   "area": "伊豆高原",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000211353",
-   "title": "梅原圭 クラシックピアノコンサート",
-   "dates": [
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月13日(日) 19:00〜",
-   "ongoing": false,
-   "time": "19:00",
-   "venue": "伊豆高原バターンノート",
-   "area": "伊豆高原",
-   "categories": [
-    "花・自然",
-    "音楽・ナイト"
    ],
    "links": [],
    "source": {
@@ -1237,35 +987,6 @@
    }
   },
   {
-   "id": "sheet-0001123697",
-   "title": "伊東ショッピングプラザデュオ30周年記念 トマト兄さん音楽ライブ",
-   "dates": [
-    {
-     "start": "2026-12-13",
-     "end": "2026-12-13",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月13日(日) 11:00〜/14:00〜",
-   "ongoing": false,
-   "time": "11:00",
-   "venue": "伊東ショッピングプラザデュオ センターコート",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の投稿を見る（Instagram）",
-     "url": "https://www.instagram.com/reel/DgwJB1DTQ4-/"
-    }
-   ],
-   "source": {
-    "name": "Instagram",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0001289507",
    "title": "さとちゃん お気軽JAZZセッション",
    "dates": [
@@ -1518,6 +1239,62 @@
    ],
    "source": {
     "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000233047",
+   "title": "食と笑いヨガ教室",
+   "dates": [
+    {
+     "start": "2026-12-14",
+     "end": "2026-12-14"
+    }
+   ],
+   "dateText": "2026年12月14日(月) 13:30〜15:00",
+   "ongoing": false,
+   "time": "13:30〜15:00",
+   "venue": "伊東市健康福祉センター2階",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://plus.sugumail.com/usr/ito/doc/1412734"
+    }
+   ],
+   "source": {
+    "name": "plus.sugumail.com",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000496148",
+   "title": "かむかむランチ試食&お口の健康講座",
+   "dates": [
+    {
+     "start": "2026-12-25",
+     "end": "2026-12-25"
+    }
+   ],
+   "dateText": "2026年12月25日(金) 11:00〜13:00",
+   "ongoing": false,
+   "time": "11:00〜13:00",
+   "venue": "伊東市健康福祉センター2階 調理実習室",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://plus.sugumail.com/usr/ito/doc/1412734"
+    }
+   ],
+   "source": {
+    "name": "plus.sugumail.com",
     "url": ""
    }
   },
