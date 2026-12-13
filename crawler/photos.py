@@ -52,7 +52,16 @@ def fetch(pid: str) -> bytes | None:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "ito-event photo fetch"})
             with urllib.request.urlopen(req, timeout=90) as r:
-                res = json.loads(r.read().decode("utf-8"))
+                body = r.read().decode("utf-8", "replace")
+            try:
+                res = json.loads(body)
+            except json.JSONDecodeError:
+                import re
+                m = re.search(r"<title>(.*?)</title>", body, re.S)
+                err = "html:" + (m.group(1).strip()[:40] if m else body[:40].replace(PHOTOS_KEY, "*"))
+                ERRORS[err] = ERRORS.get(err, 0) + 1
+                log("受け取れない", pid, err)
+                return None
             if res.get("ok"):
                 return base64.b64decode(res["data"])
             err = str(res.get("error"))[:30]
