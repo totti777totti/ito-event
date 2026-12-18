@@ -1002,34 +1002,6 @@
    }
   },
   {
-   "id": "sheet-0000570913",
-   "title": "クラシック名曲アレンジ音楽イベント",
-   "dates": [
-    {
-     "start": "2026-12-18",
-     "end": "2026-12-18"
-    }
-   ],
-   "dateText": "2026年12月18日(金)",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/news/education/116260"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000650767",
    "title": "いっぺきこクリスマスじゃんけんイベント",
    "dates": [
@@ -1054,90 +1026,6 @@
    ],
    "source": {
     "name": "jmty.jp",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000872893",
-   "title": "まぼろし博覧会見学&セーラちゃんとトークイベント",
-   "dates": [
-    {
-     "start": "2026-12-18",
-     "end": "2026-12-18"
-    }
-   ],
-   "dateText": "2026年12月18日(金) 12:00〜15:00",
-   "ongoing": false,
-   "time": "12:00〜15:00",
-   "venue": "まぼろし博覧会",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://prtimes.jp/main/html/rd/p/000000004.000175963.html"
-    }
-   ],
-   "source": {
-    "name": "prtimes.jp",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000651330",
-   "title": "木の実と海藻の室内飾り作りワークショップ",
-   "dates": [
-    {
-     "start": "2026-12-18",
-     "end": "2026-12-18"
-    }
-   ],
-   "dateText": "2026年12月18日(金)",
-   "ongoing": false,
-   "time": "",
-   "venue": "ジオテラス伊東",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/date/2026-12-12/116349"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000620408",
-   "title": "八幡宮来宮神社の社宝の由来を学ぶ勉強会",
-   "dates": [
-    {
-     "start": "2026-12-18",
-     "end": "2026-12-18"
-    }
-   ],
-   "dateText": "2026年12月18日(金)",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/date/2026-12-12/116345"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
     "url": ""
    }
   },
@@ -1254,6 +1142,62 @@
    ],
    "source": {
     "name": "www.harvestclub.com",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000207517",
+   "title": "第10回交流集会",
+   "dates": [
+    {
+     "start": "2027-01-17",
+     "end": "2027-01-17"
+    }
+   ],
+   "dateText": "2027年1月17日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-18/116579"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000295200",
+   "title": "歴史的建造物の勉強会",
+   "dates": [
+    {
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   ],
+   "dateText": "2026年12月20日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-18/116577"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
     "url": ""
    }
   },
