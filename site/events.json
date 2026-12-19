@@ -1,31 +1,6 @@
 {
- "updatedAt": "2026-12-19T23:18+09:00",
+ "updatedAt": "2026-12-20T03:14+09:00",
  "events": [
-  {
-   "id": "itospa-10025",
-   "title": "とっておき冬花火大会&冬のよさこいソーズラ祭り",
-   "dates": [
-    {
-     "start": "2026-12-19",
-     "end": "2026-12-19"
-    }
-   ],
-   "dateText": "２０２６年１２月１９日",
-   "ongoing": false,
-   "time": "冬のよさこいソーズラ祭り 12:54~20:25 庭園花火・打ち上げ花火 20:30〜21:00",
-   "venue": "なぎさ公園、松川藤の広場、伊東海岸",
-   "area": "伊東市街地",
-   "categories": [
-    "花火",
-    "祭り"
-   ],
-   "links": [],
-   "source": {
-    "name": "伊豆・伊東観光ガイド（伊東観光協会）",
-    "url": "https://itospa.com/"
-   },
-   "addedAt": "2026-12-03"
-  },
   {
    "id": "itospa-10001",
    "title": "伊東オレンジビーチマラソン",
@@ -137,6 +112,31 @@
    "area": "伊東市街地",
    "categories": [
     "スポーツ"
+   ],
+   "links": [],
+   "source": {
+    "name": "伊豆・伊東観光ガイド（伊東観光協会）",
+    "url": "https://itospa.com/"
+   },
+   "addedAt": "2026-12-03"
+  },
+  {
+   "id": "itospa-10025",
+   "title": "とっておき冬花火大会&冬のよさこいソーズラ祭り",
+   "dates": [
+    {
+     "start": "2026-12-19",
+     "end": "2026-12-19"
+    }
+   ],
+   "dateText": "２０２６年１２月１９日",
+   "ongoing": false,
+   "time": "冬のよさこいソーズラ祭り 12:54~20:25 庭園花火・打ち上げ花火 20:30〜21:00",
+   "venue": "なぎさ公園、松川藤の広場、伊東海岸",
+   "area": "伊東市街地",
+   "categories": [
+    "花火",
+    "祭り"
    ],
    "links": [],
    "source": {
@@ -468,11 +468,6 @@
    "title": "湯どころいとうの朝市",
    "dates": [
     {
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "recurring": true
-    },
-    {
      "start": "2026-12-20",
      "end": "2026-12-20",
      "recurring": true
@@ -725,6 +720,11 @@
     {
      "start": "2027-06-13",
      "end": "2027-06-13",
+     "recurring": true
+    },
+    {
+     "start": "2027-06-19",
+     "end": "2027-06-19",
      "recurring": true
     }
    ],
@@ -1019,35 +1019,6 @@
    "addedAt": "2026-12-03"
   },
   {
-   "id": "sheet-0000256781",
-   "title": "Xmas Groove IZU踊らナイト",
-   "dates": [
-    {
-     "start": "2026-12-19",
-     "end": "2026-12-19"
-    }
-   ],
-   "dateText": "12月19日(土)17:00〜24:00",
-   "ongoing": false,
-   "time": "17:00〜24:00",
-   "venue": "SPORTS BAR BASE8",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の投稿を見る（Instagram）",
-     "url": "https://www.instagram.com/p/Dgcq4cQyssX/"
-    }
-   ],
-   "source": {
-    "name": "Instagram",
-    "url": ""
-   },
-   "addedAt": "2026-12-03"
-  },
-  {
    "id": "sheet-0000811863",
    "title": "スチールパン・クリスマスコンサート",
    "dates": [
@@ -1124,158 +1095,6 @@
    "area": "伊東市街地",
    "categories": [
     "市・マルシェ"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000084983",
-   "title": "クリスマス会&マルシェ",
-   "dates": [
-    {
-     "start": "2026-12-19",
-     "end": "2026-12-19"
-    }
-   ],
-   "dateText": "2026年12月19日(土) 10:00〜15:00",
-   "ongoing": false,
-   "time": "10:00〜15:00",
-   "venue": "AJIRO MUSUBI",
-   "area": "伊東市街地",
-   "categories": [
-    "市・マルシェ"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000071004",
-   "title": "クリスマスイベント2026",
-   "dates": [
-    {
-     "start": "2026-12-19",
-     "end": "2026-12-19"
-    }
-   ],
-   "dateText": "2026年12月19日(土) 10:30〜12:00/13:30〜15:00",
-   "ongoing": false,
-   "time": "10:30〜12:00",
-   "venue": "中央児童館",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://jmty.jp/shizuoka/eve-etc/article-1trvyq"
-    }
-   ],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000184487",
-   "title": "伊東市民劇場「みんなの楽芸会」",
-   "dates": [
-    {
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月19日(土) 13:00〜",
-   "ongoing": false,
-   "time": "13:00",
-   "venue": "ひぐらし会館ホール",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000289131",
-   "title": "伊豆高原クリスマス音楽祭 Happy Jazz & 笑タイム",
-   "dates": [
-    {
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月19日(土) 13:30〜",
-   "ongoing": false,
-   "time": "13:30",
-   "venue": "崔如琢美術館",
-   "area": "伊豆高原",
-   "categories": [
-    "祭り",
-    "音楽・ナイト"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000495245",
-   "title": "ワークショップ「クリスマスオーナメントの小さな枠」",
-   "dates": [
-    {
-     "start": "2026-12-19",
-     "end": "2026-12-19"
-    }
-   ],
-   "dateText": "2026年12月19日(土) 14:00〜15:30",
-   "ongoing": false,
-   "time": "14:00〜15:30",
-   "venue": "カフェソワ",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000081195",
-   "title": "よさこいソーラン祭り",
-   "dates": [
-    {
-     "start": "2026-12-19",
-     "end": "2026-12-19"
-    }
-   ],
-   "dateText": "2026年12月19日(土) 15:00〜20:30",
-   "ongoing": false,
-   "time": "15:00〜20:30",
-   "venue": "なぎさ公園&藤の広場",
-   "area": "伊東市街地",
-   "categories": [
-    "祭り"
    ],
    "links": [],
    "source": {
@@ -1863,6 +1682,35 @@
    "addedAt": "2026-12-11"
   },
   {
+   "id": "sheet-0000650767",
+   "title": "いっぺきこクリスマスじゃんけんイベント",
+   "dates": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-25"
+    }
+   ],
+   "dateText": "2026年12月9日(水)〜12月25日(金)",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://jmty.jp/shizuoka/eve-etc/article-1trvyq"
+    }
+   ],
+   "source": {
+    "name": "jmty.jp",
+    "url": ""
+   },
+   "addedAt": "2026-12-20"
+  },
+  {
    "id": "sheet-0000419806",
    "title": "上原力也選手主催サッカー大会",
    "dates": [
@@ -2039,6 +1887,124 @@
     "url": ""
    },
    "addedAt": "2026-12-19"
+  },
+  {
+   "id": "sheet-0000172285",
+   "title": "ヨーガ教室",
+   "dates": [
+    {
+     "start": "2027-01-20",
+     "end": "2027-01-20",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2027年1月20日(水)〜",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東市健康福祉センター",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-19/116598"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-20"
+  },
+  {
+   "id": "sheet-0000193996",
+   "title": "介護予防教室",
+   "dates": [
+    {
+     "start": "2027-01-12",
+     "end": "2027-01-12"
+    }
+   ],
+   "dateText": "2027年1月12日(火)",
+   "ongoing": false,
+   "time": "",
+   "venue": "川奈地区コミュニティセンター",
+   "area": "川奈",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-19/116597"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-20"
+  },
+  {
+   "id": "sheet-0000294419",
+   "title": "江戸こま職人の作品展",
+   "dates": [
+    {
+     "start": "2026-12-26",
+     "end": "2026-12-26",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月26日(土)〜",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-19/116539"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-20"
+  },
+  {
+   "id": "sheet-0000192306",
+   "title": "冬至のゆず湯",
+   "dates": [
+    {
+     "start": "2026-12-22",
+     "end": "2026-12-22"
+    }
+   ],
+   "dateText": "2026年12月22日(火)(冬至)",
+   "ongoing": false,
+   "time": "",
+   "venue": "市内の温泉施設",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/date/2026-12-19/116624"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-20"
   },
   {
    "id": "sheet-0002016305",
