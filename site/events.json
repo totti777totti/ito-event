@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T06:34+09:00",
+ "updatedAt": "2026-12-21T03:14+09:00",
  "events": [
   {
    "id": "itospa-10001",
@@ -468,11 +468,6 @@
    "title": "湯どころいとうの朝市",
    "dates": [
     {
-     "start": "2026-12-20",
-     "end": "2026-12-20",
-     "recurring": true
-    },
-    {
      "start": "2026-12-26",
      "end": "2026-12-26",
      "recurring": true
@@ -725,6 +720,11 @@
     {
      "start": "2027-06-19",
      "end": "2027-06-19",
+     "recurring": true
+    },
+    {
+     "start": "2027-06-20",
+     "end": "2027-06-20",
      "recurring": true
     }
    ],
@@ -1019,35 +1019,6 @@
    "addedAt": "2026-12-03"
   },
   {
-   "id": "sheet-0000811863",
-   "title": "スチールパン・クリスマスコンサート",
-   "dates": [
-    {
-     "start": "2026-12-20",
-     "end": "2026-12-20"
-    }
-   ],
-   "dateText": "12月20日(日)",
-   "ongoing": false,
-   "time": "13:00",
-   "venue": "道の駅伊東マリンタウン",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://ito-izu-atami-izunokuni.goguynet.jp/2026/11/18/marinetownautumn/"
-    }
-   ],
-   "source": {
-    "name": "号外NET 伊東・伊豆・熱海・伊豆の国",
-    "url": ""
-   },
-   "addedAt": "2026-12-04"
-  },
-  {
    "id": "sheet-0000040266",
    "title": "サルサレッスン",
    "dates": [
@@ -1065,157 +1036,6 @@
    "time": "15:00〜16:30",
    "venue": "伊豆高原コロナパーク",
    "area": "伊豆高原",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000041692",
-   "title": "ながはま特設市",
-   "dates": [
-    {
-     "start": "2026-12-19",
-     "end": "2026-12-19"
-    },
-    {
-     "start": "2026-12-20",
-     "end": "2026-12-20"
-    }
-   ],
-   "dateText": "2026年12月19日(土)、12月20日(日) 9:00〜15:00",
-   "ongoing": false,
-   "time": "9:00〜15:00",
-   "venue": "伊豆多賀長浜海岸",
-   "area": "伊東市街地",
-   "categories": [
-    "市・マルシェ"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000134610",
-   "title": "「みんなで葵でるマルシェ」",
-   "dates": [
-    {
-     "start": "2026-12-20",
-     "end": "2026-12-20"
-    }
-   ],
-   "dateText": "2026年12月20日(日) 10:00〜15:00",
-   "ongoing": false,
-   "time": "10:00〜15:00",
-   "venue": "葵の森リゾート",
-   "area": "伊東市街地",
-   "categories": [
-    "市・マルシェ"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000041357",
-   "title": "クリスマス礼拝",
-   "dates": [
-    {
-     "start": "2026-12-20",
-     "end": "2026-12-20",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月20日(日) 10:30〜",
-   "ongoing": false,
-   "time": "10:30",
-   "venue": "伊豆高原教会",
-   "area": "伊豆高原",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000346898",
-   "title": "ワークショップ「竹ペン日めくりカレンダー」",
-   "dates": [
-    {
-     "start": "2026-12-20",
-     "end": "2026-12-20",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月20日(日) 14:00〜",
-   "ongoing": false,
-   "time": "14:00",
-   "venue": "カフェソワ",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000102343",
-   "title": "K-CREW クリスマス JAZZ ライブ",
-   "dates": [
-    {
-     "start": "2026-12-20",
-     "end": "2026-12-20",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月20日(日) 17:00〜",
-   "ongoing": false,
-   "time": "17:00",
-   "venue": "りんがふらんか城ヶ崎文化資料館",
-   "area": "伊豆高原",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000025641",
-   "title": "Xmas コロコン",
-   "dates": [
-    {
-     "start": "2026-12-20",
-     "end": "2026-12-20"
-    }
-   ],
-   "dateText": "2026年12月20日(日) 18:00〜21:00",
-   "ongoing": false,
-   "time": "18:00〜21:00",
-   "venue": "コロナパーク",
-   "area": "伊東市街地",
    "categories": [
     "その他"
    ],
@@ -1624,35 +1444,6 @@
    "addedAt": "2026-12-11"
   },
   {
-   "id": "sheet-0001999001",
-   "title": "伊豆東海岸の朝日写真展「おはよう Izu ~冬・秋~」",
-   "dates": [
-    {
-     "start": "2026-12-09",
-     "end": "2026-12-20"
-    }
-   ],
-   "dateText": "2026年12月9日(水)〜12月20日(日)",
-   "ongoing": false,
-   "time": "",
-   "venue": "りんがふらんか城ケ崎文化資料館",
-   "area": "伊豆高原",
-   "categories": [
-    "その他"
-   ],
-   "links": [
-    {
-     "label": "元の投稿を見る（Facebook）",
-     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02KtsY7ZbMJN9vnXei4vK6gDtPuaoSZCuycuj4osWuYV4TwZUvy7JDhoFy4CA2Co8l&id=100011990202352"
-    }
-   ],
-   "source": {
-    "name": "Facebook",
-    "url": ""
-   },
-   "addedAt": "2026-12-11"
-  },
-  {
    "id": "sheet-0000209846",
    "title": "伊東の海の写真展",
    "dates": [
@@ -1773,35 +1564,6 @@
    "addedAt": "2026-12-14"
   },
   {
-   "id": "sheet-0000565013",
-   "title": "小中学生の力作展示 税に関する作品展",
-   "dates": [
-    {
-     "start": "2026-12-20",
-     "end": "2026-12-20"
-    }
-   ],
-   "dateText": "12月20日(日)まで",
-   "ongoing": false,
-   "time": "",
-   "venue": "伊東ショッピングプラザデュオ",
-   "area": "伊東市街地",
-   "categories": [
-    "文化・クラフト"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/news/society/116491"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   },
-   "addedAt": "2026-12-18"
-  },
-  {
    "id": "sheet-0000558730",
    "title": "旬彩 tsu・ba・ki クリスマスJazzコンサート",
    "dates": [
@@ -1851,35 +1613,6 @@
     {
      "label": "元の記事を見る",
      "url": "https://digital.izu-np.co.jp/date/2026-12-18/116579"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   },
-   "addedAt": "2026-12-19"
-  },
-  {
-   "id": "sheet-0000295200",
-   "title": "歴史的建造物の勉強会",
-   "dates": [
-    {
-     "start": "2026-12-20",
-     "end": "2026-12-20"
-    }
-   ],
-   "dateText": "2026年12月20日(日)",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/date/2026-12-18/116577"
     }
    ],
    "source": {
