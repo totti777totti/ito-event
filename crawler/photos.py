@@ -35,6 +35,14 @@ MODEL = ROOT / "crawler" / "models" / "face_detection_yunet_2023mar.onnx"
 PHOTOS_URL = os.environ.get("PHOTOS_URL", "")
 PHOTOS_KEY = os.environ.get("PHOTOS_KEY", "")
 SCORE = 0.6  # 顔とみなす確からしさ（低いほど多く拾う）
+TILTS = (-90, -60, -30, 30, 60, 90)  # 頭を倒した顔・横顔も拾えるよう、写真を傾けても調べる（度）
+TILT_SCORE = 0.7  # 傾けたときの確からしさ（見間違いが増えるので少し高め）
+# 人が写っていないのに顔と見間違えてぼけた写真（目で見て確かめたものだけ。ここにあるものはぼかさない）
+NO_BLUR = {
+    "1P-wNGO1BEF2EmDdPQzMxrXZ5dYix7k_A",  # 花火
+    "163PB2QdC0JrQVoa3ZCh8_18oYlOE1C10",  # 花火
+    "19pfDFnc9sP3AO-ANXEi3Obw1ivTVJ1KV",  # 提灯と看板
+}
 
 
 def log(*a):
@@ -95,6 +103,23 @@ def detect_faces(img: np.ndarray) -> list[tuple[int, int, int, int]]:
         for f in faces:
             x, y, fw, fh = (f[:4] / scale).tolist()
             boxes.append((int(x), int(y), int(fw), int(fh)))
+    det.setScoreThreshold(TILT_SCORE)
+    for angle in TILTS:
+        m = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1)
+        c, sn = abs(m[0, 0]), abs(m[0, 1])
+        rw, rh = int(h * sn + w * c), int(h * c + w * sn)
+        m[0, 2] += (rw - w) / 2
+        m[1, 2] += (rh - h) / 2
+        det.setInputSize((rw, rh))
+        _, faces = det.detect(cv2.warpAffine(img, m, (rw, rh)))
+        if faces is None:
+            continue
+        inv = cv2.invertAffineTransform(m)
+        for f in faces:
+            x, y, fw, fh = f[:4].tolist()
+            cx, cy = inv @ np.array([x + fw / 2, y + fh / 2, 1.0])
+            size = max(fw, fh)  # 傾いているので、正方形で囲む
+            boxes.append((int(cx - size / 2), int(cy - size / 2), int(size), int(size)))
     return boxes
 
 
@@ -122,11 +147,11 @@ def blur_faces(img: np.ndarray, boxes) -> np.ndarray:
     return out
 
 
-def process(data: bytes) -> tuple[bytes, int] | None:
+def process(data: bytes, blur: bool = True) -> tuple[bytes, int] | None:
     img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
     if img is None:
         return None
-    boxes = detect_faces(img)
+    boxes = detect_faces(img) if blur else []
     if boxes:
         img = blur_faces(img, boxes)
     ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 82, cv2.IMWRITE_JPEG_PROGRESSIVE, 1])
@@ -156,7 +181,7 @@ def main() -> None:
         if not data:
             log("飛ばす（取り込めない）", pid)
             continue
-        res = process(data)
+        res = process(data, pid not in NO_BLUR)
         if not res:
             log("飛ばす（画像を読めない）", pid)
             continue
