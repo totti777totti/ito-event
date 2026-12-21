@@ -3,7 +3,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const INTERVAL = 5000; // 自動で次へ進む間隔（ミリ秒）
+  const INTERVAL = 3000; // 自動で次へ進む間隔（ミリ秒）
 
   async function init() {
     const box = $("#photoSlider");
