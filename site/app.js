@@ -67,10 +67,30 @@
   const favKey = (t) => String(t || "").normalize("NFKC").replace(/\s+/g, "");
   let FAVS = (() => { try { return JSON.parse(store.get(FAV_KEY) || "[]"); } catch { return []; } })();
   const isFav = (e) => FAVS.some((f) => f.id === e.id || f.key === favKey(e.title));
+  // 最後の開催日（日程のないものは ""）。その日を過ぎたら「終わった」とみなす
+  const lastDay = (e) => e.dates.reduce((m, r) => (r.end > m ? r.end : m), "");
+  const isEnded = (e) => !!lastDay(e) && lastDay(e) < todayIso;
+  // 期間が過ぎたお気に入りを外す（イベント情報を読み込めたときだけ呼ぶ）。
+  // 最後の開催日も覚えておく：一覧から消えたあとでも外せて、翌年の同じ名前のイベントに ♥ が付かないようにするため
+  function pruneFavs() {
+    const kept = [];
+    FAVS.forEach((f) => {
+      const same = EVENTS.find((e) => e.id === f.id);
+      if (!same && f.end && f.end < todayIso) return;
+      const hits = same ? [same] : EVENTS.filter((e) => favKey(e.title) === f.key);
+      if (hits.length && hits.every(isEnded)) return;
+      const { end, ...rest } = f;
+      if (!hits.length) kept.push({ ...rest, end: end || todayIso }); // 一覧から消えたもの：明日も無ければ外す
+      else if (hits.some((e) => !lastDay(e))) kept.push(rest); // 日程のないものは期限なし
+      else kept.push({ ...rest, end: hits.map(lastDay).sort().pop() });
+    });
+    FAVS = kept;
+    store.set(FAV_KEY, JSON.stringify(FAVS));
+  }
   function toggleFav(id) {
     const e = EVENTS.find((x) => x.id === id);
     if (!e) return;
-    FAVS = isFav(e) ? FAVS.filter((f) => f.id !== e.id && f.key !== favKey(e.title)) : [...FAVS, { id: e.id, key: favKey(e.title) }];
+    FAVS = isFav(e) ? FAVS.filter((f) => f.id !== e.id && f.key !== favKey(e.title)) : [...FAVS, { id: e.id, key: favKey(e.title), ...(lastDay(e) ? { end: lastDay(e) } : {}) }];
     store.set(FAV_KEY, JSON.stringify(FAVS));
     document.querySelectorAll(`.fav-btn[data-fav="${CSS.escape(id)}"]`).forEach((b) => setFavBtn(b, isFav(e)));
     updateFavCount();
@@ -83,7 +103,8 @@
     b.title = on ? "お気に入りから外す" : "お気に入りに追加";
     b.textContent = on ? "♥" : "♡";
   }
-  const favBtn = (e, cls = "") => `<button class="fav-btn ${cls}" data-fav="${esc(e.id)}" aria-pressed="${isFav(e)}" aria-label="${isFav(e) ? "お気に入りから外す" : "お気に入りに追加"}" title="${isFav(e) ? "お気に入りから外す" : "お気に入りに追加"}">${isFav(e) ? "♥" : "♡"}</button>`;
+  // 終わったイベントには ♡ を出さない（付けてもすぐ外れるため）
+  const favBtn = (e, cls = "") => isEnded(e) ? "" : `<button class="fav-btn ${cls}" data-fav="${esc(e.id)}" aria-pressed="${isFav(e)}" aria-label="${isFav(e) ? "お気に入りから外す" : "お気に入りに追加"}" title="${isFav(e) ? "お気に入りから外す" : "お気に入りに追加"}">${isFav(e) ? "♥" : "♡"}</button>`;
   // お気に入りの一覧に出すもの：開催中・通年（日程のない常設のもの）は出さない
   const favListed = (e) => isFav(e) && !(!e.dates.length && e.ongoing);
   function updateFavCount() {
@@ -238,7 +259,7 @@
         ? `<div class="fav-tools"><button class="btn" id="icsBtn">📅 まとめてカレンダーに追加</button>
              <span class="muted">iPhone・Android・Googleカレンダーなどに、これからの開催日をまとめて登録できます</span></div>
            <div class="card-list">${items.map((e) => card(e, { upcoming: true })).join("")}</div>
-           <p class="muted fav-note">お気に入りは、この端末のブラウザの中だけに保存しています（ほかの端末やブラウザには引き継がれません）。</p>`
+           <p class="muted fav-note">お気に入りは、この端末のブラウザの中だけに保存しています（ほかの端末やブラウザには引き継がれません）。開催期間が過ぎたイベントは、自動で外れます。</p>`
         : `<div class="empty">まだお気に入りはありません。<br>イベントの ♡ を押すと、ここに表示されます。</div>`) + `</div>`;
   }
 
@@ -639,6 +660,7 @@
       $("#calGrid").innerHTML = `<div class="empty" style="grid-column:1/-1">イベント情報を読み込めませんでした。時間をおいて再度お試しください。</div>`;
       console.error(err);
     }
+    if (EVENTS.length) pruneFavs();
     buildFilters();
     updateFavCount();
     renderFavNotice();
