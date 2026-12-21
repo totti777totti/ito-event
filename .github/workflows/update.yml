@@ -46,6 +46,16 @@ jobs:
           git push || true
 
       # イベントの写真：ドライブから取り込み、人の顔をぼかしてサイトに置く（失敗してもサイトの更新は続ける）
+      # 一度ぼかした写真は使い回す（ぼかし方＝photos.py を変えたら全部作り直す。入れるのはぼかした後の写真だけ）
+      - name: ぼかした写真の使い回し
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: site/photos
+          key: photos-${{ hashFiles('crawler/photos.py', 'crawler/models/**') }}-${{ hashFiles('data/photos.json') }}
+          restore-keys: |
+            photos-${{ hashFiles('crawler/photos.py', 'crawler/models/**') }}-
+
       - name: 写真を取り込んで顔をぼかす
         continue-on-error: true
         env:

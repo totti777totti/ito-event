@@ -148,6 +148,10 @@ def main() -> None:
         if not pid:
             continue
         name = hashlib.sha256(f"ito-event:{pid}:{ver}".encode()).hexdigest()[:20] + ".jpg"
+        item = {"src": f"photos/{name}", "caption": p.get("caption", "")}
+        if (OUT_DIR / name).exists():  # 前にぼかしたもの（GitHub Actions のキャッシュ）はそのまま使う
+            out.append(item)
+            continue
         data = fetch(pid)
         if not data:
             log("飛ばす（取り込めない）", pid)
@@ -159,7 +163,12 @@ def main() -> None:
         jpg, n = res
         (OUT_DIR / name).write_bytes(jpg)
         log(f"{name}: 顔 {n} 件をぼかした")
-        out.append({"src": f"photos/{name}", "caption": p.get("caption", "")})
+        out.append(item)
+    # フォルダから外した写真は、キャッシュに残っていてもサイトに置かない
+    keep = {Path(x["src"]).name for x in out}
+    for f in OUT_DIR.glob("*.jpg"):
+        if f.name not in keep:
+            f.unlink()
     doc = {"photos": out}
     if ERRORS:
         doc["skipped"] = ERRORS

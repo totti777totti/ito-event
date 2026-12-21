@@ -9,12 +9,12 @@
 // ・合言葉：スクリプト プロパティ PHOTOS_KEY と、GitHub の Secrets「PHOTOS_KEY」に同じものを登録する
 // ・ウェブアプリ：デプロイ →「新しいデプロイ」→ 種類「ウェブアプリ」、実行ユーザー「自分」、アクセス「全員」。
 //   出てきた URL を GitHub の Secrets「PHOTOS_URL」に登録する（合言葉がないと写真は返さない）
-// ・新しい順に最大 PHOTOS.MAX 枚をサイトに出す
+// ・フォルダの写真を全部サイトに出す（枚数を絞りたいときは PHOTOS.MAX を数字にする。新しい順に残る）
 // ・写真の下に出す説明：ドライブの「説明」欄に書いたもの。なければファイル名（IMG_1234 のようなカメラの名前は出さない）
 
 const PHOTOS = {
   FOLDER_ID: '1t6B3QNLXgewosXHzqQwFLm5U2v7gyPPE',
-  MAX: 30,
+  MAX: Infinity,
   JSON_PATH: 'data/photos.json',
   GITHUB_OWNER: 'totti777totti',
   GITHUB_REPO: 'ito-event',

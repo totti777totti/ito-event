@@ -14,6 +14,11 @@
       if (res.ok) photos = (await res.json()).photos || [];
     } catch { /* 写真がなければ出さない */ }
     if (!photos.length) return;
+    // 開くたびに順番を変える（どの写真も同じ確率で先頭に来る）
+    for (let i = photos.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [photos[i], photos[j]] = [photos[j], photos[i]];
+    }
 
     const track = $("#psTrack");
     track.innerHTML = photos.map((p, i) => `<li class="ps-slide" role="group" aria-roledescription="スライド" aria-label="${i + 1}枚目（全${photos.length}枚）">
@@ -28,7 +33,9 @@
     let idx = 0;
     const count = () => { $("#psCount").textContent = single ? "" : `${idx + 1} / ${n}`; };
     const go = (i, smooth = true) => {
-      idx = (i + n) % n;
+      const next = (i + n) % n;
+      if (Math.abs(next - idx) > 1) smooth = false; // 端から端へは一気に移る（途中の写真を全部読み込まないように）
+      idx = next;
       track.scrollTo({ left: idx * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
       count();
     };
