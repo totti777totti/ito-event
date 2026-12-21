@@ -52,33 +52,6 @@
    }
   },
   {
-   "id": "sheet-0000040266",
-   "title": "サルサレッスン",
-   "dates": [
-    {
-     "start": "2026-12-07",
-     "end": "2026-12-07"
-    },
-    {
-     "start": "2026-12-21",
-     "end": "2026-12-21"
-    }
-   ],
-   "dateText": "2026年12月7日(月)、12月21日(月) 15:00〜16:30",
-   "ongoing": false,
-   "time": "15:00〜16:30",
-   "venue": "伊豆高原コロナパーク",
-   "area": "伊豆高原",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000157550",
    "title": "お正月寿ぎの花ワークショップ",
    "dates": [
@@ -789,6 +762,90 @@
     {
      "label": "元の記事を見る",
      "url": "https://digital.izu-np.co.jp/date/2026-12-19/116624"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000173672",
+   "title": "海辺の星空ガーデン",
+   "dates": [
+    {
+     "start": "2026-12-26",
+     "end": "2027-02-28"
+    }
+   ],
+   "dateText": "2026年12月26日(土)〜2027年2月28日(日) 19:00〜22:00",
+   "ongoing": false,
+   "time": "19:00〜22:00",
+   "venue": "川奈ホテル 前庭",
+   "area": "川奈",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://dtimes.jp/post-1511076/"
+    }
+   ],
+   "source": {
+    "name": "dtimes.jp",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000498376",
+   "title": "ジャズダンス・日舞・歌の発表会",
+   "dates": [
+    {
+     "start": "2026-12-27",
+     "end": "2026-12-27"
+    }
+   ],
+   "dateText": "2026年12月27日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "音楽・ナイト"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/education/116683"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000214160",
+   "title": "夜間運動教室",
+   "dates": [
+    {
+     "start": "2027-01-26",
+     "end": "2027-01-26"
+    }
+   ],
+   "dateText": "2027年1月26日(火)から全6回",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/politics/116669"
     }
    ],
    "source": {
