@@ -52,77 +52,6 @@
    }
   },
   {
-   "id": "sheet-0000157550",
-   "title": "お正月寿ぎの花ワークショップ",
-   "dates": [
-    {
-     "start": "2026-12-23",
-     "end": "2026-12-23",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月23日(水) 14:00〜",
-   "ongoing": false,
-   "time": "14:00",
-   "venue": "りんがふらんか",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000264900",
-   "title": "YURI ピアノ&ボーカル クリスマスソングス",
-   "dates": [
-    {
-     "start": "2026-12-23",
-     "end": "2026-12-23",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月23日(水) 18:00〜",
-   "ongoing": false,
-   "time": "18:00",
-   "venue": "ジョイントブリュウイング",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000089742",
-   "title": "JAZZ&クリスマスディナー",
-   "dates": [
-    {
-     "start": "2026-12-23",
-     "end": "2026-12-23"
-    }
-   ],
-   "dateText": "2026年12月23日(水) 18:00〜20:15",
-   "ongoing": false,
-   "time": "18:00〜20:15",
-   "venue": "ステーキハウス AGED",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000080230",
    "title": "生け花ワークショップ",
    "dates": [
@@ -600,34 +529,6 @@
    }
   },
   {
-   "id": "sheet-0000558730",
-   "title": "旬彩 tsu・ba・ki クリスマスJazzコンサート",
-   "dates": [
-    {
-     "start": "2026-12-23",
-     "end": "2026-12-23"
-    }
-   ],
-   "dateText": "12月23日(水)18:00・20:00",
-   "ongoing": false,
-   "time": "18:00",
-   "venue": "東急ハーヴェストクラブ伊東 旬彩 tsu・ba・ki テラス特設ステージ",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://www.harvestclub.com/Un/blog/It/185793/"
-    }
-   ],
-   "source": {
-    "name": "www.harvestclub.com",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000207517",
    "title": "第10回交流集会",
    "dates": [
@@ -822,6 +723,92 @@
    ],
    "source": {
     "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0001090999",
+   "title": "道の駅伊東マリンタウン 正月あそび&ジャンボおみくじ",
+   "dates": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-03"
+    }
+   ],
+   "dateText": "2027年1月1日(金)〜1月3日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "道の駅伊東マリンタウン",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://s-villa.jp/izu/en/news/izu-ito-marinetown-new-year-2027/"
+    }
+   ],
+   "source": {
+    "name": "s-villa.jp",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000285701",
+   "title": "カピバラのゆず湯",
+   "dates": [
+    {
+     "start": "2026-12-22",
+     "end": "2027-01-11"
+    }
+   ],
+   "dateText": "2026年12月22日(火)〜2027年1月11日(月・祝) 10:30〜11:30・13:30〜14:30",
+   "ongoing": false,
+   "time": "10:30〜11:30",
+   "venue": "伊豆シャボテン動物公園",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://prtimes.jp/main/html/rd/p/000000308.000038159.html"
+    }
+   ],
+   "source": {
+    "name": "prtimes.jp",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0001172469",
+   "title": "特別展「文豪 尾崎士郎―伊東で過ごした時間―」ギャラリートーク",
+   "dates": [
+    {
+     "start": "2026-12-26",
+     "end": "2026-12-26",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月26日(土)10:00〜・13:30〜",
+   "ongoing": false,
+   "time": "10:00",
+   "venue": "伊東市文化財管理センター",
+   "area": "伊東市街地",
+   "categories": [
+    "文化・クラフト",
+    "講座・交流"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://www.youtube.com/watch?v=Lx-qE6B1YuQ"
+    }
+   ],
+   "source": {
+    "name": "www.youtube.com",
     "url": ""
    }
   },
