@@ -52,100 +52,6 @@
    }
   },
   {
-   "id": "sheet-0000080230",
-   "title": "生け花ワークショップ",
-   "dates": [
-    {
-     "start": "2026-12-24",
-     "end": "2026-12-24",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月24日(木) 10:00〜/13:00〜",
-   "ongoing": false,
-   "time": "10:00",
-   "venue": "りんがふらんか",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000795691",
-   "title": "「ミシャロン・ベルトラン・ノエル 80歳をジャズバンドと美味で祝う」",
-   "dates": [
-    {
-     "start": "2026-12-24",
-     "end": "2026-12-24"
-    }
-   ],
-   "dateText": "2026年12月24日(木) 12:00〜15:00",
-   "ongoing": false,
-   "time": "12:00〜15:00",
-   "venue": "カフェ&イタリアン アルテ",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000104603",
-   "title": "Red Stella ロビーコンサート",
-   "dates": [
-    {
-     "start": "2026-12-24",
-     "end": "2026-12-24"
-    }
-   ],
-   "dateText": "2026年12月24日(木) 16:00〜17:00/19:30〜20:30",
-   "ongoing": false,
-   "time": "16:00〜17:00",
-   "venue": "川奈ホテル",
-   "area": "川奈",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000100257",
-   "title": "クリスマスイヴ燭火礼拝",
-   "dates": [
-    {
-     "start": "2026-12-24",
-     "end": "2026-12-24",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月24日(木) 19:00〜",
-   "ongoing": false,
-   "time": "19:00",
-   "venue": "伊豆高原教会",
-   "area": "伊豆高原",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000029788",
    "title": "書き初め教室",
    "dates": [
@@ -809,6 +715,38 @@
    ],
    "source": {
     "name": "www.youtube.com",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000437319",
+   "title": "マリにゃんと写真でプレゼント",
+   "dates": [
+    {
+     "start": "2026-12-24",
+     "end": "2026-12-24"
+    },
+    {
+     "start": "2026-12-25",
+     "end": "2026-12-25"
+    }
+   ],
+   "dateText": "2026年12月24日(木)・25日(金)",
+   "ongoing": false,
+   "time": "",
+   "venue": "道の駅伊東マリンタウン",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/tourism/116720"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
     "url": ""
    }
   },
