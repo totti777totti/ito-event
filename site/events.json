@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T08:09+09:00",
+ "updatedAt": "2026-12-26T03:14+09:00",
  "events": [
   {
    "id": "itospa-10001",
@@ -22,6 +22,10 @@
     {
      "label": "公式サイト",
      "url": "https://www.city.ito.shizuoka.jp/gyosei/soshikikarasagasu/shogaigakushuka/bunka_supotsu/1/orangebeachmarathon1/2021orangebeachmarathon1/8645.html"
+    },
+    {
+     "label": "元の情報を見る",
+     "url": "https://s-villa.jp/izu/en/news/ito-orange-beach-marathon-2027/"
     }
    ],
    "source": {
@@ -837,6 +841,10 @@
     {
      "label": "公式サイト",
      "url": "http://itokousya.sun.bindcloud.jp/cn5/komuroyama.html"
+    },
+    {
+     "label": "元の情報を見る",
+     "url": "https://s-villa.jp/izu/en/news/izu-komuroyama-camellia-2027/"
     }
    ],
    "source": {
@@ -986,35 +994,6 @@
    "source": {
     "name": "伊東市公式サイト",
     "url": "https://www.city.ito.shizuoka.jp/"
-   },
-   "addedAt": "2026-12-03"
-  },
-  {
-   "id": "sheet-0000437374",
-   "title": "終活セミナー「損しない終活」",
-   "dates": [
-    {
-     "start": "2026-12-25",
-     "end": "2026-12-25"
-    }
-   ],
-   "dateText": "12月25日",
-   "ongoing": false,
-   "time": "",
-   "venue": "伊東市健康福祉センター",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/news/society/115845"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
    },
    "addedAt": "2026-12-03"
   },
@@ -1273,35 +1252,6 @@
    "addedAt": "2026-12-11"
   },
   {
-   "id": "sheet-0000650767",
-   "title": "いっぺきこクリスマスじゃんけんイベント",
-   "dates": [
-    {
-     "start": "2026-12-09",
-     "end": "2026-12-25"
-    }
-   ],
-   "dateText": "2026年12月9日(水)〜12月25日(金)",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://jmty.jp/shizuoka/eve-etc/article-1trvyq"
-    }
-   ],
-   "source": {
-    "name": "jmty.jp",
-    "url": ""
-   },
-   "addedAt": "2026-12-20"
-  },
-  {
    "id": "sheet-0000419806",
    "title": "上原力也選手主催サッカー大会",
    "dates": [
@@ -1333,35 +1283,6 @@
     "url": ""
    },
    "addedAt": "2026-12-13"
-  },
-  {
-   "id": "sheet-0000496148",
-   "title": "かむかむランチ試食&お口の健康講座",
-   "dates": [
-    {
-     "start": "2026-12-25",
-     "end": "2026-12-25"
-    }
-   ],
-   "dateText": "2026年12月25日(金) 11:00〜13:00",
-   "ongoing": false,
-   "time": "11:00〜13:00",
-   "venue": "伊東市健康福祉センター2階 調理実習室",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://plus.sugumail.com/usr/ito/doc/1412734"
-    }
-   ],
-   "source": {
-    "name": "plus.sugumail.com",
-    "url": ""
-   },
-   "addedAt": "2026-12-14"
   },
   {
    "id": "sheet-0000207517",
@@ -1658,37 +1579,33 @@
    "addedAt": "2026-12-03"
   },
   {
-   "id": "sheet-0000437319",
-   "title": "マリにゃんと写真でプレゼント",
+   "id": "sheet-0000810321",
+   "title": "高橋幸彦展 抽象たる具象・具象たる抽象",
    "dates": [
     {
-     "start": "2026-12-24",
-     "end": "2026-12-24"
-    },
-    {
-     "start": "2026-12-25",
-     "end": "2026-12-25"
+     "start": "2026-10-15",
+     "end": "2027-01-12"
     }
    ],
-   "dateText": "2026年12月24日(木)・25日(金)",
+   "dateText": "2026年10月15日(木)〜2027年1月12日(火) 9:00〜17:00",
    "ongoing": false,
-   "time": "",
-   "venue": "道の駅伊東マリンタウン",
-   "area": "伊東市街地",
+   "time": "9:00〜17:00",
+   "venue": "池田20世紀美術館",
+   "area": "伊豆高原",
    "categories": [
     "その他"
    ],
    "links": [
     {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/news/tourism/116720"
+     "label": "元の情報を見る",
+     "url": "https://s-villa.jp/izu/en/news/izu-ikeda20-takahashi-yukihiko-2027/"
     }
    ],
    "source": {
-    "name": "伊豆新聞",
+    "name": "s-villa.jp",
     "url": ""
    },
-   "addedAt": "2026-12-25"
+   "addedAt": "2026-12-26"
   },
   {
    "id": "sheet-0002016305",
