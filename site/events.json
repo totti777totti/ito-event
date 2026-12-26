@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T08:07+09:00",
+ "updatedAt": "2026-12-27T03:14+09:00",
  "events": [
   {
    "id": "itospa-10001",
@@ -472,11 +472,6 @@
    "title": "湯どころいとうの朝市",
    "dates": [
     {
-     "start": "2026-12-26",
-     "end": "2026-12-26",
-     "recurring": true
-    },
-    {
      "start": "2026-12-27",
      "end": "2026-12-27",
      "recurring": true
@@ -730,6 +725,11 @@
      "start": "2027-06-20",
      "end": "2027-06-20",
      "recurring": true
+    },
+    {
+     "start": "2027-06-26",
+     "end": "2027-06-26",
+     "recurring": true
     }
    ],
    "dateText": "毎週土日",
@@ -752,11 +752,11 @@
    "title": "ゆったり・湯めまちウォーク",
    "dates": [
     {
-     "start": "2026-07-18",
-     "end": "2026-08-30"
+     "start": "2026-04-11",
+     "end": "2026-04-30"
     }
    ],
-   "dateText": "2026年7月18日(土) 〜 2026年8月30日(日)",
+   "dateText": "2026年4月11日(土)〜4月30日(木)",
    "ongoing": false,
    "time": "",
    "venue": "",
@@ -772,21 +772,21 @@
    "addedAt": "2026-12-11"
   },
   {
-   "id": "itospa-10010",
-   "title": "小室山公園つつじ観賞会",
+   "id": "itospa-10028",
+   "title": "伊東オレンジビーチ ウォータ―パーク",
    "dates": [
     {
-     "start": "2026-04-11",
-     "end": "2026-04-30"
+     "start": "2026-07-18",
+     "end": "2026-08-30"
     }
    ],
-   "dateText": "2026年4月11日(土)〜4月30日(木)",
+   "dateText": "2026年7月18日(土) 〜 2026年8月30日(日)",
    "ongoing": false,
-   "time": "9:00〜16:00",
-   "venue": "小室山公園",
-   "area": "川奈",
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
    "categories": [
-    "花・自然"
+    "体験"
    ],
    "links": [],
    "source": {
@@ -996,54 +996,6 @@
     "url": "https://www.city.ito.shizuoka.jp/"
    },
    "addedAt": "2026-12-03"
-  },
-  {
-   "id": "sheet-0000029788",
-   "title": "書き初め教室",
-   "dates": [
-    {
-     "start": "2026-12-26",
-     "end": "2026-12-26"
-    }
-   ],
-   "dateText": "2026年12月26日(土) 13:00〜15:30",
-   "ongoing": false,
-   "time": "13:00〜15:30",
-   "venue": "中央児童館",
-   "area": "伊東市街地",
-   "categories": [
-    "講座・交流"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "sheet-0000171466",
-   "title": "Organic Duo アコースティックライブ",
-   "dates": [
-    {
-     "start": "2026-12-26",
-     "end": "2026-12-26"
-    }
-   ],
-   "dateText": "2026年12月26日(土) 19:30〜20:45",
-   "ongoing": false,
-   "time": "19:30〜20:45",
-   "venue": "カフェテリアガレリア",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
   },
   {
    "id": "sheet-0000096927",
@@ -1373,36 +1325,6 @@
    "addedAt": "2026-12-20"
   },
   {
-   "id": "sheet-0000294419",
-   "title": "江戸こま職人の作品展",
-   "dates": [
-    {
-     "start": "2026-12-26",
-     "end": "2026-12-26",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月26日(土)〜",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/date/2026-12-19/116539"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   },
-   "addedAt": "2026-12-20"
-  },
-  {
    "id": "sheet-0000173672",
    "title": "海辺の星空ガーデン",
    "dates": [
@@ -1548,37 +1470,6 @@
    "addedAt": "2026-12-24"
   },
   {
-   "id": "sheet-0001172469",
-   "title": "特別展「文豪 尾崎士郎―伊東で過ごした時間―」ギャラリートーク",
-   "dates": [
-    {
-     "start": "2026-12-26",
-     "end": "2026-12-26",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月26日(土)10:00〜・13:30〜",
-   "ongoing": false,
-   "time": "10:00",
-   "venue": "伊東市文化財管理センター",
-   "area": "伊東市街地",
-   "categories": [
-    "文化・クラフト",
-    "講座・交流"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://www.youtube.com/watch?v=Lx-qE6B1YuQ"
-    }
-   ],
-   "source": {
-    "name": "www.youtube.com",
-    "url": ""
-   },
-   "addedAt": "2026-12-03"
-  },
-  {
    "id": "sheet-0000810321",
    "title": "高橋幸彦展 抽象たる具象・具象たる抽象",
    "dates": [
@@ -1606,6 +1497,89 @@
     "url": ""
    },
    "addedAt": "2026-12-26"
+  },
+  {
+   "id": "sheet-0000132725",
+   "title": "「りんがふらんか思い出展」",
+   "dates": [
+    {
+     "start": "2026-12-27",
+     "end": "2026-12-27"
+    }
+   ],
+   "dateText": "2026年12月27日(日) 10:00〜16:00",
+   "ongoing": false,
+   "time": "10:00〜16:00",
+   "venue": "りんがふらんか城ヶ崎文化資料館",
+   "area": "伊豆高原",
+   "categories": [
+    "その他"
+   ],
+   "links": [],
+   "source": {
+    "name": "掲載元",
+    "url": ""
+   },
+   "addedAt": "2026-12-27"
+  },
+  {
+   "id": "sheet-0000517874",
+   "title": "伊豆シャボテン動物公園“干支の引継ぎ式”",
+   "dates": [
+    {
+     "start": "2026-12-29",
+     "end": "2026-12-29",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2026年12月29日(火)10:00〜",
+   "ongoing": false,
+   "time": "10:00",
+   "venue": "伊豆シャボテン動物公園 園内「太陽の広場」",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://dtimes.jp/post-1525633/"
+    }
+   ],
+   "source": {
+    "name": "dtimes.jp",
+    "url": ""
+   },
+   "addedAt": "2026-12-27"
+  },
+  {
+   "id": "sheet-0000580539",
+   "title": "ペット関連グッズ販売開始記念キャンペーン",
+   "dates": [
+    {
+     "start": "2026-12-30",
+     "end": "2027-01-03"
+    }
+   ],
+   "dateText": "2026年12月30日(水)〜2027年1月3日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊豆高原旅の駅ぐらんぱるぽーと内サンサーラ売店",
+   "area": "伊豆高原",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://www.atpress.ne.jp/news/662382"
+    }
+   ],
+   "source": {
+    "name": "www.atpress.ne.jp",
+    "url": ""
+   },
+   "addedAt": "2026-12-27"
   },
   {
    "id": "sheet-0002016305",
