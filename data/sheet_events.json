@@ -1,29 +1,6 @@
 {
  "events": [
   {
-   "id": "sheet-0000258954",
-   "title": "Dance & Music Show ダンス&ミュージックショー",
-   "dates": [
-    {
-     "start": "2026-12-27",
-     "end": "2026-12-27"
-    }
-   ],
-   "dateText": "2026年12月27日(日) 13:30開場 14:00開演",
-   "ongoing": false,
-   "time": "13:30",
-   "venue": "ひぐらし会館3階ホール",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000096927",
    "title": "ハンドメイドお飾り作り",
    "dates": [
@@ -273,38 +250,6 @@
    }
   },
   {
-   "id": "sheet-0000419806",
-   "title": "上原力也選手主催サッカー大会",
-   "dates": [
-    {
-     "start": "2026-12-26",
-     "end": "2026-12-26"
-    },
-    {
-     "start": "2026-12-27",
-     "end": "2026-12-27"
-    }
-   ],
-   "dateText": "2026年12月26日(土)・27日(日)",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "スポーツ"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/date/2026-12-12/116346"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000207517",
    "title": "第10回交流集会",
    "dates": [
@@ -414,34 +359,6 @@
    ],
    "source": {
     "name": "dtimes.jp",
-    "url": ""
-   }
-  },
-  {
-   "id": "sheet-0000498376",
-   "title": "ジャズダンス・日舞・歌の発表会",
-   "dates": [
-    {
-     "start": "2026-12-27",
-     "end": "2026-12-27"
-    }
-   ],
-   "dateText": "2026年12月27日(日)",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "音楽・ナイト"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/news/education/116683"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
     "url": ""
    }
   },
@@ -615,29 +532,6 @@
    }
   },
   {
-   "id": "sheet-0000132725",
-   "title": "「りんがふらんか思い出展」",
-   "dates": [
-    {
-     "start": "2026-12-27",
-     "end": "2026-12-27"
-    }
-   ],
-   "dateText": "2026年12月27日(日) 10:00〜16:00",
-   "ongoing": false,
-   "time": "10:00〜16:00",
-   "venue": "りんがふらんか城ヶ崎文化資料館",
-   "area": "伊豆高原",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000517874",
    "title": "伊豆シャボテン動物公園“干支の引継ぎ式”",
    "dates": [
@@ -691,6 +585,91 @@
    ],
    "source": {
     "name": "www.atpress.ne.jp",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000441384",
+   "title": "第15回 カピバラの長風呂対決",
+   "dates": [
+    {
+     "start": "2027-01-09",
+     "end": "2027-01-09",
+     "openEnded": true
+    }
+   ],
+   "dateText": "2027年1月9日(土)13:30〜",
+   "ongoing": false,
+   "time": "13:30",
+   "venue": "伊豆シャボテン動物公園 カピバラの露天風呂展示場",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://prtimes.jp/main/html/rd/p/000000311.000038159.html"
+    }
+   ],
+   "source": {
+    "name": "prtimes.jp",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000367589",
+   "title": "動物とのふれあいイベント",
+   "dates": [
+    {
+     "start": "2027-01-10",
+     "end": "2027-01-10"
+    }
+   ],
+   "dateText": "2027年1月10日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東ショッピングプラザデュオ",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/tourism/117013"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000335897",
+   "title": "伊東市庁舎ライトアップ",
+   "dates": [
+    {
+     "start": "2026-12-31",
+     "end": "2026-12-31"
+    }
+   ],
+   "dateText": "2026年12月31日(木)",
+   "ongoing": false,
+   "time": "",
+   "venue": "",
+   "area": "伊東市街地",
+   "categories": [
+    "ライトアップ"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/society/117012"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
     "url": ""
    }
   },
