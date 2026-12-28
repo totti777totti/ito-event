@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T07:34+09:00",
+ "updatedAt": "2026-12-29T03:14+09:00",
  "events": [
   {
    "id": "itospa-10001",
@@ -968,31 +968,6 @@
    "addedAt": "2026-12-03"
   },
   {
-   "id": "sheet-0000096927",
-   "title": "ハンドメイドお飾り作り",
-   "dates": [
-    {
-     "start": "2026-12-28",
-     "end": "2026-12-28",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月28日(月) 10:00〜",
-   "ongoing": false,
-   "time": "10:00",
-   "venue": "中央児童館",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
    "id": "sheet-0000123270",
    "title": "Hot Hot Salsa 忘年会スペシャル",
    "dates": [
@@ -1552,6 +1527,35 @@
     "url": ""
    },
    "addedAt": "2026-12-28"
+  },
+  {
+   "id": "sheet-0000378800",
+   "title": "東海館の元日入館無料と神楽奉納",
+   "dates": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-01"
+    }
+   ],
+   "dateText": "2027年1月1日(金)時間未確認",
+   "ongoing": false,
+   "time": "",
+   "venue": "東海館",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://www.fnn.jp/articles/-/1180112"
+    }
+   ],
+   "source": {
+    "name": "www.fnn.jp",
+    "url": ""
+   },
+   "addedAt": "2026-12-29"
   },
   {
    "id": "sheet-0002016305",
