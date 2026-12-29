@@ -508,35 +508,6 @@
    }
   },
   {
-   "id": "sheet-0000517874",
-   "title": "伊豆シャボテン動物公園“干支の引継ぎ式”",
-   "dates": [
-    {
-     "start": "2026-12-29",
-     "end": "2026-12-29",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月29日(火)10:00〜",
-   "ongoing": false,
-   "time": "10:00",
-   "venue": "伊豆シャボテン動物公園 園内「太陽の広場」",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://dtimes.jp/post-1525633/"
-    }
-   ],
-   "source": {
-    "name": "dtimes.jp",
-    "url": ""
-   }
-  },
-  {
    "id": "sheet-0000580539",
    "title": "ペット関連グッズ販売開始記念キャンペーン",
    "dates": [
@@ -674,6 +645,90 @@
    ],
    "source": {
     "name": "www.fnn.jp",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000403458",
+   "title": "使い終えた正月飾りの奉納所",
+   "dates": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-10"
+    }
+   ],
+   "dateText": "2027年1月1日(金)〜1月10日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "中里熊野神社",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/society/117046"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000347000",
+   "title": "第48回 大室山 山焼き",
+   "dates": [
+    {
+     "start": "2027-02-14",
+     "end": "2027-02-14"
+    }
+   ],
+   "dateText": "2027年2月14日(日)9:15〜(お鉢焼き)・12:00〜(全山焼き)(予定)",
+   "ongoing": false,
+   "time": "9:15",
+   "venue": "大室山(静岡県伊東市池672-2)",
+   "area": "伊豆高原",
+   "categories": [
+    "花・自然"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://s-villa.jp/izu/en/news/omuroyama-yamayaki-2027/"
+    }
+   ],
+   "source": {
+    "name": "s-villa.jp",
+    "url": ""
+   }
+  },
+  {
+   "id": "sheet-0000662019",
+   "title": "第15回全日本まくら投げ大会in伊東温泉",
+   "dates": [
+    {
+     "start": "2027-02-20",
+     "end": "2027-02-21"
+    }
+   ],
+   "dateText": "2027年2月20日(土)10:00〜17:30・21日(日)9:30〜15:20(予定)",
+   "ongoing": false,
+   "time": "10:00〜17:30",
+   "venue": "伊東市民体育センター",
+   "area": "伊東市街地",
+   "categories": [
+    "スポーツ"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://s-villa.jp/izu/en/news/zen-nihon-makura-nage-2027/"
+    }
+   ],
+   "source": {
+    "name": "s-villa.jp",
     "url": ""
    }
   },

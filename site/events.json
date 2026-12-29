@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T11:02+09:00",
+ "updatedAt": "2026-12-30T03:14+09:00",
  "events": [
   {
    "id": "itospa-10001",
@@ -78,7 +78,7 @@
    ],
    "dateText": "２０２７年２月１４日（予定）",
    "ongoing": false,
-   "time": "",
+   "time": "9:15",
    "venue": "大室山",
    "area": "伊豆高原",
    "categories": [
@@ -88,6 +88,10 @@
     {
      "label": "公式サイト",
      "url": "http://omuroyama.com/"
+    },
+    {
+     "label": "元の情報を見る",
+     "url": "https://s-villa.jp/izu/en/news/omuroyama-yamayaki-2027/"
     }
    ],
    "source": {
@@ -111,13 +115,18 @@
    ],
    "dateText": "2027年2月20日・21日",
    "ongoing": false,
-   "time": "",
+   "time": "10:00〜17:30",
    "venue": "伊東市民体育センター",
    "area": "伊東市街地",
    "categories": [
     "スポーツ"
    ],
-   "links": [],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://s-villa.jp/izu/en/news/zen-nihon-makura-nage-2027/"
+    }
+   ],
    "source": {
     "name": "伊豆・伊東観光ガイド（伊東観光協会）",
     "url": "https://itospa.com/"
@@ -1382,36 +1391,6 @@
    "addedAt": "2026-12-26"
   },
   {
-   "id": "sheet-0000517874",
-   "title": "伊豆シャボテン動物公園“干支の引継ぎ式”",
-   "dates": [
-    {
-     "start": "2026-12-29",
-     "end": "2026-12-29",
-     "openEnded": true
-    }
-   ],
-   "dateText": "2026年12月29日(火)10:00〜",
-   "ongoing": false,
-   "time": "10:00",
-   "venue": "伊豆シャボテン動物公園 園内「太陽の広場」",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [
-    {
-     "label": "元の情報を見る",
-     "url": "https://dtimes.jp/post-1525633/"
-    }
-   ],
-   "source": {
-    "name": "dtimes.jp",
-    "url": ""
-   },
-   "addedAt": "2026-12-27"
-  },
-  {
    "id": "sheet-0000580539",
    "title": "ペット関連グッズ販売開始記念キャンペーン",
    "dates": [
@@ -1556,6 +1535,35 @@
     "url": ""
    },
    "addedAt": "2026-12-29"
+  },
+  {
+   "id": "sheet-0000403458",
+   "title": "使い終えた正月飾りの奉納所",
+   "dates": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-10"
+    }
+   ],
+   "dateText": "2027年1月1日(金)〜1月10日(日)",
+   "ongoing": false,
+   "time": "",
+   "venue": "中里熊野神社",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/society/117046"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2026-12-30"
   },
   {
    "id": "sheet-0002016305",
