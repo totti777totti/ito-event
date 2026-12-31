@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T08:52+09:00",
+ "updatedAt": "2027-01-01T03:14+09:00",
  "events": [
   {
    "id": "itospa-10001",
@@ -386,6 +386,58 @@
    "area": "伊東市街地",
    "categories": [
     "祭り"
+   ],
+   "links": [],
+   "source": {
+    "name": "伊豆・伊東観光ガイド（伊東観光協会）",
+    "url": "https://itospa.com/"
+   },
+   "addedAt": "2026-12-03"
+  },
+  {
+   "id": "itospa-10017",
+   "title": "夕涼みわくわく市",
+   "dates": [
+    {
+     "start": "2027-07-24",
+     "end": "2027-07-24"
+    },
+    {
+     "start": "2027-07-31",
+     "end": "2027-07-31"
+    },
+    {
+     "start": "2027-08-01",
+     "end": "2027-08-01"
+    },
+    {
+     "start": "2027-08-04",
+     "end": "2027-08-04"
+    },
+    {
+     "start": "2027-08-07",
+     "end": "2027-08-07"
+    },
+    {
+     "start": "2027-08-16",
+     "end": "2027-08-16"
+    },
+    {
+     "start": "2027-08-21",
+     "end": "2027-08-23"
+    },
+    {
+     "start": "2027-08-29",
+     "end": "2027-08-29"
+    }
+   ],
+   "dateText": "【7月】 24(金)・31(金)【8月】 1(土)・4(火)・7(金)・16(日)・21(金)～23(日)・29(土)",
+   "ongoing": false,
+   "time": "17:30~21:30",
+   "venue": "松川藤の広場",
+   "area": "伊東市街地",
+   "categories": [
+    "市・マルシェ"
    ],
    "links": [],
    "source": {
@@ -977,30 +1029,6 @@
    "addedAt": "2026-12-03"
   },
   {
-   "id": "sheet-0000012616",
-   "title": "Joynt Countdown",
-   "dates": [
-    {
-     "start": "2026-12-31",
-     "end": "2026-12-31"
-    }
-   ],
-   "dateText": "2026年12月31日(木)",
-   "ongoing": false,
-   "time": "",
-   "venue": "ジョイントブリュウイング",
-   "area": "伊東市街地",
-   "categories": [
-    "その他"
-   ],
-   "links": [],
-   "source": {
-    "name": "掲載元",
-    "url": ""
-   },
-   "addedAt": "2026-12-07"
-  },
-  {
    "id": "sheet-0000123578",
    "title": "小室山リフト 初日の出営業",
    "dates": [
@@ -1455,35 +1483,6 @@
    "addedAt": "2026-12-28"
   },
   {
-   "id": "sheet-0000335897",
-   "title": "伊東市庁舎ライトアップ",
-   "dates": [
-    {
-     "start": "2026-12-31",
-     "end": "2026-12-31"
-    }
-   ],
-   "dateText": "2026年12月31日(木)",
-   "ongoing": false,
-   "time": "",
-   "venue": "",
-   "area": "伊東市街地",
-   "categories": [
-    "ライトアップ"
-   ],
-   "links": [
-    {
-     "label": "元の記事を見る",
-     "url": "https://digital.izu-np.co.jp/news/society/117012"
-    }
-   ],
-   "source": {
-    "name": "伊豆新聞",
-    "url": ""
-   },
-   "addedAt": "2026-12-28"
-  },
-  {
    "id": "sheet-0000378800",
    "title": "東海館の元日入館無料と神楽奉納",
    "dates": [
@@ -1656,6 +1655,93 @@
     "url": ""
    },
    "addedAt": "2026-12-31"
+  },
+  {
+   "id": "sheet-0000308865",
+   "title": "伊東市内のどんど焼き",
+   "dates": [
+    {
+     "start": "2027-01-04",
+     "end": "2027-01-04"
+    }
+   ],
+   "dateText": "2027年1月4日(月)から各地区で順次",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東市内各所",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/society/117139"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "sheet-0000406434",
+   "title": "がん患者・家族の交流サロン",
+   "dates": [
+    {
+     "start": "2027-01-14",
+     "end": "2027-01-14"
+    }
+   ],
+   "dateText": "2027年1月14日(木)",
+   "ongoing": false,
+   "time": "",
+   "venue": "伊東市民病院",
+   "area": "伊東市街地",
+   "categories": [
+    "その他"
+   ],
+   "links": [
+    {
+     "label": "元の記事を見る",
+     "url": "https://digital.izu-np.co.jp/news/society/117155"
+    }
+   ],
+   "source": {
+    "name": "伊豆新聞",
+    "url": ""
+   },
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "sheet-0000395373",
+   "title": "崔如琢美術館 初日の出営業",
+   "dates": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-01"
+    }
+   ],
+   "dateText": "2027年1月1日(金)6:00〜9:00",
+   "ongoing": false,
+   "time": "6:00〜9:00",
+   "venue": "崔如琢美術館(伊東市富戸1101-10)",
+   "area": "伊豆高原",
+   "categories": [
+    "文化・クラフト"
+   ],
+   "links": [
+    {
+     "label": "元の情報を見る",
+     "url": "https://ameblo.jp/yumi7yumi7/entry-12951997688.html"
+    }
+   ],
+   "source": {
+    "name": "ameblo.jp",
+    "url": ""
+   },
+   "addedAt": "2027-01-01"
   },
   {
    "id": "sheet-0002016305",
